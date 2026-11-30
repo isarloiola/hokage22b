@@ -111,10 +111,18 @@ export function clampOffset(raw: string | null): number {
   return Math.floor(n);
 }
 
-export function resolveApiBaseUrl(reqUrl: URL): string {
-  const forwardedHost = reqUrl.hostname;
-  if (forwardedHost === "api.hokage22b.com") {
-    return `${reqUrl.protocol}//${reqUrl.host}`;
+export function resolveApiBaseUrl(reqUrl: URL, forwardedHostHeader?: string | null): string {
+  const forwardedHost = String(forwardedHostHeader || "")
+    .split(",")[0]
+    .trim()
+    .toLowerCase();
+  const reqHost = reqUrl.hostname.toLowerCase();
+
+  if (forwardedHost === "api.hokage22b.com" || reqHost === "api.hokage22b.com") {
+    return "https://api.hokage22b.com";
+  }
+  if (reqHost.endsWith(".supabase.co")) {
+    return `https://${reqUrl.host}/functions/v1/public-api`;
   }
   const idx = reqUrl.pathname.indexOf("/v1");
   const prefix = idx > 0 ? reqUrl.pathname.slice(0, idx) : "/functions/v1/public-api";

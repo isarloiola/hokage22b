@@ -12,6 +12,7 @@ import {
   normalizePublicUrl,
   projectPassport,
   projectVilaAd,
+  resolveApiBaseUrl,
   validatePiPublicAddress,
 } from './core.ts';
 import { createHokageClient } from '../../../site/assets/js/hokage-sdk.mjs';
@@ -246,4 +247,15 @@ test('SDK v2 ESM & UMD send POST on validateWallet and construct v2 URLs', async
   );
   assert.equal(typeof UmdSDK.convertPrice, 'function');
   assert.equal(typeof UmdSDK.getOpenApiSpec, 'function');
+});
+
+test('resolveApiBaseUrl forces https and /functions/v1 behind Supabase gateway and api.hokage22b.com', () => {
+  assert.equal(
+    resolveApiBaseUrl(new URL('http://yhzoehwkuxteihsnagcj.supabase.co/public-api/v1/passaportes')),
+    'https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api'
+  );
+  assert.equal(
+    resolveApiBaseUrl(new URL('http://yhzoehwkuxteihsnagcj.supabase.co/public-api/v1/passaportes'), 'api.hokage22b.com'),
+    'https://api.hokage22b.com'
+  );
 });

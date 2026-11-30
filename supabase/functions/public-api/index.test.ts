@@ -10,6 +10,7 @@ import {
   normalizePublicUrl,
   projectPassport,
   projectVilaAd,
+  resolveApiBaseUrl,
   validatePiPublicAddress,
 } from "./core.ts";
 
@@ -173,4 +174,15 @@ Deno.test("OpenAPI spec and ETag helpers work as expected", async () => {
   const etag = await computeEtag('{"ok":true}');
   assertEquals(matchesIfNoneMatch(etag, etag), true);
   assertEquals(matchesIfNoneMatch('"other"', etag), false);
+});
+
+Deno.test("resolveApiBaseUrl forces https and /functions/v1 behind Supabase gateway and api.hokage22b.com", () => {
+  assertEquals(
+    resolveApiBaseUrl(new URL("http://yhzoehwkuxteihsnagcj.supabase.co/public-api/v1/passaportes")),
+    "https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api",
+  );
+  assertEquals(
+    resolveApiBaseUrl(new URL("http://yhzoehwkuxteihsnagcj.supabase.co/public-api/v1/passaportes"), "api.hokage22b.com"),
+    "https://api.hokage22b.com",
+  );
 });

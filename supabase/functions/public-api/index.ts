@@ -248,7 +248,7 @@ serve(async (req: Request) => {
   }
 
   try {
-    const apiBaseUrl = resolveApiBaseUrl(url);
+    const apiBaseUrl = resolveApiBaseUrl(url, req.headers.get("x-forwarded-host"));
 
     // 0. Índice da API & OpenAPI 3.1
     if (route === "/" || route === "/health") {
