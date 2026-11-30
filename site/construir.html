@@ -207,25 +207,37 @@
           <span class="dev-ep-method">GET</span><span class="dev-ep-path">/v1/health</span>
           <span class="dev-ep-desc">Status da API e índice completo de rotas disponíveis.</span>
         </button>
-        <button type="button" class="dev-ep-btn" onclick="selectEndpoint('/passaportes?u=hokage22b', this)">
+        <button type="button" class="dev-ep-btn" onclick="selectEndpoint('/passaportes?u=hokage22b&include_avatar=false', this)">
           <span class="dev-ep-method">GET</span><span class="dev-ep-path">/v1/passaportes?u=hokage22b</span>
-          <span class="dev-ep-desc">Retorna o Passaporte público, nível na jornada e catálogo.</span>
+          <span class="dev-ep-desc">Passaporte enxuto (~2KB) com <code>avatar_image_url</code> e URLs absolutas.</span>
         </button>
-        <button type="button" class="dev-ep-btn" onclick="selectEndpoint('/monte-hokage', this)">
+        <button type="button" class="dev-ep-btn" onclick="selectEndpoint('/monte-hokage?include_avatar=false', this)">
           <span class="dev-ep-method">GET</span><span class="dev-ep-path">/v1/monte-hokage</span>
           <span class="dev-ep-desc">Lista oficial de construtores que conquistaram o Monte Hokage.</span>
         </button>
         <button type="button" class="dev-ep-btn" onclick="selectEndpoint('/vila?country=BR&limit=10', this)">
           <span class="dev-ep-method">GET</span><span class="dev-ep-path">/v1/vila?country=BR</span>
-          <span class="dev-ep-desc">Feed da A Vila · Central P2P filtrável por país e categoria.</span>
+          <span class="dev-ep-desc">Feed da A Vila · Central P2P filtrável por país, busca e categoria.</span>
         </button>
-        <button type="button" class="dev-ep-btn" onclick="selectEndpoint('/tools/validate-wallet?address=GA5F...XPUR', this)">
-          <span class="dev-ep-method">GET</span><span class="dev-ep-path">/v1/tools/validate-wallet</span>
-          <span class="dev-ep-desc">Validador Base32 + CRC16-XModem para chaves públicas Pi (G...).</span>
+        <button type="button" class="dev-ep-btn" onclick="selectEndpoint('/tools/validate-wallet', this, 'POST', '{&quot;address&quot;:&quot;GA5F...XPUR&quot;}')">
+          <span class="dev-ep-method" style="color:#fbbf24">POST</span><span class="dev-ep-path">/v1/tools/validate-wallet</span>
+          <span class="dev-ep-desc">Validador Anti-Golpe (Base32 + CRC16 + detecção de chave S...) via POST seguro.</span>
+        </button>
+        <button type="button" class="dev-ep-btn" onclick="selectEndpoint('/tools/convert?amount=7.5&from=PI&to=BRL', this)">
+          <span class="dev-ep-method">GET</span><span class="dev-ep-path">/v1/tools/convert?amount=7.5</span>
+          <span class="dev-ep-desc">Conversor instantâneo entre PI e BRL, USD ou EUR.</span>
         </button>
         <button type="button" class="dev-ep-btn" onclick="selectEndpoint('/tools/pi-price?currency=BRL', this)">
           <span class="dev-ep-method">GET</span><span class="dev-ep-path">/v1/tools/pi-price?currency=BRL</span>
-          <span class="dev-ep-desc">Cotação Pi normalizada com cache compartilhado de 60s.</span>
+          <span class="dev-ep-desc">Cotação Pi normalizada com cache compartilhado de 60s e fallback OKX.</span>
+        </button>
+        <button type="button" class="dev-ep-btn" onclick="selectEndpoint('/badge?u=hokage22b&theme=dark', this)">
+          <span class="dev-ep-method">GET</span><span class="dev-ep-path">/v1/badge?u=hokage22b</span>
+          <span class="dev-ep-desc">Badge SVG dinâmico anti-XSS pronto para README do GitHub e sites.</span>
+        </button>
+        <button type="button" class="dev-ep-btn" onclick="selectEndpoint('/openapi.json', this)">
+          <span class="dev-ep-method">GET</span><span class="dev-ep-path">/v1/openapi.json</span>
+          <span class="dev-ep-desc">Especificação OpenAPI 3.1.0 completa para Swagger, Postman e TypeScript.</span>
         </button>
         <button type="button" class="dev-ep-btn" onclick="selectEndpoint('/stats', this)">
           <span class="dev-ep-method">GET</span><span class="dev-ep-path">/v1/stats</span>
@@ -234,22 +246,38 @@
       </div>
 
       <div class="dev-playground-bar">
+        <select id="pg-method-select" class="dev-url-input" style="max-width:105px" aria-label="Método HTTP" onchange="togglePgBody()">
+          <option value="GET">GET</option>
+          <option value="POST">POST</option>
+        </select>
         <input type="text" id="pg-url-input" class="dev-url-input" value="https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/health" aria-label="URL do endpoint" />
         <button type="button" class="dev-btn dev-btn--primary" id="pg-run-btn" onclick="runPlayground()">▶ Executar Consulta</button>
+        <a class="dev-btn" href="https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/openapi.json" target="_blank" rel="noopener noreferrer">📄 OpenAPI 3.1 ↗</a>
         <span id="pg-status" style="font-size:0.78rem;color:#a1a1aa;font-family:'JetBrains Mono',monospace"></span>
       </div>
 
-      <pre class="dev-pre" id="pg-output">{ "dica": "Clique em 'Executar Consulta' para testar a resposta JSON ao vivo." }</pre>
+      <div id="pg-body-wrap" style="display:none;margin-bottom:12px">
+        <label for="pg-body-input" style="display:block;font-size:0.75rem;color:#a1a1aa;margin-bottom:4px;font-weight:700">BODY JSON (POST — protege chaves S... fora da URL):</label>
+        <textarea id="pg-body-input" class="dev-url-input" rows="2" style="width:100%;max-width:100%;resize:vertical">{"address":"GA5F...XPUR"}</textarea>
+      </div>
+
+      <div id="pg-svg-preview" style="display:none;margin-bottom:12px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:rgba(15,17,26,0.75)">
+        <span style="display:block;font-size:0.74rem;color:#a1a1aa;margin-bottom:8px;font-weight:700">PRÉVIA DO BADGE SVG:</span>
+        <img id="pg-svg-img" src="" alt="Badge SVG Hokage22B" style="height:26px;display:block" />
+      </div>
+
+      <pre class="dev-pre" id="pg-output">{ "dica": "Clique em 'Executar Consulta' para testar a resposta ao vivo." }</pre>
     </section>
 
-    <!-- Snippets & Mini-SDK -->
+    <!-- Snippets & SDK v2 -->
     <section class="dev-card">
-      <h2>📦 Mini-SDK &amp; Exemplos Prontos</h2>
-      <p>Use nosso SDK leve (~3KB, zero dependências) via <code>&lt;script src="https://hokage22b.com/assets/js/hokage-sdk.js"&gt;&lt;/script&gt;</code> ou consuma via <code>fetch</code>, Python ou cURL.</p>
+      <h2>📦 SDK v2 (UMD / ESM / TypeScript) &amp; Exemplos Prontos</h2>
+      <p>Use o Widget em 2 linhas, nosso SDK browser (<code>hokage-sdk.js</code>), o módulo ES (<code>hokage-sdk.mjs</code>) com tipos TypeScript (<code>hokage-sdk.d.ts</code>), Python ou cURL.</p>
 
       <div class="dev-tabs">
-        <button type="button" class="dev-tab active" onclick="showSnippet('sdk', this)">Mini-SDK (JS)</button>
-        <button type="button" class="dev-tab" onclick="showSnippet('fetch', this)">Fetch Nativo</button>
+        <button type="button" class="dev-tab active" onclick="showSnippet('html', this)">HTML (2 linhas)</button>
+        <button type="button" class="dev-tab" onclick="showSnippet('sdk', this)">SDK v2 (JS)</button>
+        <button type="button" class="dev-tab" onclick="showSnippet('ts', this)">Next.js / TS</button>
         <button type="button" class="dev-tab" onclick="showSnippet('python', this)">Python</button>
         <button type="button" class="dev-tab" onclick="showSnippet('curl', this)">cURL</button>
         <button type="button" class="dev-btn" style="margin-left:auto" onclick="copyText(document.getElementById('snippet-code').textContent, this)">📋 Copiar Código</button>
@@ -260,44 +288,64 @@
 
     <!-- Referência de Parâmetros -->
     <section class="dev-card">
-      <h2>📘 Referência Rápida dos Endpoints</h2>
+      <h2>📘 Referência Rápida dos Endpoints v1</h2>
       <div style="overflow-x:auto">
         <table class="dev-table">
           <thead>
             <tr>
               <th>Endpoint</th>
-              <th>Parâmetros</th>
+              <th>Parâmetros / Body</th>
               <th>Retorno</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><code>/v1/passaportes</code></td>
-              <td><code>?u=handle</code>, <code>?tier=hokage|construtor|pioneiro</code>, <code>?limit=20</code>, <code>?offset=0</code></td>
-              <td>Passaporte individual ou lista paginada com nível na jornada e produtos.</td>
+              <td><code>GET /v1/passaportes</code></td>
+              <td><code>?u=handle</code>, <code>?include_avatar=false</code>, <code>?exclude_socials=whatsapp</code>, <code>?exclude_community_links=true</code>, <code>?tier=</code>, <code>?limit=20</code>, <code>?offset=0</code></td>
+              <td>Passaporte individual ou lista com <code>avatar_image_url</code>, URLs absolutas e suporte a <code>ETag</code>/<code>304</code>.</td>
             </tr>
             <tr>
-              <td><code>/v1/monte-hokage</code></td>
-              <td><code>?limit=20</code></td>
+              <td><code>GET /v1/passaportes/avatar</code></td>
+              <td><code>?u=handle</code></td>
+              <td>Imagem binária (<code>PNG</code>/<code>JPEG</code>/<code>WebP</code>) com cache longo (<code>s-maxage=86400</code>) ou redirecionamento 302.</td>
+            </tr>
+            <tr>
+              <td><code>GET /v1/monte-hokage</code></td>
+              <td><code>?limit=20</code>, <code>?include_avatar=false</code></td>
               <td>Lista de líderes que conquistaram o selo Hokage por mérito.</td>
             </tr>
             <tr>
-              <td><code>/v1/vila</code></td>
-              <td><code>?country=BR</code>, <code>?category=servico</code>, <code>?payment=pi</code>, <code>?plan=ouro|prata|bronze</code></td>
-              <td>Feed ativo da <strong>A Vila · Central P2P</strong> com link para o Passaporte do autor.</td>
+              <td><code>GET /v1/vila</code></td>
+              <td><code>?country=BR</code>, <code>?category=servico</code>, <code>?payment=pi</code>, <code>?plan=ouro</code>, <code>?q=busca</code></td>
+              <td>Feed ativo da <strong>A Vila · Central P2P</strong> com imagens absolutas e Passaporte do autor.</td>
             </tr>
             <tr>
-              <td><code>/v1/tools/validate-wallet</code></td>
-              <td><code>?address=G...</code></td>
-              <td>Validação Base32 + CRC16-XModem e alerta caso seja chave secreta <code>S...</code>.</td>
+              <td><code>POST /v1/tools/validate-wallet</code></td>
+              <td>Body JSON <code>{"address":"G..."}</code> (também aceita <code>GET</code> legado)</td>
+              <td>Retorna <code>valid</code>, <code>is_secret_key</code>, <code>error_code</code> e <code>Cache-Control: no-store</code>.</td>
             </tr>
             <tr>
-              <td><code>/v1/tools/pi-price</code></td>
+              <td><code>GET /v1/tools/pi-price</code></td>
               <td><code>?currency=BRL|USD|EUR</code></td>
-              <td>Preço atual e variação 24h com cache de 60s.</td>
+              <td>Preço atual e variação 24h com cache de 60s e fallback OKX.</td>
             </tr>
             <tr>
-              <td><code>/v1/stats</code></td>
+              <td><code>GET /v1/tools/convert</code></td>
+              <td><code>?amount=7.5&amp;from=PI&amp;to=BRL</code> (suporta <code>PI</code> ↔ <code>BRL|USD|EUR</code>)</td>
+              <td>Conversão instantânea usando a cotação oficial em cache.</td>
+            </tr>
+            <tr>
+              <td><code>GET /v1/badge</code></td>
+              <td><code>?u=handle&amp;theme=dark|light</code></td>
+              <td>Selo <code>image/svg+xml</code> dinâmico anti-XSS para READMEs do GitHub e sites.</td>
+            </tr>
+            <tr>
+              <td><code>GET /v1/openapi.json</code></td>
+              <td>—</td>
+              <td>Documento OpenAPI 3.1.0 vivo com todos os schemas e parâmetros.</td>
+            </tr>
+            <tr>
+              <td><code>GET /v1/stats</code></td>
               <td>—</td>
               <td>Contagem pública de Passaportes, anúncios na Vila e membros do Monte Hokage.</td>
             </tr>
@@ -306,30 +354,52 @@
       </div>
     </section>
 
-    <!-- Gerador de Widget Incorporável (Passaporte em Qualquer Site) -->
+    <!-- Gerador de Widget Incorporável v2 (Passaporte em Qualquer Site) -->
     <section class="dev-card" id="widget-passaporte">
-      <h2>🪪 Widget Incorporável: Passaporte em Qualquer Site</h2>
-      <p>Cole 2 linhas em qualquer site (HTML, WordPress, Carrd, blog) para exibir seu Passaporte Verificado ao vivo com isolamento de CSS (Shadow DOM).</p>
+      <h2>🪪 Gerador Visual: Widget v2 &amp; Badge GitHub</h2>
+      <p>Personalize seu Passaporte ao vivo (<code>compact</code>, <code>card</code> ou <code>full</code> com vitrine de produtos, preços em π/R$ e botão de copiar carteira) e cole apenas 2 linhas no seu site.</p>
 
       <div class="dev-playground-bar">
-        <input type="text" id="embed-handle-input" class="dev-url-input" value="hokage22b" placeholder="Seu @usuario (ex: hokage22b)" style="max-width:240px" oninput="updateEmbedPreview()" />
-        <select id="embed-theme-select" class="dev-url-input" style="max-width:170px" onchange="updateEmbedPreview()">
+        <input type="text" id="embed-handle-input" class="dev-url-input" value="hokage22b" placeholder="Seu @usuario (ex: hokage22b)" style="max-width:200px" oninput="updateEmbedPreview()" />
+        <select id="embed-layout-select" class="dev-url-input" style="max-width:190px" aria-label="Layout do widget" onchange="updateEmbedPreview()">
+          <option value="full">Layout Completo (Full)</option>
+          <option value="card">Cartão Médio (Card)</option>
+          <option value="compact">Compacto (Compact)</option>
+        </select>
+        <select id="embed-theme-select" class="dev-url-input" style="max-width:175px" aria-label="Tema do widget" onchange="updateEmbedPreview()">
           <option value="dark">Tema Escuro (Dark)</option>
           <option value="light">Tema Claro (Light)</option>
+          <option value="auto">Automático (Auto)</option>
         </select>
-        <button type="button" class="dev-btn" onclick="copyText(document.getElementById('embed-code-out').textContent, this)">📋 Copiar HTML</button>
+        <button type="button" class="dev-btn dev-btn--primary" onclick="copyText(document.getElementById('embed-code-out').textContent, this)">📋 Copiar HTML</button>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;align-items:start">
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:16px;font-size:0.84rem;color:#cbd5e1">
+        <span style="font-size:0.75rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.04em">Ocultar blocos (<code>data-hide</code>):</span>
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" class="embed-hide-chk" value="whatsapp" onchange="updateEmbedPreview()" /> WhatsApp / Comunidade</label>
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" class="embed-hide-chk" value="wallet" onchange="updateEmbedPreview()" /> Carteira Pi</label>
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" class="embed-hide-chk" value="products" onchange="updateEmbedPreview()" /> Produtos</label>
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" class="embed-hide-chk" value="bio" onchange="updateEmbedPreview()" /> Bio</label>
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" class="embed-hide-chk" value="avatar" onchange="updateEmbedPreview()" /> Foto</label>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start">
         <div>
           <span style="display:block;font-size:0.75rem;color:#a1a1aa;margin-bottom:8px;font-weight:700">PRÉ-VISUALIZAÇÃO AO VIVO:</span>
           <div id="embed-preview-slot">
-            <div data-hokage-passport="hokage22b" data-theme="dark"></div>
+            <div data-hokage-passport="hokage22b" data-layout="full" data-theme="dark"></div>
           </div>
         </div>
         <div>
-          <span style="display:block;font-size:0.75rem;color:#a1a1aa;margin-bottom:8px;font-weight:700">CÓDIGO PARA COLAR NO SEU SITE:</span>
-          <pre class="dev-pre" id="embed-code-out" style="white-space:pre-wrap"></pre>
+          <span style="display:block;font-size:0.75rem;color:#a1a1aa;margin-bottom:8px;font-weight:700">CÓDIGO PARA COLAR NO SEU SITE (2 LINHAS):</span>
+          <pre class="dev-pre" id="embed-code-out" style="white-space:pre-wrap;margin-bottom:14px"></pre>
+
+          <span style="display:block;font-size:0.75rem;color:#a1a1aa;margin-bottom:8px;font-weight:700">BADGE SVG PARA GITHUB README / BLOG:</span>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+            <img id="embed-badge-img" src="" alt="Badge HOKAGE22B" style="height:24px" />
+            <button type="button" class="dev-btn" onclick="copyText(document.getElementById('embed-badge-md').textContent, this)">📋 Copiar Markdown</button>
+          </div>
+          <pre class="dev-pre" id="embed-badge-md" style="white-space:pre-wrap;font-size:0.76rem"></pre>
         </div>
       </div>
     </section>
@@ -394,68 +464,130 @@
     </footer>
   </main>
 
-  <script src="assets/js/hokage-sdk.js"></script>
+  <script src="assets/js/hokage-sdk.js?v=2.0"></script>
   <script>
     var BASE = 'https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1';
 
     var SNIPPETS = {
+      html: [
+        '<!-- Passaporte Completo (full), Cartão (card) ou Compacto (compact) -->',
+        '<div data-hokage-passport="hokage22b"',
+        '     data-layout="full"',
+        '     data-theme="auto"',
+        '     data-hide="whatsapp"></div>',
+        '<script src="https://hokage22b.com/assets/js/hokage-embed.js" async><\/script>'
+      ].join('\n'),
       sdk: [
-        '<script src="https://hokage22b.com/assets/js/hokage-sdk.js"><\/script>',
+        '<script src="https://hokage22b.com/assets/js/hokage-sdk.js?v=2.0"><\/script>',
         '<script>',
-        '  HokageAPI.setAppName("meu-app-pi");',
+        '  HokageSDK.setAppName("meu-app-pi");',
         '',
-        '  // 1. Buscar Passaporte do Pioneiro',
-        '  const { passport } = await HokageAPI.getPassport("hokage22b");',
-        '  console.log(passport.journey_tier, passport.wallet_address);',
+        '  // 1. Buscar Passaporte enxuto (~2KB) + avatar cacheável',
+        '  const passport = await HokageSDK.getPassport("hokage22b", {',
+        '    includeAvatar: false,',
+        '    excludeSocials: ["whatsapp"],',
+        '    excludeCommunityLinks: true',
+        '  });',
+        '  console.log(passport.avatar_image_url, passport.products);',
         '',
-        '  // 2. Listar negócios da Vila (Central P2P) no Brasil',
-        '  const vila = await HokageAPI.listVila({ country: "BR", limit: 10 });',
-        '  console.log(vila.items);',
+        '  // 2. Validar carteira via POST seguro (nunca expõe S... na URL)',
+        '  const check = await HokageSDK.validateWallet("GA5F...XPUR");',
+        '  console.log(check.valid, check.error_code, check.is_secret_key);',
+        '',
+        '  // 3. Converter Pi para Real (BRL)',
+        '  const conv = await HokageSDK.convertPrice({ amount: 7.5, from: "PI", to: "BRL" });',
+        '  console.log(conv.converted_amount);',
         '<\/script>'
       ].join('\n'),
-      fetch: [
-        'const res = await fetch(',
-        '  "https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/monte-hokage",',
-        '  { headers: { "X-Hokage-Client": "meu-projeto-pi" } }',
-        ');',
-        'const { ok, data } = await res.json();',
-        'console.log(data.leaders);'
+      ts: [
+        '// Importe hokage-sdk.mjs + hokage-sdk.d.ts no seu projeto Next.js / React / TS',
+        'import { HokageSDK, type Passport } from "./lib/hokage-sdk.mjs";',
+        '',
+        'export async function loadCreatorPassport(): Promise<Passport> {',
+        '  return await HokageSDK.getPassport("hokage22b", {',
+        '    includeAvatar: false,',
+        '    excludeSocials: "whatsapp",',
+        '    excludeCommunityLinks: true,',
+        '  });',
+        '}',
+        '',
+        '// Badge SVG dinâmico pronto para JSX/Next <img />',
+        'const badgeUrl = HokageSDK.getBadgeUrl("hokage22b", { theme: "dark" });'
       ].join('\n'),
       python: [
         'import requests',
         '',
-        'url = "https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/vila"',
-        'resp = requests.get(url, params={"country": "BR", "limit": 10}, headers={"X-Hokage-Client": "bot-pi-br"})',
-        'data = resp.json()["data"]',
-        'for item in data["items"]:',
-        '    print(item["title"], "-", item["author"]["handle"])'
+        'BASE = "https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1"',
+        '',
+        '# 1. Passaporte enxuto (sem base64 inline)',
+        'p = requests.get(f"{BASE}/passaportes", params={"u": "hokage22b", "include_avatar": "false"}).json()["data"]["passport"]',
+        'print(p["handle"], p["avatar_image_url"])',
+        '',
+        '# 2. Validar carteira via POST (protegendo chaves S...)',
+        'check = requests.post(f"{BASE}/tools/validate-wallet", json={"address": "GA5F...XPUR"}).json()["data"]',
+        'print(check["valid"], check["error_code"])'
       ].join('\n'),
       curl: [
-        'curl -s "https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/passaportes?u=hokage22b" \\',
-        '  -H "X-Hokage-Client: cli-check"'
+        '# Passaporte enxuto (~2 KB) + ETag',
+        'curl -s "https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/passaportes?u=hokage22b&include_avatar=false"',
+        '',
+        '# Validador Anti-Golpe seguro via POST',
+        'curl -s -X POST "https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/tools/validate-wallet" \\',
+        '  -H "Content-Type: application/json" \\',
+        '  -d \'{"address":"GA5F...XPUR"}\''
       ].join('\n')
     };
 
-    function selectEndpoint(path, btn) {
+    function togglePgBody() {
+      var method = document.getElementById('pg-method-select').value;
+      var wrap = document.getElementById('pg-body-wrap');
+      if (wrap) wrap.style.display = method === 'POST' ? 'block' : 'none';
+    }
+
+    function selectEndpoint(path, btn, method, bodyJson) {
       document.querySelectorAll('.dev-ep-btn').forEach(function (el) { el.classList.remove('active'); });
       if (btn) btn.classList.add('active');
+      var m = method || 'GET';
+      document.getElementById('pg-method-select').value = m;
+      if (bodyJson) document.getElementById('pg-body-input').value = bodyJson;
+      togglePgBody();
       document.getElementById('pg-url-input').value = BASE + path;
       runPlayground();
     }
 
     async function runPlayground() {
+      var method = document.getElementById('pg-method-select').value || 'GET';
       var url = document.getElementById('pg-url-input').value.trim();
       var out = document.getElementById('pg-output');
       var statusEl = document.getElementById('pg-status');
+      var svgWrap = document.getElementById('pg-svg-preview');
+      var svgImg = document.getElementById('pg-svg-img');
+      svgWrap.style.display = 'none';
       out.textContent = 'Consultando API...';
       statusEl.textContent = '';
       var t0 = performance.now();
       try {
-        var res = await fetch(url, { headers: { 'X-Hokage-Client': 'hokage22b-playground' } });
+        var fetchOpts = {
+          method: method,
+          headers: { 'X-Hokage-Client': 'hokage22b-playground' }
+        };
+        if (method === 'POST') {
+          fetchOpts.headers['Content-Type'] = 'application/json';
+          fetchOpts.body = document.getElementById('pg-body-input').value || '{}';
+        }
+        var res = await fetch(url, fetchOpts);
         var ms = Math.round(performance.now() - t0);
-        var json = await res.json();
+        var ctype = res.headers.get('content-type') || '';
         statusEl.textContent = 'HTTP ' + res.status + ' · ' + ms + 'ms';
         statusEl.style.color = res.ok ? '#34d399' : '#f87171';
+        if (ctype.indexOf('image/svg+xml') !== -1) {
+          var svgText = await res.text();
+          svgImg.src = url;
+          svgWrap.style.display = 'block';
+          out.textContent = svgText;
+          return;
+        }
+        var json = await res.json();
         out.textContent = JSON.stringify(json, null, 2);
       } catch (e) {
         statusEl.textContent = 'Erro de rede';
@@ -485,7 +617,7 @@
       }
     }
 
-    showSnippet('sdk');
+    showSnippet('html');
 
     function updateEmbedPreview() {
       var raw = (document.getElementById('embed-handle-input').value || 'hokage22b')
@@ -493,20 +625,42 @@
         .replace(/^@+/, '')
         .replace(/[^a-zA-Z0-9_.-]/g, '')
         .slice(0, 40) || 'hokage22b';
-      var theme = document.getElementById('embed-theme-select').value === 'light' ? 'light' : 'dark';
-      var code = '<div data-hokage-passport="' + raw + '" data-theme="' + theme + '"></div>\n' +
+      var layoutSel = document.getElementById('embed-layout-select');
+      var layout = layoutSel ? layoutSel.value : 'full';
+      var theme = document.getElementById('embed-theme-select').value || 'dark';
+      var hideList = [];
+      document.querySelectorAll('.embed-hide-chk:checked').forEach(function (chk) {
+        hideList.push(chk.value);
+      });
+      var hideStr = hideList.join(',');
+
+      var attrs = 'data-hokage-passport="' + raw + '" data-layout="' + layout + '" data-theme="' + theme + '"';
+      if (hideStr) attrs += ' data-hide="' + hideStr + '"';
+      var code = '<div ' + attrs + '></div>\n' +
         '<script src="https://hokage22b.com/assets/js/hokage-embed.js" async><\/script>';
       document.getElementById('embed-code-out').textContent = code;
+
+      var badgeTheme = theme === 'light' ? 'light' : 'dark';
+      var badgeUrl = BASE + '/badge?u=' + encodeURIComponent(raw) + '&theme=' + badgeTheme;
+      var badgeImg = document.getElementById('embed-badge-img');
+      if (badgeImg) badgeImg.src = badgeUrl;
+      var badgeMd = document.getElementById('embed-badge-md');
+      if (badgeMd) {
+        badgeMd.textContent = '[![HOKAGE22B @' + raw + '](' + badgeUrl + ')](https://hokage22b.com/pioneiro?u=' + encodeURIComponent(raw) + ')';
+      }
+
       var slot = document.getElementById('embed-preview-slot');
       slot.textContent = '';
       var widgetNode = document.createElement('div');
       widgetNode.setAttribute('data-hokage-passport', raw);
+      widgetNode.setAttribute('data-layout', layout);
       widgetNode.setAttribute('data-theme', theme);
+      if (hideStr) widgetNode.setAttribute('data-hide', hideStr);
       slot.appendChild(widgetNode);
-      if (window.HokageEmbed) window.HokageEmbed.mountAll();
+      if (window.HokageEmbed) window.HokageEmbed.mountAll(true);
     }
   </script>
-  <script src="assets/js/hokage-embed.js?v=1.4"></script>
+  <script src="assets/js/hokage-embed.js?v=2.0"></script>
   <script>updateEmbedPreview();</script>
   <script src="assets/js/modules/monte-progression.js?v=1.4"></script>
   <script>

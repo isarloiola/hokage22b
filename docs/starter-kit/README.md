@@ -8,6 +8,35 @@ Modelo mínimo e funcional extraído da arquitetura do **HOKAGE22B** para quem q
 2. `pi-payment-minimal.ts` — Edge Function Supabase (Deno) que valida o token em `api.minepi.com/v2/me`, aprova (`approve`) e completa (`complete`) o pagamento na API oficial da Pi.
 3. `schema.sql` — Tabela mínima `transacoes_pi` com RLS ativado (leitura segura / escrita apenas via `service_role`).
 
+## Integrando Passaportes, Carteiras e Cotação Pi via SDK v2 / TypeScript
+
+Além dos pagamentos Pi, você pode consumir dados públicos do portal **HOKAGE22B** no seu front-end ou back-end Next.js/React com zero configuração de chaves:
+
+- **Widget em 2 linhas (`full`, `card` ou `compact`):**
+  ```html
+  <div data-hokage-passport="hokage22b" data-layout="full" data-theme="auto"></div>
+  <script src="https://hokage22b.com/assets/js/hokage-embed.js" async></script>
+  ```
+- **SDK ES Module + TypeScript (`.mjs` + `.d.ts`):**
+  Copie [`site/assets/js/hokage-sdk.mjs`](../../site/assets/js/hokage-sdk.mjs) e [`site/assets/js/hokage-sdk.d.ts`](../../site/assets/js/hokage-sdk.d.ts) para o seu projeto:
+  ```ts
+  import { HokageSDK } from './hokage-sdk.mjs';
+
+  const passport = await HokageSDK.getPassport('hokage22b', {
+    includeAvatar: false,
+    excludeSocials: ['whatsapp'],
+    excludeCommunityLinks: true,
+  });
+
+  // Validação segura via POST (evita expor chaves S... em URLs/logs)
+  const check = await HokageSDK.validateWallet(address);
+
+  // Conversor Pi ↔ BRL / USD / EUR
+  const brl = await HokageSDK.convertPrice({ amount: 7.5, from: 'PI', to: 'BRL' });
+  ```
+- **Especificação OpenAPI 3.1.0:** `GET https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/openapi.json`
+- **Domínio personalizado gratuito (`api.hokage22b.com`):** consulte [`docs/API_CUSTOM_DOMAIN.md`](../API_CUSTOM_DOMAIN.md).
+
 ## Passo a passo rápido (10 minutos)
 
 1. Crie um projeto gratuito no **Supabase** e execute o `schema.sql` no SQL Editor.

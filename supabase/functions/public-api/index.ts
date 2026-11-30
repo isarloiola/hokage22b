@@ -1,23 +1,36 @@
 // ============================================================
 // HOKAGE22B.COM — Public Open API (v1)
-// Camada pública somente-leitura para outros Pioneiros & Devs
-// - CORS aberto (*) para consumo em sites, bots e widgets
-// - Cache de borda (s-maxage=60) para proteção contra picos
+// Camada pública com retrocompatibilidade estrita v1 para Pioneiros & Devs
+// - CORS aberto (*) para consumo em sites, bots, SDKs e widgets
+// - Cache de borda + ETag/304 para economia de banda no plano gratuito
 // - Allowlist estrita de campos (nunca expõe uid, e-mail, IP ou denúncias)
 // ============================================================
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-const API_VERSION = "v1";
-const MAX_LIMIT = 50;
-const DEFAULT_LIMIT = 20;
-
-const PUBLIC_CORS_HEADERS: Record<string, string> = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, OPTIONS",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-hokage-client",
-};
+import {
+  API_VERSION,
+  PUBLIC_CORS_HEADERS,
+  buildBadgeSvg,
+  buildOpenApiSpec,
+  clampLimit,
+  clampOffset,
+  computeEtag,
+  computeJourneyTier,
+  convertPiAmount,
+  decodeBase64DataImage,
+  dedupePassports,
+  matchesIfNoneMatch,
+  normalizeCurrencyCode,
+  normalizeHandle,
+  normalizePublicUrl,
+  parseBooleanParam,
+  parseExcludeSocials,
+  projectPassport,
+  projectVilaAd,
+  resolveApiBaseUrl,
+  validatePiPublicAddress,
+} from "./core.ts";
 
 // Cache em memória por moeda para cotação (protege contra rate limit e falhas temporárias)
 const priceCache = new Map<string, { data: Record<string, unknown>; expiresAt: number }>();
@@ -26,7 +39,7 @@ async function fetchPiPriceWithFallback(currency: string): Promise<Record<string
   try {
     const cgRes = await fetch(
       `https://api.coingecko.com/api/v3/simple/price?ids=pi-network&vs_currencies=${encodeURIComponent(currency)},usd&include_24hr_change=true`,
-      { headers: { Accept: "application/json" } }
+      { headers: { Accept: "application/json" } },
     );
     if (cgRes.ok) {
       const cgJson = await cgRes.json();
@@ -43,7 +56,9 @@ async function fetchPiPriceWithFallback(currency: string): Promise<Record<string
         };
       }
     }
-  } catch (_) { /* fallback below */ }
+  } catch (_) {
+    /* fallback below */
+  }
 
   try {
     const okxRes = await fetch("https://www.okx.com/api/v5/market/ticker?instId=PI-USDT", {
@@ -82,215 +97,76 @@ async function fetchPiPriceWithFallback(currency: string): Promise<Record<string
         };
       }
     }
-  } catch (_) { /* ignore */ }
+  } catch (_) {
+    /* ignore */
+  }
 
   return null;
 }
 
-function jsonOut(body: unknown, status = 200, cacheSeconds = 60): Response {
+async function getPiPriceCached(currencyLower: string): Promise<{ data: Record<string, unknown>; cached: boolean; stale: boolean } | null> {
+  const now = Date.now();
+  const cached = priceCache.get(currencyLower);
+  if (cached && now < cached.expiresAt) {
+    return { data: cached.data, cached: true, stale: false };
+  }
+
+  const fresh = await fetchPiPriceWithFallback(currencyLower);
+  if (fresh) {
+    priceCache.set(currencyLower, { data: fresh, expiresAt: now + 5 * 60_000 });
+    return { data: fresh, cached: false, stale: false };
+  }
+
+  if (cached) {
+    return { data: cached.data, cached: true, stale: true };
+  }
+
+  return null;
+}
+
+async function respondWithCache(
+  req: Request,
+  payload: string | Uint8Array,
+  contentType: string,
+  status: number,
+  cacheControl: string,
+  extraHeaders: Record<string, string> = {},
+): Promise<Response> {
   const headers: Record<string, string> = {
     ...PUBLIC_CORS_HEADERS,
-    "Content-Type": "application/json; charset=utf-8",
+    "Access-Control-Expose-Headers": "ETag",
+    "Content-Type": contentType,
     "X-Hokage-API-Version": API_VERSION,
+    "Cache-Control": cacheControl,
+    ...extraHeaders,
   };
-  if (cacheSeconds > 0) {
-    headers["Cache-Control"] = `public, max-age=${cacheSeconds}, s-maxage=${cacheSeconds}, stale-while-revalidate=300`;
-  } else {
-    headers["Cache-Control"] = "no-store";
-  }
-  return new Response(JSON.stringify(body), { status, headers });
-}
 
-function ok(code: string, data: Record<string, unknown>, cacheSeconds = 60): Response {
-  return jsonOut({ ok: true, api_version: API_VERSION, code, data }, 200, cacheSeconds);
-}
-
-function err(code: string, message: string, status = 400): Response {
-  return jsonOut({ ok: false, api_version: API_VERSION, code, error: message }, status, 0);
-}
-
-function normalizeHandle(raw: string | null): string {
-  return String(raw || "").trim().replace(/^@+/, "").toLowerCase().replace(/[^a-z0-9_.-]/g, "");
-}
-
-function clampLimit(raw: string | null): number {
-  const n = Number(raw);
-  if (!Number.isFinite(n) || n <= 0) return DEFAULT_LIMIT;
-  return Math.min(Math.floor(n), MAX_LIMIT);
-}
-
-function clampOffset(raw: string | null): number {
-  const n = Number(raw);
-  if (!Number.isFinite(n) || n < 0) return 0;
-  return Math.floor(n);
-}
-
-function computeJourneyTier(row: Record<string, unknown>): "hokage" | "construtor" | "pioneiro" {
-  const uname = normalizeHandle(String(row.username || ""));
-  const isAmb = Boolean(row.is_ambassador) || Number(row.referral_qualified_count || 0) >= 5 || uname === "hokage22b";
-  if (isAmb) return "hokage";
-
-  const hasWallet = Boolean(row.wallet_address && String(row.wallet_address).startsWith("G"));
-  const products = Array.isArray(row.products) ? row.products : [];
-  const rep = Number(row.reputation_score || 0);
-  if (hasWallet && (products.length > 0 || rep >= 70)) return "construtor";
-
-  return "pioneiro";
-}
-
-function projectPassport(row: Record<string, unknown>) {
-  const username = normalizeHandle(String(row.username || ""));
-  const tier = computeJourneyTier(row);
-  let rawProducts: unknown[] = [];
-  if (Array.isArray(row.products)) {
-    rawProducts = row.products;
-  } else if (typeof row.products === "string") {
-    try {
-      const parsed = JSON.parse(row.products);
-      if (Array.isArray(parsed)) rawProducts = parsed;
-    } catch (_) { /* ignore */ }
-  }
-  const products = rawProducts.slice(0, 20).map((item) => {
-    const p = (item && typeof item === "object" ? item : {}) as Record<string, unknown>;
-    const rawPrice = p?.price_pi ?? p?.price ?? null;
-    return {
-      title: String(p?.title || "").slice(0, 120),
-      price: rawPrice != null ? String(rawPrice).slice(0, 40) : null,
-      price_pi: rawPrice,
-      price_fiat: p?.price_fiat ? String(p.price_fiat).slice(0, 40) : null,
-      badge: p?.badge ? String(p.badge).slice(0, 40) : null,
-      link: p?.link ? String(p.link).slice(0, 300) : null,
-      cta: p?.cta ? String(p.cta).slice(0, 40) : null,
-      description: p?.description ? String(p.description).slice(0, 300) : null,
-      image_url: p?.image_url ? String(p.image_url) : null,
-    };
-  });
-
-  const rawSocialLinks = Array.isArray(row.social_links)
-    ? row.social_links
-    : (row.checklist_state && typeof row.checklist_state === "object" && !Array.isArray(row.checklist_state) && Array.isArray((row.checklist_state as Record<string, unknown>).social_links)
-      ? ((row.checklist_state as Record<string, unknown>).social_links as unknown[])
-      : []);
-  let mapOfPiUrl: string | null = null;
-  for (const s of rawSocialLinks) {
-    if (!s || typeof s !== "object") continue;
-    const sObj = s as Record<string, unknown>;
-    if (String(sObj.network || "").toLowerCase() === "map_of_pi" && typeof sObj.url === "string") {
-      const u = sObj.url.trim();
-      if (/^https?:\/\//i.test(u)) {
-        mapOfPiUrl = u.slice(0, 300);
-        break;
-      }
+  const isCacheableGet = req.method === "GET" && status === 200 && cacheControl !== "no-store";
+  if (isCacheableGet) {
+    const etag = await computeEtag(payload);
+    headers["ETag"] = etag;
+    if (matchesIfNoneMatch(req.headers.get("if-none-match"), etag)) {
+      return new Response(null, { status: 304, headers });
     }
   }
 
-  return {
-    username,
-    handle: `@${username}`,
-    profile_url: `https://hokage22b.com/pioneiro?u=${encodeURIComponent(username)}`,
-    journey_tier: tier,
-    level_name: row.level_name || (tier === "hokage" ? "Hokage · Construtor Líder" : tier === "construtor" ? "Pioneiro Construtor" : "Pioneiro"),
-    reputation_score: Number(row.reputation_score || 50),
-    bio: row.bio || null,
-    avatar_url: row.avatar_url || null,
-    wallet_address: row.wallet_address || null,
-    map_of_pi_url: mapOfPiUrl,
-    socials: {
-      whatsapp_url: row.whatsapp_url || null,
-      youtube_url: row.youtube_url || null,
-      twitter_url: row.twitter_url || null,
-      instagram_url: row.instagram_url || null,
-    },
-    products,
-    auth_provider: row.auth_provider || "pi",
-    is_pi_verified: row.is_pi_verified !== false,
-    updated_at: row.updated_at || null,
-  };
+  return new Response(payload as BodyInit, { status, headers });
 }
 
-function dedupePassports(items: ReturnType<typeof projectPassport>[]) {
-  const byUser = new Map<string, ReturnType<typeof projectPassport>>();
-  for (const item of items) {
-    if (!item.username) continue;
-    const prev = byUser.get(item.username);
-    if (!prev) {
-      byUser.set(item.username, item);
-      continue;
-    }
-    const prevScore = (prev.bio ? 2 : 0) + (prev.avatar_url ? 2 : 0) + (prev.products?.length ? 1 : 0);
-    const currScore = (item.bio ? 2 : 0) + (item.avatar_url ? 2 : 0) + (item.products?.length ? 1 : 0);
-    if (currScore > prevScore || (currScore === prevScore && String(item.updated_at || "") > String(prev.updated_at || ""))) {
-      byUser.set(item.username, item);
-    }
-  }
-  return Array.from(byUser.values());
+async function jsonOut(req: Request, body: unknown, status = 200, cacheSeconds = 60): Promise<Response> {
+  const cacheControl =
+    cacheSeconds > 0
+      ? `public, max-age=${cacheSeconds}, s-maxage=${cacheSeconds}, stale-while-revalidate=300`
+      : "no-store";
+  return await respondWithCache(req, JSON.stringify(body), "application/json; charset=utf-8", status, cacheControl);
 }
 
-function projectVilaAd(row: Record<string, unknown>) {
-  const authorClean = normalizeHandle(String(row.pioneer_username || "pioneiro"));
-  return {
-    id: row.id,
-    title: row.title,
-    description: row.description,
-    category: row.category || "geral",
-    plan_tier: row.plan_tier || "bronze",
-    country_code: row.country_code || "GLOBAL",
-    payment_modes: row.payment_modes || "pi",
-    item_price: row.item_price || null,
-    item_currency: row.item_currency || "PI",
-    link_url: row.link_url || null,
-    image_url: row.image_url || null,
-    author: {
-      handle: `@${authorClean}`,
-      name: row.pioneer_name || authorClean,
-      passport_url: `https://hokage22b.com/pioneiro?u=${encodeURIComponent(authorClean)}`,
-    },
-    created_at: row.created_at,
-  };
+async function ok(req: Request, code: string, data: Record<string, unknown>, cacheSeconds = 60): Promise<Response> {
+  return await jsonOut(req, { ok: true, api_version: API_VERSION, code, data }, 200, cacheSeconds);
 }
 
-// Validador Base32 + CRC16-XModem para chaves públicas Pi/Stellar (G...)
-function validatePiPublicAddress(rawAddress: string): { valid: boolean; reason: string; address: string } {
-  const addr = String(rawAddress || "").trim().toUpperCase();
-  if (!addr) return { valid: false, reason: "Endereço vazio.", address: "" };
-  if (addr.startsWith("S")) {
-    return { valid: false, reason: "ALERTA: esta é uma chave SECRETA (S...). Nunca compartilhe.", address: "" };
-  }
-  if (!/^G[A-Z2-7]{55}$/.test(addr)) {
-    return { valid: false, reason: "Formato inválido. Chaves públicas Pi têm 56 caracteres e começam com G.", address: addr };
-  }
-
-  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-  let bits = 0;
-  let value = 0;
-  const bytes: number[] = [];
-  for (let i = 0; i < addr.length; i++) {
-    const idx = alphabet.indexOf(addr[i]);
-    if (idx === -1) return { valid: false, reason: "Caractere Base32 inválido.", address: addr };
-    value = (value << 5) | idx;
-    bits += 5;
-    if (bits >= 8) {
-      bytes.push((value >>> (bits - 8)) & 0xff);
-      bits -= 8;
-    }
-  }
-  if (bytes.length !== 35) return { valid: false, reason: "Comprimento binário inválido.", address: addr };
-
-  // CRC16-XModem sobre os primeiros 33 bytes (version byte + 32-byte pubkey)
-  let crc = 0x0000;
-  for (let i = 0; i < 33; i++) {
-    crc ^= bytes[i] << 8;
-    for (let b = 0; b < 8; b++) {
-      crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;
-    }
-  }
-  const expectedLow = crc & 0xff;
-  const expectedHigh = (crc >>> 8) & 0xff;
-  if (bytes[33] !== expectedLow || bytes[34] !== expectedHigh) {
-    return { valid: false, reason: "Checksum CRC16 inválido (possível erro de digitação).", address: addr };
-  }
-
-  return { valid: true, reason: "Chave pública Pi válida (Base32 + CRC16 OK).", address: addr };
+async function err(req: Request, code: string, message: string, status = 400): Promise<Response> {
+  return await jsonOut(req, { ok: false, api_version: API_VERSION, code, error: message }, status, 0);
 }
 
 function resolveRoute(url: URL): string {
@@ -314,83 +190,275 @@ const PUBLIC_VILA_SELECT =
 const PUBLIC_VILA_LEGACY_SELECT =
   "id, title, description, category, plan_tier, country_code, payment_modes, link_url, image_url, pioneer_username, pioneer_name, created_at";
 
+function getSupabaseClient() {
+  const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
+  const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+  if (!supabaseUrl || !supabaseKey) return null;
+  return createClient(supabaseUrl, supabaseKey);
+}
+
+async function handleValidateWallet(req: Request, url: URL): Promise<Response> {
+  let rawAddress = "";
+  let isLegacyGet = false;
+
+  if (req.method === "POST") {
+    const rawBody = await req.text();
+    if (rawBody.length > 4096) {
+      return await err(req, "PAYLOAD_TOO_LARGE", "Payload excede o limite permitido.", 413);
+    }
+    try {
+      const parsed = rawBody ? (JSON.parse(rawBody) as Record<string, unknown>) : {};
+      rawAddress = typeof parsed?.address === "string" ? parsed.address : String(parsed?.address || "");
+    } catch {
+      return await err(req, "INVALID_JSON", "Corpo JSON inválido.", 400);
+    }
+  } else {
+    isLegacyGet = true;
+    rawAddress = url.searchParams.get("address") || "";
+  }
+
+  const result = validatePiPublicAddress(rawAddress);
+  const payload: Record<string, unknown> = { ...result };
+  if (isLegacyGet) {
+    payload.deprecation_warning =
+      'Prefira POST /v1/tools/validate-wallet com body JSON {"address": "..."} para evitar exposição de chaves S... em logs.';
+  }
+
+  return await ok(req, "WALLET_VALIDATION", payload, 0);
+}
+
 serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: PUBLIC_CORS_HEADERS });
   }
-  if (req.method !== "GET") {
-    return err("METHOD_NOT_ALLOWED", "A API pública HOKAGE22B aceita apenas requisições GET.", 405);
+
+  const url = new URL(req.url);
+  const route = resolveRoute(url).replace(/\/+$/, "") || "/";
+
+  if (req.method === "POST" && route !== "/tools/validate-wallet") {
+    return await err(
+      req,
+      "METHOD_NOT_ALLOWED",
+      "POST é aceito apenas em /v1/tools/validate-wallet. Demais rotas aceitam GET.",
+      405,
+    );
+  }
+  if (req.method !== "GET" && req.method !== "POST") {
+    return await err(req, "METHOD_NOT_ALLOWED", "Método HTTP não suportado na API pública HOKAGE22B.", 405);
   }
 
   try {
-    const url = new URL(req.url);
-    const route = resolveRoute(url).replace(/\/+$/, "") || "/";
+    const apiBaseUrl = resolveApiBaseUrl(url);
 
-    // 0. Índice da API
+    // 0. Índice da API & OpenAPI 3.1
     if (route === "/" || route === "/health") {
-      return ok("API_READY", {
-        service: "HOKAGE22B Public API",
-        tagline: "Seja pioneiro. Torne-se Hokage.",
-        endpoints: [
-          "GET /v1/passaportes",
-          "GET /v1/passaportes?u=hokage22b",
-          "GET /v1/monte-hokage",
-          "GET /v1/vila?country=BR&category=servico&payment=pi",
-          "GET /v1/tools/validate-wallet?address=G...",
-          "GET /v1/tools/pi-price?currency=BRL",
-          "GET /v1/stats",
-        ],
-        docs_url: "https://hokage22b.com/construir",
-      }, 300);
+      return await ok(
+        req,
+        "API_READY",
+        {
+          service: "HOKAGE22B Public API",
+          tagline: "Seja pioneiro. Torne-se Hokage.",
+          endpoints: [
+            "GET /v1/passaportes",
+            "GET /v1/passaportes?u=hokage22b",
+            "GET /v1/passaportes?u=hokage22b&include_avatar=false",
+            "GET /v1/passaportes/avatar?u=hokage22b",
+            "GET /v1/monte-hokage",
+            "GET /v1/vila?country=BR&category=servico&payment=pi",
+            "POST /v1/tools/validate-wallet",
+            "GET /v1/tools/validate-wallet?address=G...",
+            "GET /v1/tools/pi-price?currency=BRL",
+            "GET /v1/tools/convert?amount=7.5&from=PI&to=BRL",
+            "GET /v1/badge?u=hokage22b&theme=dark",
+            "GET /v1/openapi.json",
+            "GET /v1/stats",
+          ],
+          docs_url: "https://hokage22b.com/construir",
+        },
+        300,
+      );
     }
 
-    // 1. Ferramenta Stateless: Validador de Chave Pública Pi
+    if (route === "/openapi.json") {
+      const spec = buildOpenApiSpec(apiBaseUrl);
+      return await respondWithCache(
+        req,
+        JSON.stringify(spec, null, 2),
+        "application/json; charset=utf-8",
+        200,
+        "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+      );
+    }
+
+    // 1. Ferramenta Stateless: Validador de Chave Pública Pi (POST preferencial + GET legado)
     if (route === "/tools/validate-wallet") {
-      const address = url.searchParams.get("address") || "";
-      const result = validatePiPublicAddress(address);
-      return ok("WALLET_VALIDATION", result, 0);
+      return await handleValidateWallet(req, url);
     }
 
     // 2. Ferramenta Stateless: Cotação Pi Normalizada (cache 5 min por moeda + fallback OKX)
     if (route === "/tools/pi-price") {
-      const currency = String(url.searchParams.get("currency") || "BRL").trim().toLowerCase().replace(/[^a-z]/g, "") || "brl";
-      const now = Date.now();
-      const cached = priceCache.get(currency);
-      if (cached && now < cached.expiresAt) {
-        return ok("PI_PRICE", { ...cached.data, cached: true }, 60);
+      const currency =
+        String(url.searchParams.get("currency") || "BRL").trim().toLowerCase().replace(/[^a-z]/g, "") || "brl";
+      const result = await getPiPriceCached(currency);
+      if (!result) {
+        return await err(req, "PRICE_UPSTREAM_UNAVAILABLE", "Fonte de cotação temporariamente indisponível.", 502);
       }
-
-      const fresh = await fetchPiPriceWithFallback(currency);
-      if (fresh) {
-        priceCache.set(currency, { data: fresh, expiresAt: now + 5 * 60_000 });
-        return ok("PI_PRICE", { ...fresh, cached: false }, 60);
-      }
-
-      if (cached) {
-        return ok("PI_PRICE", { ...cached.data, cached: true, stale: true }, 30);
-      }
-
-      return err("PRICE_UPSTREAM_UNAVAILABLE", "Fonte de cotação temporariamente indisponível.", 502);
+      const cacheSecs = result.stale ? 30 : 60;
+      const body: Record<string, unknown> = { ...result.data, cached: result.cached };
+      if (result.stale) body.stale = true;
+      return await ok(req, "PI_PRICE", body, cacheSecs);
     }
 
-    // Conexão Supabase para endpoints de leitura
-    const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
-    const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? Deno.env.get("SUPABASE_ANON_KEY") ?? "";
-    if (!supabaseUrl || !supabaseKey) {
-      return err("SERVER_MISCONFIGURED", "Ambiente Supabase não configurado.", 500);
-    }
-    const supabase = createClient(supabaseUrl, supabaseKey);
+    // 2b. Conversor instantâneo PI <-> BRL|USD|EUR
+    if (route === "/tools/convert") {
+      const amountParam = url.searchParams.get("amount");
+      if (amountParam == null || amountParam.trim() === "") {
+        return await err(req, "INVALID_AMOUNT", "Informe o parâmetro numérico 'amount'.", 400);
+      }
+      const fromNorm = normalizeCurrencyCode(url.searchParams.get("from") || "PI");
+      const toNorm = normalizeCurrencyCode(url.searchParams.get("to") || "BRL");
+      if (!fromNorm || !toNorm) {
+        return await err(req, "UNSUPPORTED_CURRENCY", "Moedas suportadas: PI, BRL, USD, EUR.", 400);
+      }
 
-    // 3. Passaporte(s) do Pioneiro
+      let priceData: Record<string, unknown> = {};
+      if (fromNorm !== toNorm && (fromNorm === "PI" || toNorm === "PI")) {
+        const fiatLower = (fromNorm === "PI" ? toNorm : fromNorm).toLowerCase();
+        const cached = await getPiPriceCached(fiatLower);
+        if (!cached) {
+          return await err(req, "PRICE_UPSTREAM_UNAVAILABLE", "Fonte de cotação temporariamente indisponível.", 502);
+        }
+        priceData = { ...cached.data, cached: cached.cached };
+      }
+
+      const conv = convertPiAmount(amountParam, fromNorm, toNorm, priceData);
+      if (!conv.ok) {
+        return await err(req, conv.code, conv.error, 400);
+      }
+      return await ok(req, "CONVERSION_OK", conv as unknown as Record<string, unknown>, 60);
+    }
+
+    // Conexão Supabase para endpoints com leitura em banco
+    const supabase = getSupabaseClient();
+    if (!supabase) {
+      return await err(req, "SERVER_MISCONFIGURED", "Ambiente Supabase não configurado.", 500);
+    }
+
+    // 3a. Avatar binário otimizado e cacheável
+    if (route === "/passaportes/avatar") {
+      const rawU = url.searchParams.get("u") ?? url.searchParams.get("username");
+      const cleanU = normalizeHandle(rawU);
+      if (!cleanU || !/^[a-z0-9_.-]{2,32}$/.test(cleanU)) {
+        return await err(req, "INVALID_USERNAME", "Informe um parâmetro ?u=username válido.", 400);
+      }
+
+      const escapedU = cleanU.replace(/[\\%_]/g, "\\$&");
+      const { data, error } = await supabase
+        .from("pioneiros")
+        .select("username, avatar_url, updated_at")
+        .or(`username.ilike.${escapedU},username.ilike.@${escapedU}`)
+        .order("updated_at", { ascending: false })
+        .limit(5);
+
+      if (error) throw error;
+
+      const row = (data || []).find((r) => typeof r.avatar_url === "string" && r.avatar_url.trim().length > 0);
+      if (!row || !row.avatar_url) {
+        return await err(req, "AVATAR_NOT_FOUND", `Avatar de @${cleanU} não encontrado.`, 404);
+      }
+
+      const decoded = decodeBase64DataImage(row.avatar_url);
+      if (decoded) {
+        return await respondWithCache(
+          req,
+          decoded.bytes,
+          decoded.contentType,
+          200,
+          "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+          { "X-Content-Type-Options": "nosniff" },
+        );
+      }
+
+      const externalUrl = normalizePublicUrl(row.avatar_url, { allowRelativeSitePath: true, maxLength: 600 });
+      if (externalUrl) {
+        return new Response(null, {
+          status: 302,
+          headers: {
+            ...PUBLIC_CORS_HEADERS,
+            Location: externalUrl,
+            "Cache-Control": "public, max-age=3600, s-maxage=86400",
+            "X-Hokage-API-Version": API_VERSION,
+          },
+        });
+      }
+
+      return await err(req, "AVATAR_NOT_FOUND", `Avatar de @${cleanU} indisponível.`, 404);
+    }
+
+    // 3b. Badge SVG Dinâmico anti-XSS
+    if (route === "/badge") {
+      const rawU = url.searchParams.get("u") ?? url.searchParams.get("username");
+      const cleanU = rawU ? normalizeHandle(rawU) : "pioneiro";
+      if (rawU && !/^[a-z0-9_.-]{2,32}$/.test(cleanU)) {
+        return await err(req, "INVALID_USERNAME", "Identificador @username inválido.", 400);
+      }
+      const theme = String(url.searchParams.get("theme") || "dark").toLowerCase() === "light" ? "light" : "dark";
+      const customLabel = url.searchParams.get("label")?.slice(0, 28);
+
+      let tier: "hokage" | "construtor" | "pioneiro" = "pioneiro";
+      let isFounder = cleanU === "hokage22b";
+
+      if (rawU) {
+        const escapedU = cleanU.replace(/[\\%_]/g, "\\$&");
+        const { data, error } = await supabase
+          .from("pioneiros")
+          .select("username, is_ambassador, referral_qualified_count, wallet_address, products, reputation_score")
+          .or(`username.ilike.${escapedU},username.ilike.@${escapedU}`)
+          .order("reputation_score", { ascending: false })
+          .limit(1)
+          .maybeSingle();
+
+        if (error) throw error;
+        if (data) {
+          tier = computeJourneyTier(data);
+          isFounder = normalizeHandle(data.username) === "hokage22b";
+        }
+      }
+
+      const svg = buildBadgeSvg({
+        handle: cleanU,
+        tier,
+        isFounder,
+        theme,
+        label: customLabel,
+      });
+
+      return await respondWithCache(
+        req,
+        svg,
+        "image/svg+xml; charset=utf-8",
+        200,
+        "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+        { "X-Content-Type-Options": "nosniff" },
+      );
+    }
+
+    // 3c. Passaporte(s) do Pioneiro
     if (route === "/passaportes") {
+      const includeAvatar = parseBooleanParam(url.searchParams.get("include_avatar"), true);
+      const excludeSocials = parseExcludeSocials(url.searchParams.get("exclude_socials"));
+      const excludeCommunityLinks = parseBooleanParam(url.searchParams.get("exclude_community_links"), false);
+      const projOpts = { includeAvatar, apiBaseUrl, excludeSocials, excludeCommunityLinks };
+
       const rawU = url.searchParams.get("u") ?? url.searchParams.get("username");
       if (rawU !== null && rawU.trim() !== "") {
-        const cleanU = rawU.trim().replace(/^@+/, "").toLowerCase();
+        const cleanU = normalizeHandle(rawU);
         if (!/^[a-z0-9_.-]{2,32}$/.test(cleanU)) {
-          return err(
+          return await err(
+            req,
             "INVALID_USERNAME",
             "Identificador @username inválido. Use apenas letras, números e underline (2 a 32 caracteres).",
-            400
+            400,
           );
         }
         const escapedU = cleanU.replace(/[\\%_]/g, "\\$&");
@@ -403,8 +471,8 @@ serve(async (req: Request) => {
           .maybeSingle();
 
         if (error) throw error;
-        if (!data) return err("PASSPORT_NOT_FOUND", `Passaporte @${cleanU} não encontrado.`, 404);
-        return ok("PASSPORT_DETAIL", { passport: projectPassport(data) }, 60);
+        if (!data) return await err(req, "PASSPORT_NOT_FOUND", `Passaporte @${cleanU} não encontrado.`, 404);
+        return await ok(req, "PASSPORT_DETAIL", { passport: projectPassport(data, projOpts) }, 60);
       }
 
       const limit = clampLimit(url.searchParams.get("limit"));
@@ -420,7 +488,7 @@ serve(async (req: Request) => {
 
       if (error) throw error;
 
-      let deduped = dedupePassports((data || []).map(projectPassport));
+      let deduped = dedupePassports((data || []).map((row) => projectPassport(row, projOpts)));
       if (tierFilter === "hokage" || tierFilter === "construtor" || tierFilter === "pioneiro") {
         deduped = deduped.filter((item) => item.journey_tier === tierFilter);
       }
@@ -429,15 +497,23 @@ serve(async (req: Request) => {
       }
       const items = deduped.slice(offset, offset + limit);
 
-      return ok("PASSPORT_LIST", {
-        items,
-        meta: { count: items.length, total: deduped.length, limit, offset },
-      }, 60);
+      return await ok(
+        req,
+        "PASSPORT_LIST",
+        {
+          items,
+          meta: { count: items.length, total: deduped.length, limit, offset },
+        },
+        60,
+      );
     }
 
     // 4. Monte Hokage (Líderes por Mérito)
     if (route === "/monte-hokage") {
       const limit = clampLimit(url.searchParams.get("limit"));
+      const includeAvatar = parseBooleanParam(url.searchParams.get("include_avatar"), true);
+      const projOpts = { includeAvatar, apiBaseUrl };
+
       const { data, error } = await supabase
         .from("pioneiros")
         .select(PUBLIC_PIONEER_SELECT)
@@ -446,13 +522,18 @@ serve(async (req: Request) => {
         .limit(limit * 4);
 
       if (error) throw error;
-      const leaders = dedupePassports((data || []).map(projectPassport)).slice(0, limit);
-      return ok("MONTE_HOKAGE", {
-        title: "O Monte Hokage",
-        subtitle: "Líderes e construtores reconhecidos por contribuição real.",
-        leaders,
-        meta: { count: leaders.length },
-      }, 120);
+      const leaders = dedupePassports((data || []).map((row) => projectPassport(row, projOpts))).slice(0, limit);
+      return await ok(
+        req,
+        "MONTE_HOKAGE",
+        {
+          title: "O Monte Hokage",
+          subtitle: "Líderes e construtores reconhecidos por contribuição real.",
+          leaders,
+          meta: { count: leaders.length },
+        },
+        120,
+      );
     }
 
     // 5. A Vila · Central P2P
@@ -463,6 +544,7 @@ serve(async (req: Request) => {
       const category = String(url.searchParams.get("category") || "").trim().toLowerCase();
       const payment = String(url.searchParams.get("payment") || "").trim().toLowerCase();
       const plan = String(url.searchParams.get("plan") || "").trim().toLowerCase();
+      const searchQ = String(url.searchParams.get("q") || "").trim().toLowerCase();
 
       const buildVilaQuery = (selectCols: string) => {
         let q = supabase
@@ -486,11 +568,24 @@ serve(async (req: Request) => {
       }
       if (error) throw error;
 
-      const items = (data || []).map(projectVilaAd);
-      return ok("VILA_FEED", {
-        items,
-        meta: { count: items.length, limit, offset },
-      }, 60);
+      let items = (data || []).map(projectVilaAd);
+      if (searchQ) {
+        items = items.filter(
+          (item) =>
+            String(item.title || "").toLowerCase().includes(searchQ) ||
+            String(item.description || "").toLowerCase().includes(searchQ),
+        );
+      }
+
+      return await ok(
+        req,
+        "VILA_FEED",
+        {
+          items,
+          meta: { count: items.length, limit, offset },
+        },
+        60,
+      );
     }
 
     // 6. Estatísticas Públicas Agregadas
@@ -501,7 +596,7 @@ serve(async (req: Request) => {
       ]);
 
       const uniqueUsers = new Map<string, boolean>();
-      for (const r of (passRows || [])) {
+      for (const r of passRows || []) {
         const u = normalizeHandle(String(r.username || ""));
         if (!u) continue;
         const isHok = Boolean(r.is_ambassador) || Number(r.referral_qualified_count || 0) >= 5 || u === "hokage22b";
@@ -509,17 +604,22 @@ serve(async (req: Request) => {
       }
       const hokageCount = Array.from(uniqueUsers.values()).filter(Boolean).length;
 
-      return ok("ECOSYSTEM_STATS", {
-        passaportes_ativos: uniqueUsers.size,
-        anuncios_vila_ativos: vilaActiveCount || 0,
-        monte_hokage_membros: hokageCount,
-        updated_at: new Date().toISOString(),
-      }, 120);
+      return await ok(
+        req,
+        "ECOSYSTEM_STATS",
+        {
+          passaportes_ativos: uniqueUsers.size,
+          anuncios_vila_ativos: vilaActiveCount || 0,
+          monte_hokage_membros: hokageCount,
+          updated_at: new Date().toISOString(),
+        },
+        120,
+      );
     }
 
-    return err("ROUTE_NOT_FOUND", `Rota '${route}' não encontrada. Consulte GET /v1/health.`, 404);
+    return await err(req, "ROUTE_NOT_FOUND", `Rota '${route}' não encontrada. Consulte GET /v1/health.`, 404);
   } catch (e) {
-    console.error("public-api error:", e);
-    return err("INTERNAL_ERROR", "Erro ao processar consulta pública.", 500);
+    console.error("public-api error:", e instanceof Error ? e.message : "unexpected_error");
+    return await err(req, "INTERNAL_ERROR", "Erro ao processar consulta pública.", 500);
   }
 });
