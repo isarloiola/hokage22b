@@ -16,29 +16,23 @@
     {
       heading: 'Principal',
       items: [
-        { href: 'mural', match: ['mural'], label: '🏘️ A Vila (Classificados)', desktopLabel: 'A Vila', color: 'var(--amber-light)' },
-        { href: 'pioneiro', match: ['pioneiro'], label: '🪪 Hokage ID (Passaporte)', desktopLabel: 'Hokage ID', color: 'var(--accent-light)' },
-        { href: 'business', match: ['business', 'empresas'], label: '🏢 Hokage Business (Pi DEX)', desktopLabel: 'Business', color: '#34d399' },
-        { href: 'zero', match: ['zero'], label: '📘 Aprender (Pi do Zero)', desktopLabel: 'Aprender', color: '#fde68a' },
-        { href: 'explorar', match: ['explorar', 'diretorio'], label: '🌐 Explorar Pioneiros', desktopLabel: null, color: '#a7f3d0' }
+        { href: 'ia-na-pratica', match: ['ia-na-pratica'], label: '📘 E-book IA na Prática', desktopLabel: 'E-book IA', color: '#fde68a', track: 'ebook_cta_click' },
+        { href: 'mural', match: ['mural'], label: '🏘️ A Vila', desktopLabel: 'A Vila', color: 'var(--amber-light)', track: 'view_offers_click' },
+        { href: 'pioneiro', match: ['pioneiro', 'explorar', 'diretorio'], label: '🪪 Passaporte Hokage', desktopLabel: 'Passaporte', color: 'var(--accent-light)' },
+        { href: 'ferramentas', match: ['ferramentas'], label: '🛠️ Ferramentas', desktopLabel: 'Ferramentas', color: '#6ee7b7' },
+        { href: 'zero', match: ['zero', 'um', 'alem-do-clique', 'jornada'], label: '🛡️ Aprender Pi', desktopLabel: 'Aprender', color: '#e4e4e7' }
       ]
     },
     {
-      heading: 'Trilha & Guias',
+      heading: 'Mais',
       items: [
-        { href: 'jornada', match: ['jornada'], label: '🧭 Jornada Guiada (30s)', desktopLabel: null },
-        { href: 'um', match: ['um', 'alem-do-clique'], label: '🚀 Passo 1: Além do Clique', desktopLabel: null, color: 'var(--amber-light)' },
-        { href: 'ebooks', match: ['ebooks'], label: '📚 E-books Oficiais', desktopLabel: 'E-books', color: '#fde68a' }
-      ]
-    },
-    {
-      heading: 'Ecossistema & Devs',
-      items: [
+        { href: 'business', match: ['business', 'empresas'], label: '🏢 Hokage Business', desktopLabel: null, color: '#34d399' },
+        { href: 'construir', match: ['construir', 'desenvolvedores'], label: '⚡ Construir / API', desktopLabel: null },
+        { href: 'ebooks', match: ['ebooks'], label: '📚 Outros e-books', desktopLabel: null },
+        { href: 'regras-negociacao#verificacao', match: ['regras-negociacao'], label: '✓ Como funciona a verificação', desktopLabel: null },
+        { href: 'regras-negociacao#regras', match: ['regras-negociacao'], label: '🛡️ Regras de negociação segura', desktopLabel: null },
         { href: 'monte', match: ['monte'], label: '🏔️ Monte Hokage', desktopLabel: null, color: '#fb923c' },
-        { href: 'ferramentas', match: ['ferramentas'], label: '🛠️ Ferramentas Web3', desktopLabel: null, color: '#6ee7b7' },
-        { href: 'vender', match: ['vender'], label: '🏷️ Como Vender', desktopLabel: null },
-        { href: 'construir', match: ['construir', 'desenvolvedores'], label: '⚡ Construir (API & Devs)', desktopLabel: null },
-        { href: 'sobre', match: ['sobre'], label: '✦ Sobre & Parcerias', desktopLabel: null }
+        { href: 'sobre#contato', match: ['sobre'], label: '✉️ Contato', desktopLabel: null }
       ]
     }
   ];
@@ -80,7 +74,8 @@
       const links = group.items.map(function (item) {
         const isActive = item.match.indexOf(current) !== -1;
         const colorStyle = item.color ? ('color:' + item.color + ';') : '';
-        return '<a href="' + item.href + '" style="' + colorStyle + 'font-weight:700;"' +
+        const trackAttr = item.track ? (' data-track="' + item.track + '"') : '';
+        return '<a href="' + item.href + '" style="' + colorStyle + 'font-weight:700;"' + trackAttr +
           (isActive ? ' aria-current="page"' : '') + '>' + item.label + '</a>';
       }).join('');
       return (
@@ -93,8 +88,8 @@
 
     const authDrawerBtn = !hasLoggedSession()
       ? (isPiBrowserEnv()
-          ? '<a href="pioneiro" class="portal-btn portal-btn--outline portal-btn--full" style="display:flex;align-items:center;justify-content:center;width:100%;padding:11px 16px;border-radius:12px;text-decoration:none;font-weight:700;margin-bottom:8px;border-color:rgba(139,92,246,0.45);color:#c4b5fd">⚡ Conectar no Pi Browser</a>'
-          : '<a href="pioneiro?criar=1" class="portal-btn portal-btn--outline portal-btn--full" style="display:flex;align-items:center;justify-content:center;width:100%;padding:11px 16px;border-radius:12px;text-decoration:none;font-weight:700;margin-bottom:8px;border-color:rgba(56,189,248,0.45);color:#bae6fd">👤 Entrar / Criar Conta</a>')
+          ? '<a href="pioneiro" data-track="create_passport_click" class="portal-btn portal-btn--outline portal-btn--full" style="display:flex;align-items:center;justify-content:center;width:100%;padding:11px 16px;border-radius:12px;text-decoration:none;font-weight:700;margin-bottom:8px;border-color:rgba(139,92,246,0.45);color:#c4b5fd">⚡ Entrar / Passaporte</a>'
+          : '<a href="pioneiro?criar=1" data-track="create_passport_click" class="portal-btn portal-btn--outline portal-btn--full" style="display:flex;align-items:center;justify-content:center;width:100%;padding:11px 16px;border-radius:12px;text-decoration:none;font-weight:700;margin-bottom:8px;border-color:rgba(56,189,248,0.45);color:#bae6fd">👤 Entrar / Criar Passaporte</a>')
       : '';
 
     return (
@@ -106,8 +101,8 @@
         '<div class="portal-drawer__nav">' + drawerNav + '</div>' +
         '<div style="padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);margin-top:8px">' +
           authDrawerBtn +
-          '<a href="jornada" class="portal-btn portal-btn--primary portal-btn--full" style="display:flex;align-items:center;justify-content:center;width:100%;padding:12px 16px;border-radius:12px;text-decoration:none;font-weight:800;background:linear-gradient(135deg,#f97316,#f59e0b);color:#09090b">' +
-            '🚀 Começar Minha Jornada' +
+          '<a href="ia-na-pratica" data-track="ebook_cta_click" class="portal-btn portal-btn--primary portal-btn--full" style="display:flex;align-items:center;justify-content:center;width:100%;padding:12px 16px;border-radius:12px;text-decoration:none;font-weight:800;background:linear-gradient(135deg,#f97316,#f59e0b);color:#09090b">' +
+            '📘 Conhecer E-book IA na Prática →' +
           '</a>' +
         '</div>' +
       '</div>'
@@ -217,7 +212,7 @@
               ? 'white-space:nowrap;font-weight:700;text-decoration:none;border-color:rgba(56,189,248,0.45);color:#7dd3fc'
               : 'white-space:nowrap;font-weight:700;text-decoration:none;border-color:rgba(16,185,129,0.45);color:#6ee7b7';
             const chipIcon = isWebOnly ? '🌐' : '🟢';
-            const chipTitle = isWebOnly ? 'Meu Passaporte Web' : 'Meu Passaporte Pi';
+            const chipTitle = isWebOnly ? 'Conta criada (Passaporte Hokage sem verificação Pi)' : 'Meu Passaporte Hokage';
             return (
               '<a href="pioneiro?u=' + encodeURIComponent(clean) + '" class="portal-btn portal-btn--outline portal-btn--sm portal-btn--desktop-only" ' +
                 'style="' + chipStyle + '" title="' + chipTitle + '">' +
@@ -227,8 +222,8 @@
           }
         } else if (parsed && parsed.authType === 'web2') {
           return (
-            '<a href="pioneiro?setup=web2" class="portal-btn portal-btn--outline portal-btn--sm" ' +
-              'style="white-space:nowrap;font-weight:700;text-decoration:none;border-color:rgba(56,189,248,0.45);color:#bae6fd" title="Finalizar meu Passaporte">' +
+            '<a href="pioneiro?setup=web2" data-track="create_passport_click" class="portal-btn portal-btn--outline portal-btn--sm" ' +
+              'style="white-space:nowrap;font-weight:700;text-decoration:none;border-color:rgba(56,189,248,0.45);color:#bae6fd" title="Finalizar meu Passaporte Hokage">' +
               '✨ Escolher @usuário' +
             '</a>'
           );
@@ -237,16 +232,16 @@
     } catch (_) {}
     if (!isPiBrowserEnv()) {
       return (
-        '<a href="pioneiro?criar=1" class="portal-btn portal-btn--outline portal-btn--sm" ' +
-          'style="white-space:nowrap;font-weight:700;text-decoration:none;border-color:rgba(56,189,248,0.45);color:#bae6fd" title="Entrar ou criar conta grátis">' +
+        '<a href="pioneiro?criar=1" data-track="create_passport_click" class="portal-btn portal-btn--outline portal-btn--sm" ' +
+          'style="white-space:nowrap;font-weight:700;text-decoration:none;border-color:rgba(56,189,248,0.45);color:#bae6fd" title="Entrar ou criar conta">' +
           '👤 Entrar' +
         '</a>'
       );
     }
     return (
-      '<a href="pioneiro" class="portal-btn portal-btn--outline portal-btn--sm" ' +
-        'style="white-space:nowrap;font-weight:700;text-decoration:none;border-color:rgba(139,92,246,0.45);color:#c4b5fd" title="Conectar no Pi Browser">' +
-        '⚡ Pi' +
+      '<a href="pioneiro" data-track="create_passport_click" class="portal-btn portal-btn--outline portal-btn--sm" ' +
+        'style="white-space:nowrap;font-weight:700;text-decoration:none;border-color:rgba(139,92,246,0.45);color:#c4b5fd" title="Entrar no Pi Browser">' +
+        '⚡ Entrar' +
       '</a>'
     );
   }
@@ -275,8 +270,9 @@
         const activeStyle = isActive
           ? 'text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;'
           : '';
+        const trackAttr = item.track ? (' data-track="' + item.track + '"') : '';
         desktopItems.push(
-          '<li><a href="' + item.href + '" style="' + colorStyle + 'font-weight:700;white-space:nowrap;' + activeStyle + '"' +
+          '<li><a href="' + item.href + '" style="' + colorStyle + 'font-weight:700;white-space:nowrap;' + activeStyle + '"' + trackAttr +
             (isActive ? ' aria-current="page"' : '') + '>' + item.desktopLabel + '</a></li>'
         );
       });
@@ -286,14 +282,13 @@
     injectHeaderMoreStyles();
 
     const moreLinks = [
-      { href: 'explorar', match: ['explorar', 'diretorio'], label: '🌐 Explorar Pioneiros' },
-      { href: 'jornada', match: ['jornada'], label: '🧭 Jornada Guiada (30s)' },
-      { href: 'um', match: ['um', 'alem-do-clique'], label: '🚀 Passo 1: Além do Clique' },
+      { href: 'business', match: ['business', 'empresas'], label: '🏢 Hokage Business' },
+      { href: 'construir', match: ['construir', 'desenvolvedores'], label: '⚡ Construir / API' },
+      { href: 'ebooks', match: ['ebooks'], label: '📚 Outros e-books' },
+      { href: 'regras-negociacao#verificacao', match: ['regras-negociacao'], label: '✓ Como funciona a verificação' },
+      { href: 'regras-negociacao#regras', match: ['regras-negociacao'], label: '🛡️ Regras de negociação segura' },
       { href: 'monte', match: ['monte'], label: '🏔️ Monte Hokage' },
-      { href: 'ferramentas', match: ['ferramentas'], label: '🛠️ Ferramentas Web3' },
-      { href: 'vender', match: ['vender'], label: '🏷️ Como Vender' },
-      { href: 'construir', match: ['construir', 'desenvolvedores'], label: '⚡ Construir (API & Devs)' },
-      { href: 'sobre', match: ['sobre'], label: '✦ Sobre & Parcerias' }
+      { href: 'sobre#contato', match: ['sobre'], label: '✉️ Contato' }
     ].map(function (item) {
       const isActive = item.match.indexOf(current) !== -1;
       return '<a href="' + item.href + '"' + (isActive ? ' aria-current="page" style="background:rgba(139,92,246,0.18);color:#fff"' : '') + '>' + item.label + '</a>';
@@ -325,9 +320,6 @@
             '<div class="portal-header__actions">' +
               '<div class="lang-mount-point"></div>' +
               userChipHtml +
-              '<a href="jornada" class="portal-btn portal-btn--primary portal-btn--sm portal-btn--desktop-only" style="white-space:nowrap;font-weight:800;text-decoration:none;background:linear-gradient(135deg,#f97316,#f59e0b);color:#09090b">' +
-                '🚀 Jornada' +
-              '</a>' +
               '<button type="button" class="portal-burger" id="portal-burger-btn" aria-label="Abrir Menu" aria-expanded="false">☰</button>' +
             '</div>' +
           '</div>' +

@@ -116,7 +116,7 @@
     return String(raw).replace(/^@+/, '').trim();
   }
 
-  // 4. Atualização de Elementos Visuais com status do pioneiro (Pi-First ou Membro Web)
+  // 4. Atualização de Elementos Visuais com status da conta (Pi conectado ou Conta criada)
   function updateAuthUi(user) {
     if (user && (user.authType === 'web2' || user.authType === 'hybrid')) {
       authenticatedUser = user;
@@ -131,16 +131,16 @@
       if (handle) {
         const shortHandle = handle.length > 7 ? handle.slice(0, 6) + '…' : handle;
         btn.innerHTML = `<span style="color:${dotColor};flex-shrink:0;line-height:1">●</span><span class="pi-btn-full" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">@${escapeHtml(handle)}</span><span class="pi-btn-short" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">@${escapeHtml(shortHandle)}</span>`;
-        btn.title = isWebOnly ? `Membro Web @${handle} — Clique para gerenciar` : `Conectado como @${handle} — Clique para gerenciar`;
+        btn.title = isWebOnly ? `Conta criada @${handle} (sem verificação Pi) — Clique para gerenciar` : `Conectado como @${handle} — Clique para gerenciar`;
       } else if (isWebOnly) {
-        btn.innerHTML = `<span class="pi-btn-full" style="white-space:nowrap">🌐 Conta Web</span><span class="pi-btn-short" style="white-space:nowrap">🌐 Web</span>`;
-        btn.title = 'Sessão Web ativa — escolha seu @usuário no Passaporte';
+        btn.innerHTML = `<span class="pi-btn-full" style="white-space:nowrap">🌐 Conta criada</span><span class="pi-btn-short" style="white-space:nowrap">🌐 Conta</span>`;
+        btn.title = 'Conta criada com e-mail ou Google — escolha seu @usuário no Passaporte Hokage';
       } else if (inPi) {
         btn.innerHTML = `<span class="pi-btn-full" style="white-space:nowrap">⚡ Conectar Pi</span><span class="pi-btn-short" style="white-space:nowrap">⚡ Pi</span>`;
         btn.title = 'Fazer login com Pi Network';
       } else {
-        btn.innerHTML = `<span class="pi-btn-full" style="white-space:nowrap">👤 Entrar / Criar Conta</span><span class="pi-btn-short" style="white-space:nowrap">👤 Entrar</span>`;
-        btn.title = 'Entrar ou criar conta grátis';
+        btn.innerHTML = `<span class="pi-btn-full" style="white-space:nowrap">👤 Entrar</span><span class="pi-btn-short" style="white-space:nowrap">Entrar</span>`;
+        btn.title = 'Entrar ou criar conta';
       }
     });
 
@@ -148,10 +148,10 @@
     if (statusText) {
       if (handle) {
         statusText.innerHTML = isWebOnly
-          ? `<span style="color:#38bdf8;font-weight:700">🌐 Membro Web:</span> @${escapeHtml(handle)}`
+          ? `<span style="color:#38bdf8;font-weight:700">🌐 Conta criada:</span> @${escapeHtml(handle)}`
           : `<span style="color:#10b981;font-weight:700">🟢 Conectado:</span> @${escapeHtml(handle)}`;
       } else if (isWebOnly) {
-        statusText.innerHTML = `<span style="color:#38bdf8;font-weight:700">🌐 Sessão Web ativa</span>`;
+        statusText.innerHTML = `<span style="color:#38bdf8;font-weight:700">🌐 Conta criada</span>`;
       } else {
         statusText.textContent = '⚪ Não conectado';
       }
@@ -354,7 +354,7 @@
           ${authenticatedUser ? (
             authenticatedUser.authType === 'web2' && !authenticatedUser.is_pi_verified ? `
               <div style="text-align:center;color:#7dd3fc;font-weight:700;padding:12px;background:rgba(56,189,248,0.1);border-radius:var(--radius-sm);border:1px solid rgba(56,189,248,0.3)">
-                🌐 Sessão Membro Web ativa${authenticatedUser.username ? (' como @' + escapeHtml(formatUserHandle(authenticatedUser.username))) : (authenticatedUser.email ? (' (' + escapeHtml(authenticatedUser.email) + ')') : '')}
+                🌐 Conta criada (sem verificação Pi)${authenticatedUser.username ? (' · @' + escapeHtml(formatUserHandle(authenticatedUser.username))) : (authenticatedUser.email ? (' (' + escapeHtml(authenticatedUser.email) + ')') : '')}
               </div>
               ${authenticatedUser.username ? `
                 <a href="pioneiro?u=${encodeURIComponent(formatUserHandle(authenticatedUser.username))}" class="portal-btn portal-btn--primary portal-btn--full" style="text-align:center;text-decoration:none;font-weight:700;padding:13px;font-size:0.95rem;display:flex;align-items:center;justify-content:center;gap:8px">
@@ -1449,7 +1449,7 @@
         </div>
 
         <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);border-radius:var(--radius-sm);padding:12px;margin-bottom:16px;font-size:0.82rem;color:#a7f3d0;line-height:1.45">
-          ✓ <strong>Publicação Instantânea:</strong> Ao pagar na Testnet, seu anúncio entra imediatamente no ar na Vila · Central P2P, sem necessidade de aprovação por administrador!
+          ✓ <strong>Publicação Instantânea:</strong> Ao pagar na Testnet, seu anúncio entra imediatamente no ar em A Vila, sem necessidade de aprovação por administrador!
         </div>
 
         <button type="button" class="portal-btn portal-btn--amber portal-btn--full" onclick="document.getElementById('pi-testnet-info-modal').classList.remove('active')" style="padding:12px;font-weight:700">

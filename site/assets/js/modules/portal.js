@@ -513,7 +513,27 @@
     openModal('modal-pagamento-pi');
   }
 
-  // ─── 8. Prévia Ao Vivo da Vila na Home (Zero Anúncios Fake) ─
+  // ─── 8. Prévia Ao Vivo da Vila na Home (Somente Dados Reais) ─
+  function formatHomeCountry(code) {
+    const c = String(code || '').trim().toUpperCase();
+    if (!c || c === 'GLOBAL') return 'Online / Global';
+    const names = { BR: 'Brasil', US: 'EUA', PT: 'Portugal', ES: 'Espanha', NG: 'Nigéria', PH: 'Filipinas', VN: 'Vietnã', IN: 'Índia', EU: 'Europa' };
+    return names[c] || c;
+  }
+
+  function resolveSellerVerificationBadge(passport) {
+    if (!passport || typeof passport !== 'object') return '';
+    if (passport.is_pi_verified === false) {
+      return '<span title="Conta criada com e-mail ou Google — ainda não é verificação Pi" style="font-size:0.66rem;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.36);color:#7dd3fc;padding:2px 7px;border-radius:999px;font-weight:700">🌐 Conta criada</span>';
+    }
+    const hasWallet = Boolean(passport.wallet_address && String(passport.wallet_address).indexOf('G') === 0);
+    const tier = String(passport.journey_tier || '').toLowerCase();
+    if (hasWallet || tier === 'hokage' || tier === 'construtor') {
+      return '<span title="Pi conectado com critérios públicos ativos no Passaporte Hokage" style="font-size:0.66rem;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.38);color:#34d399;padding:2px 7px;border-radius:999px;font-weight:700">✓ Pi Verificado</span>';
+    }
+    return '<span title="Conta autenticada pelo Pi Browser" style="font-size:0.66rem;background:rgba(139,92,246,0.16);border:1px solid rgba(139,92,246,0.38);color:#c4b5fd;padding:2px 7px;border-radius:999px;font-weight:700">⚡ Pi conectado</span>';
+  }
+
   async function initHomeVilaLivePreview() {
     const grid = document.getElementById('home-vila-live-grid');
     if (!grid) return;
@@ -523,13 +543,28 @@
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(function () { controller.abort(); }, 9000) : null;
+    const reqOpts = controller ? { signal: controller.signal } : {};
+
     try {
-      const [vilaRes, passRes] = await Promise.all([
-        fetch('https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/vila?limit=6'),
-        fetch('https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/passaportes?limit=15').catch(function () { return null; })
+      const [vilaRes, passRes, statsRes] = await Promise.all([
+        fetch('https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/vila?limit=10', reqOpts),
+        fetch('https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/passaportes?limit=25&include_avatar=false', reqOpts).catch(function () { return null; }),
+        fetch('https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/stats', reqOpts).catch(function () { return null; })
       ]);
-      const json = await vilaRes.json().catch(function () { return {}; });
-      const vilaItems = (json && json.data && Array.isArray(json.data.items))
+      if (timeoutId) clearTimeout(timeoutId);
+
+      if (!vilaRes || !vilaRes.ok) {
+        throw new Error('HTTP_' + (vilaRes ? vilaRes.status : 'NETWORK'));
+      }
+
+      const json = await vilaRes.json().catch(function () { return null; });
+      if (!json || json.ok === false) {
+        throw new Error('API_ERROR');
+      }
+
+      const vilaItems = (json.data && Array.isArray(json.data.items))
         ? json.data.items
         : (Array.isArray(json.items) ? json.items : []);
 
@@ -539,6 +574,43 @@
         passItems = (passJson && passJson.data && Array.isArray(passJson.data.items))
           ? passJson.data.items
           : (Array.isArray(passJson.items) ? passJson.items : []);
+      }
+
+      const sellerByHandle = Object.create(null);
+      passItems.forEach(function (prof) {
+        const h = String((prof && prof.username) || '').replace(/^@+/, '').toLowerCase();
+        if (h) sellerByHandle[h] = prof;
+      });
+
+      let statsData = null;
+      if (statsRes && statsRes.ok) {
+        const statsJson = await statsRes.json().catch(function () { return {}; });
+        if (statsJson && statsJson.ok !== false && statsJson.data) statsData = statsJson.data;
+      }
+
+      const statsStrip = document.getElementById('home-real-stats');
+      if (statsStrip && (statsData || vilaItems.length > 0)) {
+        const parts = [];
+        if (statsData && typeof statsData.passaportes_ativos === 'number') {
+          const nPass = statsData.passaportes_ativos;
+          parts.push('<span>🪪 <strong>' + nPass + '</strong> ' + (nPass === 1 ? 'Passaporte Hokage criado' : 'Passaportes Hokage criados') + '</span>');
+        }
+        if (statsData && typeof statsData.anuncios_vila_ativos === 'number') {
+          const nAds = statsData.anuncios_vila_ativos;
+          parts.push('<span>🏘️ <strong>' + nAds + '</strong> ' + (nAds === 1 ? 'oferta ativa em A Vila' : 'ofertas ativas em A Vila') + '</span>');
+        }
+        const uniqueCats = new Set();
+        vilaItems.forEach(function (ad) {
+          const cat = String(ad && ad.category || '').trim().toLowerCase();
+          if (cat) uniqueCats.add(cat);
+        });
+        if (uniqueCats.size > 0) {
+          parts.push('<span>🏷️ <strong>' + uniqueCats.size + '</strong> ' + (uniqueCats.size === 1 ? 'categoria ativa' : 'categorias ativas') + '</span>');
+        }
+        if (parts.length) {
+          statsStrip.innerHTML = parts.join('<span aria-hidden="true" style="opacity:0.4">·</span>');
+          statsStrip.style.display = 'flex';
+        }
       }
 
       const seenTitles = new Set();
@@ -557,7 +629,7 @@
         if (!handle || !Array.isArray(prof.products)) return;
         let countForSeller = 0;
         prof.products.forEach(function (prod) {
-          if (countForSeller >= 4) return;
+          if (countForSeller >= 3) return;
           const title = String((prod && prod.title) || '').trim();
           if (!title || seenTitles.has(handle + '::' + title.toLowerCase())) return;
           const price = String((prod && prod.price) || '').trim();
@@ -572,9 +644,10 @@
             plan_tier: 'vitrine',
             author: handle,
             title: title,
-            description: (prod && prod.description) || ((prod && prod.badge ? prod.badge + ' · ' : '') + 'Disponível no catálogo de @' + handle),
+            description: (prod && prod.description) || ('Disponível no catálogo do Passaporte Hokage @' + handle),
             payment_modes: payMode,
             item_price: combinedPrice,
+            country_code: 'GLOBAL',
             image_url: (prod && prod.image_url) || ''
           });
           countForSeller++;
@@ -585,11 +658,11 @@
 
       if (!items.length) {
         grid.innerHTML =
-          '<div style="grid-column:1/-1;text-align:center;padding:36px 20px;border-radius:16px;background:rgba(255,255,255,0.03);border:1px solid rgba(245,158,11,0.28)">' +
+          '<div style="grid-column:1/-1;text-align:center;padding:34px 20px;border-radius:16px;background:rgba(255,255,255,0.03);border:1px solid rgba(245,158,11,0.28)">' +
             '<div style="font-size:2rem;margin-bottom:8px">🏘️</div>' +
-            '<h3 style="color:#fff;margin:0 0 6px;font-size:1.1rem">Nenhum anúncio ativo no momento</h3>' +
-            '<p style="color:var(--text-secondary);font-size:0.88rem;max-width:480px;margin:0 auto 14px">Publique gratuitamente ou destaque seu produto, serviço ou vaga na Vila em segundos.</p>' +
-            '<a href="mural?publish=1" class="portal-btn portal-btn--amber portal-btn--sm">📢 Publicar Primeiro Anúncio</a>' +
+            '<h3 style="color:#fff;margin:0 0 6px;font-size:1.1rem">Ainda não há ofertas ativas publicadas</h3>' +
+            '<p style="color:var(--text-secondary);font-size:0.88rem;max-width:480px;margin:0 auto 14px">Seja um dos primeiros vendedores a cadastrar um produto ou serviço em A Vila.</p>' +
+            '<a href="mural?publish=1" data-track="view_offers_click" class="portal-btn portal-btn--amber portal-btn--sm">📢 Publicar primeira oferta</a>' +
           '</div>';
         return;
       }
@@ -603,10 +676,8 @@
           ? (ad.author.handle || ad.author.username || '@pioneiro')
           : (ad.author || ad.author_username || '@pioneiro');
         const authorRaw = String(rawAuthorObj).replace(/^@+/, '') || 'pioneiro';
-        const badgeLabel = isVitrine ? '🪪 Catálogo Hokage ID'
-          : (tier === 'ouro' ? '👑 Destaque Ouro VIP'
-            : tier === 'prata' ? '🥈 Destaque Prata'
-            : tier === 'gratis' ? '🌱 Comunidade' : '🥉 Classificado Bronze');
+        const sellerProfile = sellerByHandle[authorRaw.toLowerCase()] || null;
+        const verifBadgeHtml = resolveSellerVerificationBadge(sellerProfile);
 
         const rawPay = String(ad.payment_modes || 'pi').toLowerCase();
         const payBadgeHtml = (rawPay === 'pi_fiat' || rawPay === 'pi_reais')
@@ -615,8 +686,15 @@
             ? '<span style="font-size:0.68rem;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.32);color:#6ee7b7;padding:2px 7px;border-radius:999px;font-weight:700">💵 Só Moeda</span>'
             : '<span style="font-size:0.68rem;background:rgba(139,92,246,0.14);border:1px solid rgba(139,92,246,0.32);color:#ddd6fe;padding:2px 7px;border-radius:999px;font-weight:700">⚡ Somente Pi</span>');
 
+        const placeLabel = (ad.location && String(ad.location).trim())
+          ? String(ad.location).trim()
+          : (ad.country_code ? formatHomeCountry(ad.country_code) : '');
+        const placeHtml = placeLabel
+          ? '<span style="font-size:0.72rem;color:#a1a1aa">📍 ' + esc(placeLabel) + '</span>'
+          : '';
+
         const rawPriceStr = ad.item_price != null ? String(ad.item_price).trim() : '';
-        let itemPriceText = '';
+        let itemPriceText = 'A combinar';
         if (rawPriceStr) {
           if (rawPriceStr.indexOf('π') !== -1 || rawPriceStr.indexOf('+') !== -1 || /^(R\$|\$|€|USD|EUR|BRL)/i.test(rawPriceStr)) {
             itemPriceText = esc(rawPriceStr);
@@ -633,60 +711,49 @@
         const targetHref = isVitrine
           ? ('mural?seller=' + encodeURIComponent(authorRaw))
           : ('mural?ad=' + encodeURIComponent(ad.id || ''));
-        const ctaLabel = isVitrine ? 'Ver na Vila →' : 'Ver Oferta na Vila →';
-        const safeImg = (ad.image_url && /^https?:\/\//i.test(ad.image_url)) ? esc(ad.image_url) : '';
+        const safeImg = (ad.image_url && /^https:\/\//i.test(ad.image_url)) ? esc(ad.image_url) : '';
         const bannerHtml = safeImg
-          ? '<div class="pioneer-card__banner"><img src="' + safeImg + '" alt="' + esc(ad.title || '') + '" loading="lazy" /></div>'
+          ? '<div class="pioneer-card__banner"><img src="' + safeImg + '" alt="' + esc(ad.title || 'Foto da oferta') + '" loading="lazy" /></div>'
           : '';
         return (
           '<article class="pioneer-card pioneer-card--' + tier + '">' +
             bannerHtml +
             '<div class="pioneer-card__top">' +
-              '<span class="pioneer-card__badge pioneer-badge--' + tier + '">' + badgeLabel + '</span>' +
               '<a href="pioneiro?u=' + encodeURIComponent(authorRaw) + '" class="pioneer-card__author">@' + esc(authorRaw) + '</a>' +
+              verifBadgeHtml +
             '</div>' +
             '<h3 class="pioneer-card__title">' + esc(ad.title || '') + '</h3>' +
             '<p class="pioneer-card__desc">' + esc(String(ad.description || '').slice(0, 140)) + '</p>' +
-            '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px">' +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
               payBadgeHtml +
+              placeHtml +
             '</div>' +
-            '<div class="pioneer-card__footer">' +
-              '<a href="' + targetHref + '" class="pioneer-card__link">' + ctaLabel + '</a>' +
-              (itemPriceText ? '<span class="pioneer-card__price-tag">' + itemPriceText + '</span>' : '') +
+            '<div class="pioneer-card__footer" style="flex-wrap:wrap;gap:8px">' +
+              '<a href="' + targetHref + '" data-track="offer_contact_click" data-track-detail="' + esc(String(ad.title || 'Oferta').slice(0, 40)) + '" class="pioneer-card__link">Contatar / Ver oferta →</a>' +
+              '<span class="pioneer-card__price-tag" style="white-space:nowrap">' + itemPriceText + '</span>' +
             '</div>' +
           '</article>'
         );
       }).join('');
     } catch (_) {
+      if (timeoutId) clearTimeout(timeoutId);
       grid.innerHTML =
-        '<div style="grid-column:1/-1;text-align:center;padding:28px 16px;border-radius:16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1)">' +
-          '<p style="color:var(--text-secondary);margin:0 0 12px;font-size:0.9rem">Acesse A Vila para conferir as ofertas e oportunidades em tempo real.</p>' +
-          '<a href="mural" class="portal-btn portal-btn--amber portal-btn--sm">🏘️ Abrir A Vila →</a>' +
+        '<div style="grid-column:1/-1;text-align:center;padding:28px 16px;border-radius:16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.12)">' +
+          '<p style="color:var(--text-secondary);margin:0 0 12px;font-size:0.9rem">Não foi possível carregar as ofertas agora.</p>' +
+          '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
+            '<button type="button" onclick="window.HokagePortal && window.HokagePortal.reloadHomeVila()" class="portal-btn portal-btn--outline portal-btn--sm">↻ Tentar novamente</button>' +
+            '<a href="mural" data-track="view_offers_click" class="portal-btn portal-btn--amber portal-btn--sm">🏘️ Abrir A Vila →</a>' +
+          '</div>' +
         '</div>';
     }
   }
 
-  // ─── 8B. Prévia Ao Vivo do Hokage Business na Home ────────
+  // ─── 8B. Prévia Ao Vivo do Hokage Business (Inerte se ausente, sem mock) ────────
   async function initHomeBusinessPreview() {
     const grid = document.getElementById('home-business-live-grid');
     if (!grid) return;
 
     const apiUrl = (cfg.businessApiUrl || 'https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/business-api') + '?action=list';
-    const fallbackRows = [
-      {
-        name: 'HOKAGE22B Oficial',
-        tagline: 'Empresa #01 Piloto · Ecossistema Web3, E-books & A Vila',
-        asset_code: 'HKG22B',
-        token_network: 'testnet',
-        verification_level: 2,
-        owner_username: '@hokage22b',
-        benefits: [
-          { id: 'pilot-benefit-redeem' },
-          { id: 'pilot-benefit-hold' }
-        ]
-      }
-    ];
-
     let rows = [];
     try {
       const res = await fetch(apiUrl, { headers: { Accept: 'application/json' } });
@@ -696,55 +763,44 @@
       }
     } catch (_) {}
 
-    if (!rows.length) rows = fallbackRows;
+    if (!rows.length) {
+      grid.innerHTML =
+        '<div style="grid-column:1/-1;text-align:center;padding:22px 16px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1)">' +
+          '<p style="color:var(--text-secondary);margin:0 0 10px;font-size:0.88rem">Nenhum negócio listado no momento.</p>' +
+          '<a href="business" class="portal-btn portal-btn--outline portal-btn--sm">Explorar Hokage Business →</a>' +
+        '</div>';
+      return;
+    }
 
     const cardsHtml = rows.slice(0, 2).map(function (b) {
       const name = escapeHtml(String(b.name || 'Negócio Hokage Business'));
-      const tagline = escapeHtml(String(b.tagline || b.utility_summary || 'Negócio com utilidade comercial verificada na rede Pi.').slice(0, 120));
+      const tagline = escapeHtml(String(b.tagline || b.utility_summary || 'Negócio com utilidade comercial na rede Pi.').slice(0, 120));
       const assetCode = escapeHtml(String(b.asset_code || 'TOKEN').toUpperCase());
       const netLabel = String(b.token_network || 'testnet').toLowerCase() === 'mainnet' ? 'Mainnet' : 'Testnet';
-      const level = Number(b.verification_level || 1);
-      const levelBadge = level >= 3
-        ? '<span style="font-size:0.66rem;background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.42);color:#fde68a;padding:2px 8px;border-radius:999px;font-weight:700">🏆 Nível 3 · Auditado</span>'
-        : (level === 2
-          ? '<span style="font-size:0.66rem;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.38);color:#34d399;padding:2px 8px;border-radius:999px;font-weight:700">✓ Verificado</span>'
-          : '<span style="font-size:0.66rem;background:rgba(139,92,246,0.14);border:1px solid rgba(139,92,246,0.38);color:#c4b5fd;padding:2px 8px;border-radius:999px;font-weight:700">● Ativo</span>');
-      const rawOwner = String(b.owner_username || '@hokage22b').replace(/^@+/, '');
-      const ownerEsc = escapeHtml(rawOwner);
-      const benefitsCount = Array.isArray(b.benefits) ? b.benefits.length : Number(b.benefitsCount || 0);
-      const benefitsLabel = benefitsCount === 1 ? '1 benefício ativo' : (benefitsCount > 1 ? benefitsCount + ' benefícios ativos' : 'Utilidade comercial');
+      const rawOwner = String(b.owner_username || '').replace(/^@+/, '');
+      const ownerEsc = escapeHtml(rawOwner || 'pioneiro');
 
       return (
         '<article style="background:rgba(18,22,26,0.92);border:1px solid rgba(16,185,129,0.3);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">' +
           '<div>' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
-              levelBadge +
               '<span style="font-size:0.7rem;font-weight:800;color:#6ee7b7;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.28);padding:2px 8px;border-radius:999px">$' + assetCode + ' · ' + escapeHtml(netLabel) + '</span>' +
             '</div>' +
             '<h4 style="margin:0 0 4px;font-size:1rem;font-weight:800;color:#fff">' + name + '</h4>' +
             '<p style="font-size:0.8rem;color:var(--text-secondary);margin:0;line-height:1.45">' + tagline + '</p>' +
           '</div>' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid rgba(255,255,255,0.07)">' +
-            '<span style="font-size:0.76rem;color:#a1a1aa">@' + ownerEsc + ' · ' + escapeHtml(benefitsLabel) + '</span>' +
+            '<span style="font-size:0.76rem;color:#a1a1aa">@' + ownerEsc + '</span>' +
             '<a href="business" class="portal-btn portal-btn--outline portal-btn--sm" style="border-color:rgba(16,185,129,0.45);color:#6ee7b7;text-decoration:none">Ver Benefícios →</a>' +
           '</div>' +
         '</article>'
       );
     }).join('');
 
-    const ctaCardHtml =
-      '<article style="background:linear-gradient(155deg,rgba(16,185,129,0.12),rgba(20,20,28,0.92));border:1px dashed rgba(16,185,129,0.45);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px">' +
-        '<div>' +
-          '<strong style="color:#34d399;font-size:0.95rem;display:block;margin-bottom:4px">🏢 Tem uma loja, barbearia ou serviço?</strong>' +
-          '<p style="font-size:0.8rem;color:var(--text-secondary);margin:0;line-height:1.45">Cadastre seu negócio, crie vouchers não-custodiais e fidelize clientes com tokens na rede Pi.</p>' +
-        '</div>' +
-        '<a href="business" class="portal-btn portal-btn--outline portal-btn--sm" style="justify-content:center;text-decoration:none;border-color:rgba(16,185,129,0.55);color:#6ee7b7">Cadastrar no Hokage Business →</a>' +
-      '</article>';
-
-    grid.innerHTML = cardsHtml + ctaCardHtml;
+    grid.innerHTML = cardsHtml;
   }
 
-  // ─── 8C. Prévia Ao Vivo de Passaportes & Diretório na Home ─
+  // ─── 8C. Prévia Ao Vivo de Passaportes & Diretório (se houver container) ─
   async function initHomePioneersPreview() {
     const grid = document.getElementById('home-pioneers-live-grid');
     if (!grid) return;
@@ -755,7 +811,7 @@
     }
 
     try {
-      const res = await fetch('https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/passaportes?limit=6');
+      const res = await fetch('https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/passaportes?limit=6&include_avatar=false');
       const json = await res.json().catch(function () { return {}; });
       const items = (json && json.data && Array.isArray(json.data.items))
         ? json.data.items
@@ -765,14 +821,9 @@
       const cardsHtml = items.slice(0, maxItems).map(function (p) {
         const cleanHandle = String(p.username || p.handle || 'pioneiro').replace(/^@+/, '');
         const initial = esc(cleanHandle.charAt(0).toUpperCase() || 'P');
-        const safeAvatar = (p.avatar_url && /^https?:\/\//i.test(p.avatar_url)) ? esc(p.avatar_url) : '';
-        const bio = esc(String(p.bio || 'Pioneiro verificado no ecossistema HOKAGE22B aceitando Pi na Mainnet.').slice(0, 110));
-        const hasWallet = Boolean(p.wallet_address);
-        const tier = String(p.journey_tier || '').toLowerCase();
-        const isPiVerified = p.is_pi_verified !== false;
-        const verifiedPill = isPiVerified
-          ? '<span style="font-size:0.65rem;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.38);color:#34d399;padding:1px 7px;border-radius:999px;font-weight:700">✓ Pi Verificado</span>'
-          : '<span style="font-size:0.65rem;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.38);color:#7dd3fc;padding:1px 7px;border-radius:999px;font-weight:700">🌐 Membro Web</span>';
+        const safeAvatar = (p.avatar_image_url && /^https:\/\//i.test(p.avatar_image_url)) ? esc(p.avatar_image_url) : '';
+        const bio = esc(String(p.bio || 'Passaporte Hokage na comunidade HOKAGE22B.').slice(0, 110));
+        const verifiedPill = resolveSellerVerificationBadge(p);
         const avatarHtml = safeAvatar
           ? '<img src="' + safeAvatar + '" alt="@' + esc(cleanHandle) + '" style="width:100%;height:100%;object-fit:cover" loading="lazy" />'
           : '<span style="font-size:1.1rem;font-weight:800;color:#fff">' + initial + '</span>';
@@ -785,32 +836,21 @@
                 '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
                   '<strong class="notranslate" translate="no" style="color:#fff;font-size:0.95rem">@' + esc(cleanHandle) + '</strong>' +
                   verifiedPill +
-                  (tier === 'hokage' ? '<span style="font-size:0.65rem;background:rgba(249,115,22,0.16);border:1px solid rgba(249,115,22,0.45);color:#fb923c;padding:1px 7px;border-radius:999px;font-weight:700">🔥 Hokage</span>' : '') +
-                  (hasWallet ? '<span style="font-size:0.65rem;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.4);color:#fbbf24;padding:1px 7px;border-radius:999px;font-weight:700">⚡ Pi</span>' : '') +
                 '</div>' +
                 '<p style="font-size:0.8rem;color:var(--text-secondary);margin:4px 0 0;line-height:1.4">' + bio + '</p>' +
               '</div>' +
             '</div>' +
-            '<a href="pioneiro?u=' + encodeURIComponent(cleanHandle) + '" class="portal-btn portal-btn--outline portal-btn--sm" style="justify-content:center;text-decoration:none">Ver Hokage ID ↗</a>' +
+            '<a href="pioneiro?u=' + encodeURIComponent(cleanHandle) + '" class="portal-btn portal-btn--outline portal-btn--sm" style="justify-content:center;text-decoration:none">Ver Passaporte Hokage ↗</a>' +
           '</article>'
         );
       }).join('');
 
-      const ctaCardHtml =
-        '<article style="background:linear-gradient(155deg,rgba(16,185,129,0.12),rgba(139,92,246,0.14));border:1px dashed rgba(16,185,129,0.48);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px">' +
-          '<div>' +
-            '<strong style="color:#34d399;font-size:0.95rem;display:block;margin-bottom:4px">+ Quer vender ou aparecer com confiança?</strong>' +
-            '<p style="font-size:0.8rem;color:var(--text-secondary);margin:0;line-height:1.45">Ative seu Hokage ID, monte seu catálogo de produtos e conecte suas ofertas na Vila sem taxas abusivas.</p>' +
-          '</div>' +
-          '<a href="pioneiro?criar=1" class="portal-btn portal-btn--primary portal-btn--sm" style="justify-content:center;text-decoration:none">⚡ Ativar Meu Hokage ID Grátis →</a>' +
-        '</article>';
-
-      grid.innerHTML = (cardsHtml || '') + ctaCardHtml;
+      grid.innerHTML = cardsHtml || '';
     } catch (_) {
       grid.innerHTML =
         '<div style="grid-column:1/-1;text-align:center;padding:24px 16px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1)">' +
-          '<p style="color:var(--text-secondary);margin:0 0 12px;font-size:0.9rem">Consulte todos os pioneiros verificados e negócios que aceitam Pi no diretório oficial.</p>' +
-          '<a href="explorar" class="portal-btn portal-btn--primary portal-btn--sm">🌐 Abrir Diretório de Passaportes →</a>' +
+          '<p style="color:var(--text-secondary);margin:0 0 12px;font-size:0.9rem">Consulte os perfis no diretório de Passaportes Hokage.</p>' +
+          '<a href="pioneiro?explorar=1" class="portal-btn portal-btn--primary portal-btn--sm">🌐 Explorar Passaportes →</a>' +
         '</div>';
     }
   }
@@ -833,7 +873,8 @@
     openModal: openModal,
     closeModal: closeModal,
     closeMobileDrawer: closeMobileDrawer,
-    payEbookWithPi: payEbookWithPi
+    payEbookWithPi: payEbookWithPi,
+    reloadHomeVila: initHomeVilaLivePreview
   };
 
   if (document.readyState === 'loading') {

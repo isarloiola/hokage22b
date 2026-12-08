@@ -185,10 +185,10 @@ const PUBLIC_PIONEER_SELECT =
   "username, bio, avatar_url, wallet_address, whatsapp_url, youtube_url, twitter_url, instagram_url, checklist_state, products, reputation_score, level_name, is_ambassador, referral_qualified_count, auth_provider, is_pi_verified, updated_at";
 
 const PUBLIC_VILA_SELECT =
-  "id, title, description, category, plan_tier, country_code, payment_modes, item_price, item_currency, link_url, image_url, pioneer_username, pioneer_name, created_at";
+  "id, title, description, category, plan_tier, location, country_code, payment_modes, item_price, item_currency, link_url, image_url, pioneer_username, pioneer_name, created_at";
 
 const PUBLIC_VILA_LEGACY_SELECT =
-  "id, title, description, category, plan_tier, country_code, payment_modes, link_url, image_url, pioneer_username, pioneer_name, created_at";
+  "id, title, description, category, plan_tier, location, country_code, payment_modes, link_url, image_url, pioneer_username, pioneer_name, created_at";
 
 function getSupabaseClient() {
   const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";

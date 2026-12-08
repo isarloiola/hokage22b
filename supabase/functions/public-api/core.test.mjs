@@ -118,10 +118,12 @@ test('projectVilaAd ensures image_url and link_url are safe absolute HTTPS URLs'
   const ad = projectVilaAd({
     id: '42',
     title: 'Mentoria Pi',
+    location: 'São Paulo, BR',
     image_url: 'assets/img/mentoria.png',
     link_url: 'javascript:void(0)',
     pioneer_username: '@Hokage22b',
   });
+  assert.equal(ad.location, 'São Paulo, BR');
   assert.equal(ad.image_url, 'https://hokage22b.com/assets/img/mentoria.png');
   assert.equal(ad.link_url, null);
   assert.equal(ad.author.handle, '@hokage22b');

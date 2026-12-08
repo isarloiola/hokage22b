@@ -8,10 +8,10 @@
 
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://accounts.google.com https://sdk.minepi.com https://cdn.jsdelivr.net https://unpkg.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https: wss: https://cloudflareinsights.com; object-src 'none'; base-uri 'self';" />
-  <title>HOKAGE22B — Hub do Ecossistema: A Vila P2P, Hokage ID &amp; Business</title>
+  <title>HOKAGE22B — E-book IA na Prática, A Vila &amp; Passaporte Hokage</title>
 
   <meta name="description"
-    content="Um único hub para negociar em A Vila P2P, provar identidade com o Hokage ID e gerar utilidade comercial no Hokage Business — em Pi ou moeda local." />
+    content="Aprenda IA na Prática (293 páginas, cibersegurança e 50 prompts) e participe de A Vila com seu Passaporte Hokage para comprar, vender e negociar com segurança." />
   <meta name="author" content="Isar Loiola (@hokage22b)" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hokage22b.com/" />
@@ -31,9 +31,9 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://hokage22b.com/" />
-  <meta property="og:title" content="HOKAGE22B — Hub do Ecossistema: A Vila P2P, Hokage ID & Business" />
+  <meta property="og:title" content="HOKAGE22B — E-book IA na Prática, A Vila &amp; Passaporte Hokage" />
   <meta property="og:description"
-    content="Um único hub para negociar na Vila P2P, provar identidade com o Hokage ID e explorar utilidade comercial no Hokage Business." />
+    content="Guia prático de IA com 293 páginas e 50 prompts, além da comunidade A Vila e do Passaporte Hokage." />
   <meta property="og:image" content="https://hokage22b.com/assets/img/og-image.png?v=2" />
   <meta property="og:site_name" content="HOKAGE22B" />
   <meta property="og:locale" content="pt_BR" />
@@ -42,9 +42,9 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@hokage22b" />
   <meta name="twitter:creator" content="@hokage22b" />
-  <meta name="twitter:title" content="HOKAGE22B — Hub do Ecossistema: A Vila P2P, Hokage ID & Business" />
+  <meta name="twitter:title" content="HOKAGE22B — E-book IA na Prática, A Vila &amp; Passaporte Hokage" />
   <meta name="twitter:description"
-    content="A Vila P2P, Hokage ID e Hokage Business em um hub enxuto para Pi Network e Web2." />
+    content="Comece pelo guia prático de IA (293 páginas) e conecte ofertas reais em A Vila com o Passaporte Hokage." />
   <meta name="twitter:image" content="https://hokage22b.com/assets/img/og-image.png?v=2" />
 
   <!-- Favicon -->
@@ -58,22 +58,15 @@
   <link rel="stylesheet" href="assets/css/components/i18n.css?v=5.0" />
 
   <style>
-    .hk-pl-hero {
+    .hk-home-hero {
       position: relative;
       overflow: hidden;
-      padding: 76px 0 36px;
+      padding: clamp(84px, 11vh, 108px) 0 38px;
       background:
         radial-gradient(circle at 14% 16%, rgba(139, 92, 246, 0.16), transparent 48%),
         radial-gradient(circle at 86% 24%, rgba(245, 158, 11, 0.14), transparent 46%),
         #09090b;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .hk-pl-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 980px;
-      margin: 0 auto;
-      text-align: center;
     }
     .hk-logged-bar {
       display: none;
@@ -85,129 +78,127 @@
       border: 1px solid rgba(16, 185, 129, 0.35);
       border-radius: 14px;
       padding: 9px 14px;
-      margin: 0 auto 18px;
+      margin: 0 auto 20px;
       text-align: left;
     }
-    .hk-hub-pillars {
+    .hk-hero-split {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
-      gap: 14px;
-      margin-top: 22px;
-      text-align: left;
+      grid-template-columns: minmax(0, 1.35fr) minmax(220px, 310px);
+      gap: 28px;
+      align-items: center;
     }
-    .hk-pillar-card {
+    .hk-hero-book {
+      background: rgba(18, 18, 28, 0.92);
+      border: 1px solid rgba(167, 139, 250, 0.38);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+    .hk-hero-book img {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    .hk-fact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+    .hk-fact-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f4f4f5;
+    }
+    .hk-secondary-band {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 14px;
+    }
+    .hk-band-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      padding: 18px;
+      gap: 12px;
+      padding: 20px;
       border-radius: 16px;
       background: rgba(18, 18, 26, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      text-decoration: none;
-      color: #fafafa;
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .hk-pillar-card:hover {
-      transform: translateY(-2px);
-      background: rgba(24, 24, 36, 0.96);
+    .hk-band-card--vila {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.08), rgba(18, 18, 26, 0.94));
     }
-    .hk-pillar-card--vila {
-      border-color: rgba(245, 158, 11, 0.34);
-      background: linear-gradient(160deg, rgba(245, 158, 11, 0.08), rgba(18, 18, 26, 0.92));
-    }
-    .hk-pillar-card--vila:hover { border-color: rgba(245, 158, 11, 0.72); }
-    .hk-pillar-card--id {
+    .hk-band-card--passport {
       border-color: rgba(139, 92, 246, 0.38);
-      background: linear-gradient(160deg, rgba(139, 92, 246, 0.09), rgba(18, 18, 26, 0.92));
+      background: linear-gradient(155deg, rgba(139, 92, 246, 0.09), rgba(18, 18, 26, 0.94));
     }
-    .hk-pillar-card--id:hover { border-color: rgba(139, 92, 246, 0.78); }
-    .hk-pillar-card--business {
-      border-color: rgba(16, 185, 129, 0.38);
-      background: linear-gradient(160deg, rgba(16, 185, 129, 0.08), rgba(18, 18, 26, 0.92));
-    }
-    .hk-pillar-card--business:hover { border-color: rgba(16, 185, 129, 0.78); }
-    .hk-pillar-badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-      background: rgba(255, 255, 255, 0.07);
-      color: #e4e4e7;
-    }
-    .hk-pillar-card--vila .hk-pillar-badge { background: rgba(245, 158, 11, 0.16); color: #fde68a; }
-    .hk-pillar-card--id .hk-pillar-badge { background: rgba(139, 92, 246, 0.18); color: #ddd6fe; }
-    .hk-pillar-card--business .hk-pillar-badge { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
-    .hk-pillar-title {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: #fff;
-      margin: 0 0 6px;
-    }
-    .hk-pillar-desc {
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-      margin: 0;
-    }
-    .hk-pillar-cta {
-      font-size: 0.82rem;
-      font-weight: 800;
-      margin-top: 4px;
-    }
-    .hk-pillar-card--vila .hk-pillar-cta { color: #fbbf24; }
-    .hk-pillar-card--id .hk-pillar-cta { color: #c4b5fd; }
-    .hk-pillar-card--business .hk-pillar-cta { color: #34d399; }
-    .hk-live-block {
-      margin-top: 28px;
-    }
-    .hk-live-block + .hk-live-block {
-      padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .hk-live-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .hk-stats-strip {
+      display: none;
       flex-wrap: wrap;
       gap: 10px;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      align-items: center;
     }
-    .hk-live-head h3 {
-      margin: 0;
-      font-size: 1.08rem;
+    .hk-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .hk-info-card {
+      background: rgba(18, 18, 26, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .hk-info-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
       font-weight: 800;
       color: #fff;
     }
-    .hk-eco-grid {
+    .hk-info-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .hk-two-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-      gap: 12px;
-      margin-top: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 16px;
     }
-    .hk-eco-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      background: rgba(18, 18, 26, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 14px;
-      padding: 16px;
-      text-decoration: none;
-      color: #fafafa;
-      transition: all 0.15s ease;
+    .hk-touch-btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-    .hk-eco-card:hover {
-      border-color: rgba(139, 92, 246, 0.55);
-      transform: translateY(-2px);
-      background: rgba(26, 26, 38, 0.95);
+    @media (max-width: 820px) {
+      .hk-hero-split {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .hk-hero-book {
+        max-width: 280px;
+        margin: 0 auto;
+      }
     }
-    .hk-eco-card strong { font-size: 0.95rem; color: #fff; }
-    .hk-eco-card span { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45; }
   </style>
 
   <!-- Pi Network SDK Oficial v2.0 (Produção no Pi Browser / Sandbox automático) -->
@@ -233,7 +224,7 @@
         "@id": "https://hokage22b.com/#website",
         "url": "https://hokage22b.com/",
         "name": "HOKAGE22B",
-        "description": "Hub do ecossistema HOKAGE22B: A Vila P2P, Hokage ID e Hokage Business para Pi Network e Web2.",
+        "description": "E-book IA na Prática (293 páginas), A Vila e Passaporte Hokage para negociar e aprender com segurança.",
         "publisher": { "@id": "https://hokage22b.com/#organization" }
       },
       {
@@ -274,23 +265,22 @@
 
           <nav aria-label="Navegação Principal">
             <ul class="portal-nav-desktop">
-              <li><a href="mural" style="color:var(--amber-light);font-weight:700">A Vila</a></li>
-              <li><a href="pioneiro" style="color:var(--accent-light);font-weight:700">Hokage ID</a></li>
-              <li><a href="business" style="color:#34d399;font-weight:700">Business</a></li>
-              <li><a href="ebooks" style="color:#fde68a;font-weight:700">E-books</a></li>
+              <li><a href="ia-na-pratica" data-track="ebook_cta_click" style="color:#fde68a;font-weight:700">E-book IA</a></li>
+              <li><a href="mural" data-track="view_offers_click" style="color:var(--amber-light);font-weight:700">A Vila</a></li>
+              <li><a href="pioneiro" style="color:var(--accent-light);font-weight:700">Passaporte</a></li>
+              <li><a href="ferramentas" style="color:#6ee7b7;font-weight:700">Ferramentas</a></li>
               <li><a href="zero" style="color:#e4e4e7;font-weight:700">Aprender</a></li>
               <li>
                 <details class="hk-home-more">
                   <summary aria-label="Mais páginas">Mais ▾</summary>
                   <div class="hk-home-more__menu">
-                    <a href="explorar">🌐 Explorar Pioneiros</a>
-                    <a href="jornada">🧭 Jornada Guiada (30s)</a>
-                    <a href="um">🚀 Passo 1: Além do Clique</a>
+                    <a href="business">🏢 Hokage Business</a>
+                    <a href="construir">⚡ Construir / API</a>
+                    <a href="ebooks">📚 Outros e-books</a>
+                    <a href="regras-negociacao#verificacao">✓ Como funciona a verificação</a>
+                    <a href="regras-negociacao#regras">🛡️ Regras de negociação segura</a>
                     <a href="monte">🏔️ Monte Hokage</a>
-                    <a href="ferramentas">🛠️ Ferramentas Web3</a>
-                    <a href="vender">🏷️ Como Vender</a>
-                    <a href="construir">⚡ Construir (API &amp; Devs)</a>
-                    <a href="sobre">✦ Sobre &amp; Parcerias</a>
+                    <a href="sobre#contato">✉️ Contato</a>
                   </div>
                 </details>
               </li>
@@ -301,10 +291,10 @@
         <div class="portal-header__actions">
           <div class="lang-mount-point"></div>
           <button type="button" class="portal-btn portal-btn--outline portal-btn--sm pi-auth-header-btn"
-            id="header-pi-auth-btn" onclick="HokagePi.loginWithPi()" title="Entrar ou Gerenciar Conta"
+            id="header-pi-auth-btn" onclick="HokagePi.loginWithPi()" title="Entrar ou criar Passaporte Hokage"
             style="border-color:rgba(139,92,246,0.4);color:var(--accent-light);white-space:nowrap!important;display:inline-flex!important;align-items:center!important">
-            <span class="pi-btn-full">⚡ Conectar Pi</span>
-            <span class="pi-btn-short">⚡ Pi</span>
+            <span class="pi-btn-full">👤 Entrar</span>
+            <span class="pi-btn-short">Entrar</span>
           </button>
           <button type="button" class="portal-burger" id="portal-burger-btn" aria-label="Abrir Menu"
             aria-expanded="false">☰</button>
@@ -330,213 +320,295 @@
       <button type="button" class="portal-btn portal-btn--outline portal-btn--sm pi-auth-header-btn"
         onclick="HokagePi.loginWithPi()"
         style="padding:6px 12px;font-size:0.8rem;border-color:rgba(139,92,246,0.4);color:var(--accent-light)">
-        ⚡ Conectar
+        Entrar
       </button>
     </div>
 
     <div class="portal-drawer__nav">
       <div class="hk-drawer-group">
         <div class="hk-drawer-heading">Principal</div>
-        <a href="mural" style="color:var(--amber-light);font-weight:700">🏘️ A Vila (Classificados)</a>
-        <a href="pioneiro" style="color:var(--accent-light);font-weight:700">🪪 Hokage ID (Passaporte)</a>
-        <a href="business" style="color:#34d399;font-weight:700">🏢 Hokage Business (Pi DEX)</a>
-        <a href="zero" style="color:#fde68a;font-weight:700">📘 Aprender (Pi do Zero)</a>
-        <a href="explorar" style="color:#a7f3d0;font-weight:700">🌐 Explorar Pioneiros</a>
+        <a href="ia-na-pratica" data-track="ebook_cta_click" style="color:#fde68a;font-weight:700">📘 E-book IA na Prática</a>
+        <a href="mural" data-track="view_offers_click" style="color:var(--amber-light);font-weight:700">🏘️ A Vila</a>
+        <a href="pioneiro" style="color:var(--accent-light);font-weight:700">🪪 Passaporte Hokage</a>
+        <a href="ferramentas" style="color:#6ee7b7;font-weight:700">🛠️ Ferramentas</a>
+        <a href="zero" style="color:#e4e4e7;font-weight:700">🛡️ Aprender Pi</a>
       </div>
       <div class="hk-drawer-group">
-        <div class="hk-drawer-heading">Trilha &amp; Guias</div>
-        <a href="jornada" style="color:#fbbf24;font-weight:700">🧭 Jornada Guiada (30s)</a>
-        <a href="um" style="color:var(--amber-light);font-weight:700">🚀 Passo 1: Além do Clique</a>
-        <a href="ebooks" style="color:#fde68a;font-weight:700">📚 E-books Oficiais</a>
-      </div>
-      <div class="hk-drawer-group">
-        <div class="hk-drawer-heading">Ecossistema &amp; Devs</div>
+        <div class="hk-drawer-heading">Mais</div>
+        <a href="business" style="color:#34d399;font-weight:700">🏢 Hokage Business</a>
+        <a href="construir" style="font-weight:700">⚡ Construir / API</a>
+        <a href="ebooks" style="font-weight:700">📚 Outros e-books</a>
+        <a href="regras-negociacao#verificacao" style="font-weight:700">✓ Como funciona a verificação</a>
+        <a href="regras-negociacao#regras" style="font-weight:700">🛡️ Regras de negociação segura</a>
         <a href="monte" style="color:#fb923c;font-weight:700">🏔️ Monte Hokage</a>
-        <a href="ferramentas" style="color:#6ee7b7;font-weight:700">🛠️ Ferramentas Web3</a>
-        <a href="vender" style="font-weight:700">🏷️ Como Vender</a>
-        <a href="construir" style="font-weight:700">⚡ Construir (API &amp; Devs)</a>
-        <a href="sobre" style="font-weight:700">✦ Sobre &amp; Parcerias</a>
+        <a href="sobre#contato" style="font-weight:700">✉️ Contato</a>
       </div>
     </div>
 
     <div style="padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);margin-top:8px">
-      <a href="jornada" class="portal-btn portal-btn--primary portal-btn--full"
+      <a href="ia-na-pratica" data-track="ebook_cta_click" class="portal-btn portal-btn--primary portal-btn--full"
         style="display:flex;align-items:center;justify-content:center;width:100%;padding:12px 16px;border-radius:12px;text-decoration:none;font-weight:800;background:linear-gradient(135deg,#f97316,#f59e0b);color:#09090b">
-        🚀 Começar Minha Jornada
+        📘 Conhecer E-book IA na Prática →
       </a>
     </div>
   </div>
 
   <main>
     <!-- ============================================================
-         1. HERO — HOKAGE HUB (3 PILARES DO ECOSSISTEMA)
+         1. HERO PRINCIPAL — E-BOOK IA NA PRÁTICA
     ============================================================ -->
-    <section class="hk-pl-hero" id="hero" aria-labelledby="hero-title">
+    <section class="hk-home-hero" id="hero" aria-labelledby="hero-title">
       <div class="portal-container">
-        <div class="hk-pl-inner">
-          <div id="hero-logged-bar" class="hk-logged-bar">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <span id="hero-logged-status" style="font-size:0.84rem;font-weight:800;color:#6ee7b7">🟢 Conectado</span>
+        <div id="hero-logged-bar" class="hk-logged-bar">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span id="hero-logged-status" style="font-size:0.84rem;font-weight:800;color:#6ee7b7">🟢 Sessão ativa</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a id="hero-logged-passport-link" href="pioneiro" class="portal-btn portal-btn--outline portal-btn--sm" style="padding:6px 12px;font-size:0.78rem">🪪 Meu Passaporte Hokage</a>
+            <a href="mural?publish=1" class="portal-btn portal-btn--amber portal-btn--sm" style="padding:6px 12px;font-size:0.78rem">📢 Anunciar em A Vila</a>
+          </div>
+        </div>
+
+        <div class="hk-hero-split">
+          <div>
+            <div class="section-tag section-tag--amber" style="margin-bottom:10px">
+              📘 Lançamento Principal · PDF e EPUB
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <a id="hero-logged-passport-link" href="pioneiro" class="portal-btn portal-btn--outline portal-btn--sm" style="padding:5px 11px;font-size:0.78rem">🪪 Meu Hokage ID</a>
-              <a href="mural?publish=1" class="portal-btn portal-btn--amber portal-btn--sm" style="padding:5px 11px;font-size:0.78rem">🏷️ Anunciar na Vila</a>
-              <a href="business" class="portal-btn portal-btn--outline portal-btn--sm" style="padding:5px 11px;font-size:0.78rem;border-color:rgba(16,185,129,0.45);color:#6ee7b7">🏢 Hokage Business</a>
+            <h1 id="hero-title" style="font-size:clamp(1.85rem,4.3vw,2.75rem);font-weight:900;line-height:1.12;letter-spacing:-0.025em;margin:0 0 12px;color:#fff">
+              IA na Prática: transforme Inteligência Artificial em rotina útil e segura no trabalho e nos negócios.
+            </h1>
+            <p style="font-size:clamp(0.96rem,2vw,1.06rem);color:var(--text-secondary);line-height:1.58;margin:0;max-width:640px">
+              Guia direto ao ponto para ganhar produtividade, organizar atendimento e conteúdos e proteger seus dados — sem promessas irreais e sem exigir conhecimento prévio.
+            </p>
+
+            <div class="hk-fact-pills" aria-label="Destaques do e-book IA na Prática">
+              <span class="hk-fact-pill">📄 293 páginas</span>
+              <span class="hk-fact-pill">🛡️ Módulo de Cibersegurança</span>
+              <span class="hk-fact-pill">📋 50 prompts prontos</span>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+              <a href="ia-na-pratica" data-track="ebook_cta_click" data-track-detail="Hero Principal Home"
+                class="portal-btn portal-btn--primary hk-touch-btn" style="padding:14px 24px;font-size:1rem;font-weight:900">
+                Conhecer o e-book IA na Prática →
+              </a>
+              <span style="font-size:0.86rem;color:#d4d4d8">
+                <strong>R$ 47,00</strong> (PIX/Cartão) ou <strong>7,50 π</strong> (Pi Network)
+              </span>
             </div>
           </div>
 
-          <div class="section-tag section-tag--amber" style="margin-bottom:12px">
-            ⚡ Ecossistema HOKAGE22B · Pi Network + Web2
-          </div>
-          <h1 id="hero-title" style="font-size:clamp(1.85rem,4.4vw,2.85rem);font-weight:900;line-height:1.12;letter-spacing:-0.025em;margin:0 0 12px;color:#fff">
-            Um único hub para negociar, provar identidade e gerar utilidade real em Pi.
-          </h1>
-          <p style="font-size:clamp(0.95rem,2vw,1.06rem);color:var(--text-secondary);line-height:1.55;max-width:680px;margin:0 auto">
-            Entre com Google, E-mail ou Pi Browser e acesse o módulo certo sem atrito.
-          </p>
-
-          <div id="hero-visitor-cta" style="display:flex;justify-content:center;margin-top:16px">
-            <a href="jornada" class="portal-btn portal-btn--amber" style="font-weight:900">
-              🧭 Novo aqui? Começar em 30s →
-            </a>
-          </div>
-
-          <div class="hk-hub-pillars" role="navigation" aria-label="Pilares do Ecossistema">
-            <a href="mural" class="hk-pillar-card hk-pillar-card--vila">
-              <div>
-                <span class="hk-pillar-badge">Classificados P2P</span>
-                <h2 class="hk-pillar-title">🏘️ A Vila</h2>
-                <p class="hk-pillar-desc">
-                  Compre, venda e anuncie grátis aceitando Pi, Pi + Moeda ou Só Moeda — cada oferta ligada a um perfil real.
-                </p>
-              </div>
-              <span class="hk-pillar-cta">Explorar A Vila →</span>
-            </a>
-
-            <a href="pioneiro" class="hk-pillar-card hk-pillar-card--id">
-              <div>
-                <span class="hk-pillar-badge">Identidade &amp; Catálogo</span>
-                <h2 class="hk-pillar-title">🪪 Hokage ID</h2>
-                <p class="hk-pillar-desc">
-                  Seu perfil verificável Web2 + Pi com catálogo de produtos, histórico de confiança e selo ✓ Pi Verificado.
-                </p>
-              </div>
-              <span class="hk-pillar-cta">Abrir Hokage ID →</span>
-            </a>
-
-            <a href="business" class="hk-pillar-card hk-pillar-card--business">
-              <div>
-                <span class="hk-pillar-badge">Pi DEX &amp; Utilidade</span>
-                <h2 class="hk-pillar-title">🏢 Hokage Business</h2>
-                <p class="hk-pillar-desc">
-                  Tokens de utilidade comercial, vouchers não-custodiais e clubes VIP para negócios reais na rede Pi.
-                </p>
-              </div>
-              <span class="hk-pillar-cta">Explorar Business →</span>
-            </a>
-          </div>
+          <aside class="hk-hero-book" aria-label="Capa do e-book IA na Prática">
+            <img src="assets/img/ebook-ia-na-pratica.png" alt="Capa do e-book IA na Prática — 293 páginas" width="240" height="320" />
+            <div style="font-size:0.78rem;color:var(--text-secondary)">
+              <strong>IA na Prática</strong> · 293 páginas · PDF e EPUB
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         2. VITRINE UNIFICADA DO ECOSSISTEMA (AO VIVO)
+         2. A VILA + PASSAPORTE HOKAGE (COMUNIDADE E RETENÇÃO)
     ============================================================ -->
-    <section class="portal-section" id="ao-vivo" aria-labelledby="live-hub-title" style="padding-top:38px;padding-bottom:42px">
+    <section class="portal-section" id="comunidade" aria-labelledby="community-title" style="padding:36px 0 24px">
       <div class="portal-container">
-        <div class="section-heading-wrap" style="margin-bottom:20px">
-          <div class="section-tag section-tag--amber">Pulso do Ecossistema</div>
-          <h2 class="section-title" id="live-hub-title">Ao Vivo no HOKAGE22B</h2>
+        <div class="section-heading-wrap" style="margin-bottom:16px">
+          <div class="section-tag section-tag--purple">Comunidade &amp; Negócios Diretos</div>
+          <h2 class="section-title" id="community-title">A Vila e Passaporte Hokage</h2>
           <p class="section-desc">
-            Recorte em tempo real das ofertas, negócios e passaportes ativos agora.
+            Depois de aplicar o guia, você pode criar seu perfil público gratuito e divulgar produtos ou serviços diretamente na comunidade.
           </p>
         </div>
 
-        <div class="hk-live-block" id="mural">
-          <div class="hk-live-head">
-            <h3>🏘️ A Vila · Ofertas Recentes</h3>
-            <a href="mural" class="portal-btn portal-btn--amber portal-btn--sm">Ver Tudo na Vila →</a>
-          </div>
-          <div class="mural-grid" id="home-vila-live-grid" data-limit="3" style="margin-top:14px" aria-live="polite">
-            <div style="grid-column:1/-1;text-align:center;padding:22px 16px;border-radius:16px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);color:var(--text-muted);font-size:0.9rem">
-              ⏳ Carregando ofertas recentes da Vila...
+        <div class="hk-secondary-band">
+          <article class="hk-band-card hk-band-card--vila">
+            <div>
+              <span style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#fde68a">Classificados da Comunidade</span>
+              <h3 style="margin:6px 0;font-size:1.15rem;color:#fff">🏘️ A Vila</h3>
+              <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);line-height:1.55">
+                Veja ofertas reais de produtos, serviços e vagas em Pi ou em reais — cada anúncio ligado ao perfil de quem publica.
+              </p>
             </div>
-          </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a href="mural" data-track="view_offers_click" class="portal-btn portal-btn--amber portal-btn--sm hk-touch-btn">
+                Ver ofertas em A Vila →
+              </a>
+              <a href="mural?publish=1" class="portal-btn portal-btn--outline portal-btn--sm hk-touch-btn">
+                Anunciar oferta
+              </a>
+            </div>
+          </article>
+
+          <article class="hk-band-card hk-band-card--passport">
+            <div>
+              <span style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#ddd6fe">Identidade &amp; Catálogo</span>
+              <h3 style="margin:6px 0;font-size:1.15rem;color:#fff">🪪 Passaporte Hokage</h3>
+              <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);line-height:1.55">
+                Reúna seus links, endereço público Pi, catálogo e avaliações em uma página verificável sem expor dados pessoais.
+              </p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a href="pioneiro?criar=1" data-track="create_passport_click" class="portal-btn portal-btn--outline portal-btn--sm hk-touch-btn" style="border-color:rgba(139,92,246,0.55);color:#ddd6fe">
+                Criar Passaporte Hokage →
+              </a>
+              <a href="pioneiro?explorar=1" class="portal-btn portal-btn--outline portal-btn--sm hk-touch-btn">
+                Explorar perfis
+              </a>
+            </div>
+          </article>
         </div>
 
-        <div class="hk-live-block" id="destaque-business">
-          <div class="hk-live-head">
-            <h3>🏢 Hokage Business · Negócios em Destaque</h3>
-            <a href="business" class="portal-btn portal-btn--outline portal-btn--sm" style="border-color:rgba(16,185,129,0.45);color:#6ee7b7">Ver Hokage Business →</a>
-          </div>
-          <div id="home-business-live-grid" aria-live="polite"
-            style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px">
-            <div style="grid-column:1/-1;text-align:center;padding:22px 16px;border-radius:14px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);color:var(--text-muted);font-size:0.88rem">
-              ⏳ Carregando negócios do Hokage Business...
-            </div>
-          </div>
+        <!-- Números reais carregados somente da API pública (oculto se indisponível) -->
+        <div id="home-real-stats" class="hk-stats-strip" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. OFERTAS RECENTES REAIS DA VILA
+    ============================================================ -->
+    <section class="portal-section" id="mural" aria-labelledby="vila-live-title" style="padding:20px 0 38px">
+      <div class="portal-container">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <h2 id="vila-live-title" style="margin:0;font-size:1.2rem;font-weight:800;color:#fff">
+            🏘️ Ofertas recentes em A Vila
+          </h2>
+          <a href="mural" data-track="view_offers_click" class="portal-btn portal-btn--amber portal-btn--sm hk-touch-btn">
+            Abrir todas as ofertas →
+          </a>
         </div>
 
-        <div class="hk-live-block" id="explorar-passaportes">
-          <div class="hk-live-head">
-            <h3>🪪 Hokage ID · Passaportes Verificados</h3>
-            <a href="explorar" class="portal-btn portal-btn--primary portal-btn--sm">Diretório Completo →</a>
-          </div>
-          <div id="home-pioneers-live-grid" data-limit="3" aria-live="polite"
-            style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:14px">
-            <div style="grid-column:1/-1;text-align:center;padding:22px 16px;border-radius:14px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);color:var(--text-muted);font-size:0.88rem">
-              ⏳ Carregando Passaportes verificados...
-            </div>
+        <div class="mural-grid" id="home-vila-live-grid" data-limit="3" style="margin-top:14px" aria-live="polite">
+          <div style="grid-column:1/-1;text-align:center;padding:24px 16px;border-radius:16px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);color:var(--text-muted);font-size:0.9rem">
+            ⏳ Carregando ofertas reais de A Vila...
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         3. CONTINUE EXPLORANDO (4 ATALHOS ESSENCIAIS)
+         4. COMO FUNCIONA EM 3 PASSOS
     ============================================================ -->
-    <section class="portal-section" id="ecossistema" aria-labelledby="eco-title" style="padding-top:32px;padding-bottom:44px">
+    <section class="portal-section" id="como-funciona" aria-labelledby="steps-title" style="padding:32px 0;border-top:1px solid rgba(255,255,255,0.07)">
       <div class="portal-container">
-        <div class="section-tag section-tag--purple">Guias, Ferramentas &amp; Devs</div>
-        <h2 class="section-title" id="eco-title" style="margin-bottom:6px">Continue Explorando</h2>
-        <div class="hk-eco-grid">
-          <a href="zero" class="hk-eco-card">
-            <strong>📘 Aprender Pi do Zero</strong>
-            <span>Fundamentos sem hype, autocustódia de 24 palavras e prevenção contra golpes comuns.</span>
-          </a>
-          <a href="ebooks" class="hk-eco-card">
-            <strong>📚 E-books Oficiais</strong>
-            <span>Manual Pi Gratuito (PDF/EPUB), guia Pi para seu Negócio e IA na Prática (293 páginas).</span>
-          </a>
-          <a href="ferramentas" class="hk-eco-card">
-            <strong>🛠️ Ferramentas Anti-Golpe</strong>
-            <span>Validador criptográfico de chaves G..., links oficiais e utilitários Web3 para o dia a dia.</span>
-          </a>
-          <a href="construir" class="hk-eco-card">
-            <strong>⚡ Construir &amp; API Aberta</strong>
-            <span>Consuma Passaportes e ofertas da Vila via API pública ou incorpore widgets em outros sites.</span>
-          </a>
+        <div class="section-heading-wrap" style="margin-bottom:10px">
+          <div class="section-tag">Passo a Passo</div>
+          <h2 class="section-title" id="steps-title">Como funciona em 3 passos</h2>
+        </div>
+
+        <div class="hk-grid-3">
+          <article class="hk-info-card">
+            <h3>1. Crie seu Passaporte Hokage</h3>
+            <p>Entre com e-mail, Google ou Pi Browser e configure seu @usuário, bio, contatos e endereço público de carteira se usar Pi.</p>
+          </article>
+          <article class="hk-info-card">
+            <h3>2. Anuncie em A Vila</h3>
+            <p>Publique sua oferta com foto, título, preço, forma de pagamento, cidade/região e link direto para o seu Passaporte.</p>
+          </article>
+          <article class="hk-info-card">
+            <h3>3. Negocie e receba direto</h3>
+            <p>Interessados falam diretamente com você e o pagamento é combinado sem intermediários ou custódia da plataforma.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. NÍVEIS DE VERIFICAÇÃO
+    ============================================================ -->
+    <section class="portal-section" id="verificacao" aria-labelledby="verif-home-title" style="padding:32px 0;border-top:1px solid rgba(255,255,255,0.07)">
+      <div class="portal-container">
+        <div class="section-heading-wrap" style="margin-bottom:10px">
+          <div class="section-tag section-tag--purple">Confiança sem Exagero</div>
+          <h2 class="section-title" id="verif-home-title">Níveis de verificação da conta</h2>
+        </div>
+
+        <div class="hk-grid-3">
+          <article class="hk-info-card" style="border-color:rgba(56,189,248,0.35)">
+            <h3>🌐 Conta criada</h3>
+            <p>Entrou com e-mail ou Google. Permite usar o site, mas ainda não é verificação Pi e não exibe selo de conta verificada.</p>
+          </article>
+          <article class="hk-info-card" style="border-color:rgba(139,92,246,0.38)">
+            <h3>⚡ Pi conectado</h3>
+            <p>Conectou a conta pelo aplicativo oficial Pi Browser vinculando seu @usuário da rede Pi.</p>
+          </article>
+          <article class="hk-info-card" style="border-color:rgba(16,185,129,0.38)">
+            <h3>✓ Pi Verificado</h3>
+            <p>Conta conectada pelo Pi Browser que cumpriu critérios públicos explícitos no Passaporte Hokage.</p>
+          </article>
+        </div>
+
+        <div style="margin-top:14px;padding:12px 16px;border-radius:12px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);color:#fde68a;font-size:0.86rem;line-height:1.55;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <span><strong>Importante:</strong> O selo indica apenas o nível de verificação da conta, não garante entrega de produto nem substitui sua conferência antes de pagar.</span>
+          <a href="regras-negociacao#verificacao" style="color:#fff;font-weight:700;text-decoration:underline;white-space:nowrap">Entender critérios →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6 & 7. FERRAMENTAS ANTI-GOLPE & APRENDER PI COM SEGURANÇA
+    ============================================================ -->
+    <section class="portal-section" id="seguranca-e-aprendizado" aria-label="Ferramentas anti-golpe e aprendizado" style="padding:32px 0 44px;border-top:1px solid rgba(255,255,255,0.07)">
+      <div class="portal-container">
+        <div class="hk-two-grid">
+          <article class="hk-info-card" id="ferramentas-anti-golpe" style="border-color:rgba(16,185,129,0.32);display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+            <div>
+              <div class="section-tag" style="margin-bottom:8px">Proteção Prática</div>
+              <h2 style="margin:0 0 8px;font-size:1.25rem;color:#fff">🛠️ Ferramentas anti-golpe</h2>
+              <p>
+                Confira se um endereço público Pi (<code>G...</code>) é válido antes de transferir, receba alerta automático se alguém colar uma chave secreta (<code>S...</code>) por engano, valide links e gere QR Code para seu Passaporte Hokage.
+              </p>
+            </div>
+            <div>
+              <a href="ferramentas" class="portal-btn portal-btn--outline portal-btn--sm hk-touch-btn" style="border-color:rgba(16,185,129,0.48);color:#6ee7b7">
+                Abrir ferramentas anti-golpe →
+              </a>
+            </div>
+          </article>
+
+          <article class="hk-info-card" id="aprender-pi" style="border-color:rgba(139,92,246,0.32);display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+            <div>
+              <div class="section-tag section-tag--purple" style="margin-bottom:8px">Educação Sem Hype</div>
+              <h2 style="margin:0 0 8px;font-size:1.25rem;color:#fff">🛡️ Aprender Pi com segurança</h2>
+              <p>
+                Entenda como guardar sua frase de 24 palavras com segurança, evitar golpes comuns e participar sem cair em especulação — além de consultar nossas regras de negociação em A Vila.
+              </p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a href="zero" class="portal-btn portal-btn--outline portal-btn--sm hk-touch-btn">
+                Acessar guia gratuito →
+              </a>
+              <a href="regras-negociacao#regras" class="portal-btn portal-btn--outline portal-btn--sm hk-touch-btn">
+                Regras de negociação segura
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- ============================================================
+       8. RODAPÉ COM ÁREAS SECUNDÁRIAS
+  ============================================================ -->
   <footer class="portal-footer">
     <div class="portal-container">
       <div class="footer-disclaimer-box">
         <strong>Transparência e Independência Editorial:</strong>
-        HOKAGE22B é um projeto independente sob responsabilidade de Isar Loiola, sem vínculo societário com a Pi Core Team ou SocialChain Inc.
+        HOKAGE22B é um projeto independente sob responsabilidade de Isar Loiola, sem vínculo societário com a Pi Core Team ou SocialChain Inc. A plataforma nunca solicita sua frase secreta de 24 palavras.
       </div>
       <div class="footer-bottom">
-        <span>© 2026 HOKAGE22B (hokage22b.com) · Código de Convite: <strong>hokage22b</strong></span>
+        <span>© 2026 HOKAGE22B (hokage22b.com)</span>
         <div style="display:flex;gap:14px;flex-wrap:wrap">
-          <a href="mural" style="color:var(--text-secondary);text-decoration:none">A Vila</a>
-          <a href="pioneiro" style="color:var(--text-secondary);text-decoration:none">Hokage ID</a>
-          <a href="business" style="color:var(--text-secondary);text-decoration:none">Business</a>
-          <a href="ebooks" style="color:var(--text-secondary);text-decoration:none">E-books</a>
-          <a href="sobre" style="color:var(--text-secondary);text-decoration:none">Sobre &amp; Parcerias</a>
+          <a href="business" style="color:var(--text-secondary);text-decoration:none">Hokage Business</a>
+          <a href="construir" style="color:var(--text-secondary);text-decoration:none">Construir / API</a>
+          <a href="ebooks" style="color:var(--text-secondary);text-decoration:none">Outros e-books</a>
+          <a href="regras-negociacao#verificacao" style="color:var(--text-secondary);text-decoration:none">Como funciona a verificação</a>
+          <a href="regras-negociacao#regras" style="color:var(--text-secondary);text-decoration:none">Regras de negociação segura</a>
+          <a href="sobre#contato" style="color:var(--text-secondary);text-decoration:none">Contato</a>
           <a href="legal/politica-de-privacidade" style="color:var(--text-secondary);text-decoration:none">Privacidade</a>
           <a href="legal/termos-de-uso" style="color:var(--text-secondary);text-decoration:none">Termos</a>
+          <a href="legal/politica-de-reembolso" style="color:var(--text-secondary);text-decoration:none">Reembolso</a>
         </div>
       </div>
     </div>
@@ -547,13 +619,13 @@
     integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil"
     crossorigin="anonymous"></script>
   <script src="assets/js/modules/i18n.js?v=5.0"></script>
-  <script src="assets/js/config.js?v=7.4"></script>
+  <script src="assets/js/config.js?v=7.5"></script>
   <script src="assets/js/modules/db.js?v=6.2"></script>
   <script src="assets/js/modules/web2-auth.js?v=1.5"></script>
-  <script src="assets/js/modules/pi-pay.js?v=8.5"></script>
-  <script src="assets/js/modules/portal.js?v=4.4"></script>
+  <script src="assets/js/modules/pi-pay.js?v=8.6"></script>
+  <script src="assets/js/modules/portal.js?v=4.5"></script>
   <script src="assets/js/modules/referral.js?v=2.7"></script>
-  <script src="assets/js/modules/analytics-tg.js?v=2.2"></script>
+  <script src="assets/js/modules/analytics-tg.js?v=2.3"></script>
   <script src="assets/js/modules/scroll-motion.js?v=1.0"></script>
   <script>
     (function syncHomeLoggedQuickBar() {
@@ -562,27 +634,25 @@
           var bar = document.getElementById('hero-logged-bar');
           var stEl = document.getElementById('hero-logged-status');
           var passLink = document.getElementById('hero-logged-passport-link');
-          var visitorCta = document.getElementById('hero-visitor-cta');
           if (!bar || !stEl || !passLink) return;
           var raw = localStorage.getItem('hokage_pi_user') || localStorage.getItem('isar_pi_user');
           var user = raw ? JSON.parse(raw) : null;
           if (!user || (!user.username && user.authType !== 'web2')) {
             bar.style.display = 'none';
-            if (visitorCta) visitorCta.style.display = 'flex';
             return;
           }
           if (user.username) {
             var slug = String(user.username).replace(/^@+/, '');
-            stEl.textContent = (user.is_pi_verified !== false ? '🟢 ' : '🌐 ') + '@' + slug + ' · Sessão ativa';
+            var isPi = user.is_pi_verified !== false;
+            stEl.textContent = (isPi ? '🟢 ' : '🌐 ') + '@' + slug + ' · ' + (isPi ? 'Pi conectado' : 'Conta criada');
             passLink.href = 'pioneiro?u=' + encodeURIComponent(slug);
-            passLink.textContent = '🪪 Meu Hokage ID';
+            passLink.textContent = '🪪 Meu Passaporte Hokage';
           } else {
-            stEl.textContent = '🌐 Conta Web conectada · Escolha seu @usuário';
+            stEl.textContent = '🌐 Conta criada · Escolha seu @usuário';
             passLink.href = 'pioneiro?setup=web2';
-            passLink.textContent = '✨ Ativar Hokage ID';
+            passLink.textContent = '✨ Ativar Passaporte Hokage';
           }
           bar.style.display = 'flex';
-          if (visitorCta) visitorCta.style.display = 'none';
         } catch (_) {}
       }
       hydrate();

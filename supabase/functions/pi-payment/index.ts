@@ -1013,23 +1013,46 @@ serve(async (req) => {
         return jsonError("INVALID_AD", "Informe título e descrição válidos para publicar na Vila.", corsHeaders, 400);
       }
 
-      // Trava anti-spam: máximo 1 publicação gratuita nos últimos 7 dias (independente de status)
-      const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-      const { data: recentFree } = await supabase
-        .from("anuncios")
-        .select("id, created_at")
-        .eq("pioneer_username", "@" + cleanHandle)
-        .eq("plan_tier", "gratis")
-        .gte("created_at", sevenDaysAgo)
-        .limit(1);
+      const freePolicyMode = String(
+        Deno.env.get("VILA_FREE_AD_POLICY") || MURAL_CONFIG.free_ad_policy.mode || "weekly_1"
+      ).trim().toLowerCase();
 
-      if (recentFree && recentFree.length > 0) {
-        return jsonError(
-          "FREE_QUOTA_REACHED",
-          "Você já utilizou sua publicação gratuita desta semana. Para publicar outra agora ou ganhar destaque, escolha Bronze (0.314 π) ou um Boost.",
-          corsHeaders,
-          429
-        );
+      if (freePolicyMode === "active_cap_5_pi") {
+        const maxActiveFree = actor.isPiVerified
+          ? MURAL_CONFIG.free_ad_policy.max_active_pi_connected
+          : MURAL_CONFIG.free_ad_policy.max_active_email_only;
+        const { count: activeFreeCount } = await supabase
+          .from("anuncios")
+          .select("id", { count: "exact", head: true })
+          .eq("pioneer_username", "@" + cleanHandle)
+          .eq("plan_tier", "gratis")
+          .eq("status", "ativo");
+
+        if ((activeFreeCount || 0) >= maxActiveFree) {
+          const msg = actor.isPiVerified
+            ? `Você atingiu o limite de ${maxActiveFree} anúncios gratuitos ativos simultâneos. Pause ou finalize um anúncio anterior, ou escolha Bronze / Boost.`
+            : `Contas criadas por e-mail/Google podem manter ${maxActiveFree} anúncio gratuito ativo. Conecte no Pi Browser para ampliar ou escolha Bronze / Boost.`;
+          return jsonError("FREE_QUOTA_REACHED", msg, corsHeaders, 429);
+        }
+      } else {
+        // Regra padrão preservada: máximo 1 publicação gratuita nos últimos 7 dias (independente de status)
+        const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+        const { data: recentFree } = await supabase
+          .from("anuncios")
+          .select("id, created_at")
+          .eq("pioneer_username", "@" + cleanHandle)
+          .eq("plan_tier", "gratis")
+          .gte("created_at", sevenDaysAgo)
+          .limit(1);
+
+        if (recentFree && recentFree.length > 0) {
+          return jsonError(
+            "FREE_QUOTA_REACHED",
+            "Você já utilizou sua publicação gratuita desta semana. Para publicar outra agora ou ganhar destaque, escolha Bronze (0.314 π) ou um Boost.",
+            corsHeaders,
+            429
+          );
+        }
       }
 
       const adId = `free_${cleanHandle}_${crypto.randomUUID()}`;

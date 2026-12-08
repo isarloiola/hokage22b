@@ -806,7 +806,7 @@ function syncOnboardingAuthBoxes() {
             <div class="onboarding-logged-card" style="border-color:rgba(56,189,248,0.45);background:rgba(56,189,248,0.1)">
               <div style="min-width:0">
                 <div style="font-size:0.75rem;color:#7dd3fc;font-weight:700">✓ E-mail Confirmado · Falta só 1 passo</div>
-                <div style="font-size:0.9rem;color:#fff;font-weight:800;word-break:break-word">${escapeHtml(logged.email || 'Membro Web')}</div>
+                <div style="font-size:0.9rem;color:#fff;font-weight:800;word-break:break-word">${escapeHtml(logged.email || 'Conta criada')}</div>
               </div>
               <button type="button" onclick="openProfileEditModal()" class="btn btn-primary btn-sm" style="padding:9px 16px;font-size:0.86rem;font-weight:700;flex-shrink:0">
                 ✨ Escolher meu @usuário →
@@ -965,7 +965,7 @@ async function loadPioneerProfile() {
                   </span>
                 </div>
                 <p style="font-size:0.82rem;color:#e4e4e7;margin:0 0 10px;line-height:1.45">
-                  Ative seu Passaporte Web3 100% grátis abaixo e ganhe na hora <strong>1 Publicação Bônus na Vila (Central P2P)</strong> para divulgar seu serviço ou oferta + seu link de indicação com <strong>20% a 25% em Pi</strong>!
+                  Ative seu Passaporte Hokage 100% grátis abaixo e ganhe na hora <strong>1 Publicação Bônus em A Vila</strong> para divulgar seu serviço ou oferta + seu link de indicação com <strong>20% a 25% em Pi</strong>!
                 </p>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
                   <button type="button" onclick="if(window.HokageReferral && window.HokageReferral.openWelcomeModal) window.HokageReferral.openWelcomeModal('${safeActiveRef}')" class="btn btn-outline btn-sm" style="padding:6px 12px;font-size:0.76rem;font-weight:700;border-color:rgba(245,158,11,0.5);color:#fbbf24">
@@ -1288,9 +1288,9 @@ function renderShowcaseData(prof, ads) {
   const statusBar = document.getElementById('pioneer-account-status-bar');
   if (statusBar) {
     if (!prof._notFound && prof.is_pi_verified === false) {
-      let barHtml = '<span style="display:inline-flex;align-items:center;gap:6px;font-size:0.74rem;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;padding:4px 12px;border-radius:20px;font-weight:700">🌐 Membro Web</span>';
+      let barHtml = '<span style="display:inline-flex;align-items:center;gap:6px;font-size:0.74rem;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;padding:4px 12px;border-radius:20px;font-weight:700" title="Conta criada com e-mail ou Google — ainda não é verificação Pi">🌐 Conta criada</span>';
       if (isOwner && !isSimulatorMode) {
-        barHtml += '<div style="margin:8px auto 0;max-width:440px;padding:9px 12px;border-radius:12px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.28);font-size:0.76rem;color:#cbd5e1;line-height:1.4">🌐 <strong>Conta Web ativa</strong> — Abra no <a href="pi://hokage22b.com/pioneiro" style="color:#fbbf24;font-weight:700;text-decoration:underline">Pi Browser</a> quando quiser vincular sua conta Pi e ativar o selo <strong>✓ Pi Verificado</strong>.</div>';
+        barHtml += '<div style="margin:8px auto 0;max-width:440px;padding:9px 12px;border-radius:12px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.28);font-size:0.76rem;color:#cbd5e1;line-height:1.4">🌐 <strong>Conta criada por e-mail/Google</strong> (ainda sem verificação Pi) — Abra no <a href="pi://hokage22b.com/pioneiro" style="color:#fbbf24;font-weight:700;text-decoration:underline">Pi Browser</a> quando quiser conectar sua conta Pi e ativar o selo <strong>✓ Pi Verificado</strong>.</div>';
       }
       statusBar.innerHTML = barHtml;
       statusBar.style.display = 'block';
@@ -1416,7 +1416,7 @@ function renderShowcaseData(prof, ads) {
             </div>
             <div class="pioneer-link-content">
               <span class="pioneer-link-heading">
-                A Vila · Central P2P (Classificados)
+                A Vila (Classificados)
                 <span style="font-size:0.68rem;background:rgba(245,158,11,0.25);border:1px solid rgba(245,158,11,0.5);color:var(--amber-light);padding:2px 8px;border-radius:10px;font-weight:700">Classificados P2P</span>
               </span>
               <span class="pioneer-link-caption">Divulgue sua loja, canal ou serviço para a comunidade</span>
@@ -1533,7 +1533,7 @@ function renderShowcaseData(prof, ads) {
       const safeImg = sanitizeImageUrl(p.image_url);
       window._vitrinePromoteItems[idx] = {
         title: p.title || '',
-        desc: (p.price ? p.price + ' — ' : '') + (p.badge || 'Disponível na minha Passaporte Web3'),
+        desc: (p.price ? p.price + ' — ' : '') + (p.badge || 'Disponível no meu Passaporte Hokage'),
         link: safeLink && safeLink !== '#' ? safeLink : ('https://hokage22b.com/pioneiro?u=' + encodeURIComponent(prof.username || '')),
         img: safeImg || '',
         cat: 'produto'
@@ -1621,7 +1621,7 @@ function renderShowcaseData(prof, ads) {
               <span style="font-size:0.68rem;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.08);color:#d4d4d8;font-weight:700">👁️ Visível apenas para você</span>
             </div>
             <p style="font-size:0.82rem;color:#d4d4d8;margin:0 0 12px;line-height:1.45">
-              Você ainda não tem nenhum anúncio ativo na <strong>Vila (Central P2P)</strong>. Divulgue seu produto, serviço ou canal para aparecer nas buscas da comunidade.
+              Você ainda não tem nenhum anúncio ativo em <strong>A Vila</strong>. Divulgue seu produto, serviço ou canal para aparecer nas buscas da comunidade.
             </p>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <a href="mural?chatbot=1" class="portal-btn portal-btn--primary portal-btn--sm" style="text-decoration:none;font-weight:800;background:linear-gradient(135deg,#8b5cf6,#f59e0b);border:none;color:#fff">
@@ -1808,7 +1808,7 @@ function openProfileEditModal() {
     if (saveBtn) saveBtn.textContent = isPickingWeb2Handle ? '🚀 Publicar Meu Passaporte Agora' : '💾 Publicar Passaporte Web';
     if (subTitle) {
       subTitle.textContent = isPickingWeb2Handle
-        ? 'Seu e-mail está confirmado! Em 30 segundos seu Hokage ID entra no ar.'
+        ? 'Seu e-mail está confirmado! Em 30 segundos seu Passaporte Hokage entra no ar.'
         : 'Configure sua bio, links e catálogo. Vincule sua conta Pi depois no Pi Browser!';
     }
   } else {
@@ -2011,7 +2011,7 @@ function renderDirectoryGrid(pioneers) {
     const isPiVerified = p.is_pi_verified !== false;
     const verifiedBadge = isPiVerified
       ? '<span style="font-size:0.65rem;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);color:#34d399;padding:1px 6px;border-radius:10px;font-weight:700" title="Conta autenticada via Pi Browser">✓ Pi Verificado</span>'
-      : '<span style="font-size:0.65rem;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;padding:1px 6px;border-radius:10px;font-weight:700" title="Conta Web verificada por e-mail">🌐 Membro Web</span>';
+      : '<span style="font-size:0.65rem;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;padding:1px 6px;border-radius:10px;font-weight:700" title="Conta criada com e-mail ou Google — ainda não é verificação Pi">🌐 Conta criada</span>';
 
     html += `
           <div class="dir-card">
@@ -2496,11 +2496,11 @@ async function saveProfileForm(e) {
       window.history.replaceState(null, '', `?u=${encodeURIComponent(savedHandle.replace(/^@+/, ''))}`);
 
       if (savedResp && savedResp._referralResult && savedResp._referralResult.awarded) {
-        showVitrineToast('🎉 Hokage ID salvo! Você ganhou +1 Crédito de Anúncio Bronze Grátis (0.314 π) na Vila!', 'success');
+        showVitrineToast('🎉 Passaporte Hokage salvo! Você ganhou +1 Crédito de Anúncio Bronze Grátis (0.314 π) em A Vila!', 'success');
       } else if (!savedIsPiVerified) {
-        showVitrineToast('✓ Passaporte Web publicado! Vincule no Pi Browser quando quiser ativar o selo ✓ Pi Verificado.', 'success');
+        showVitrineToast('✓ Passaporte Hokage criado! Conecte no Pi Browser quando quiser ativar o nível Pi conectado / Pi Verificado.', 'success');
       } else {
-        showVitrineToast('✓ Hokage ID oficial salvo e verificado com sucesso na rede Pi!', 'success');
+        showVitrineToast('✓ Passaporte Hokage salvo com sucesso na rede Pi!', 'success');
       }
       closeProfileEditModal();
       loadPioneerProfile();
@@ -3166,7 +3166,7 @@ function shareReferralWhatsapp() {
   const sectionEl = document.getElementById('pioneer-referral-section');
   const username = (sectionEl && sectionEl.dataset.inviteUsername) || (currentProfileData && currentProfileData.username) || currentPioneerUser || '';
   const url = window.HokageReferral ? window.HokageReferral.buildInviteUrl(username) : 'https://hokage22b.com/pioneiro';
-  const msg = '🎁 Crie sua Passaporte Web3 100% grátis na Pi Network pelo meu convite oficial e ganhe na hora 1 Anúncio Bronze Grátis (0.314 π) no Mural + comissões de 20% a 25% em Pi: ' + url;
+  const msg = '🎁 Crie seu Passaporte Hokage grátis pelo meu convite e ganhe na hora 1 Anúncio Bronze Grátis (0.314 π) em A Vila + comissões de 20% a 25% em Pi: ' + url;
   window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
 }
 

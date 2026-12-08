@@ -384,6 +384,7 @@ export function projectVilaAd(row: Record<string, unknown>) {
     description: row.description,
     category: row.category || "geral",
     plan_tier: row.plan_tier || "bronze",
+    location: row.location ? String(row.location).slice(0, 60) : null,
     country_code: row.country_code || "GLOBAL",
     payment_modes: row.payment_modes || "pi",
     item_price: row.item_price || null,

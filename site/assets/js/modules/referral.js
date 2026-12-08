@@ -570,7 +570,7 @@
         </div>
 
         <h2 style="font-size:clamp(1.18rem, 4vw, 1.42rem);font-weight:800;color:#fff;margin:0 0 6px;line-height:1.25">
-          Ative seu Passaporte Web3 &amp; Ganhe Publicação Bônus na Vila!
+          Ative seu Passaporte Hokage &amp; Ganhe Publicação Bônus em A Vila!
         </h2>
         <p style="font-size:0.83rem;color:#a1a1aa;margin:0 0 12px;line-height:1.45">
           Por entrar através de um <strong>convite oficial</strong> no ecossistema <strong>HOKAGE22B</strong>, você já entra com vantagens exclusivas:
@@ -595,7 +595,7 @@
           <div>
             <div style="font-size:0.86rem;font-weight:800;color:#fbbf24;margin-bottom:2px">1. Passaporte + 1 Publicação Bônus na Vila (P2P)</div>
             <div style="font-size:0.76rem;color:#e4e4e7;line-height:1.4">
-              Ao ativar seu <strong>Passaporte Web3</strong> (<code style="color:#c4b5fd">hokage22b.com/@voce</code>), você ganha <strong>1 Publicação Bônus na Vila (Central P2P)</strong> — o espaço comunitário onde pioneiros divulgam negócios, serviços e parcerias em Pi!
+              Ao ativar seu <strong>Passaporte Hokage</strong> (<code style="color:#c4b5fd">hokage22b.com/@voce</code>), você ganha <strong>1 Publicação Bônus em A Vila</strong> — o espaço comunitário onde pioneiros divulgam negócios, serviços e parcerias!
             </div>
           </div>
         </div>

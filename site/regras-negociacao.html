@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://accounts.google.com https://sdk.minepi.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https: wss: https://cloudflareinsights.com; object-src 'none'; base-uri 'self';" />
+  <title>Verificação e Regras de Negociação Segura — HOKAGE22B</title>
+  <meta name="description"
+    content="Entenda os níveis de verificação do Passaporte Hokage e as regras de negociação segura em A Vila: sem custódia, sem escrow automático, denúncias e prevenção a golpes." />
+  <link rel="canonical" href="https://hokage22b.com/regras-negociacao" />
+
+  <script>
+    if (window.location.pathname.endsWith('.html')) {
+      var clean = window.location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+      window.history.replaceState(null, '', (clean || '/') + window.location.search + window.location.hash);
+    }
+  </script>
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://hokage22b.com/regras-negociacao" />
+  <meta property="og:title" content="Como funciona a verificação e regras de negociação segura — HOKAGE22B" />
+  <meta property="og:description"
+    content="Diferença entre Conta criada, Pi conectado e Pi Verificado, limites da plataforma e práticas recomendadas antes de negociar." />
+  <meta property="og:image" content="https://hokage22b.com/assets/img/og-image.png?v=2" />
+
+  <link rel="icon" href="assets/img/brand/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/brand/hokage22b-logo.svg" />
+  <link rel="apple-touch-icon" href="assets/img/brand/hokage22b-logo-192.png" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="stylesheet" href="assets/css/style.css?v=5.8" />
+  <link rel="stylesheet" href="assets/css/components/i18n.css?v=5.0" />
+
+  <style>
+    .rn-hero {
+      padding: clamp(92px, 12vh, 118px) 0 32px;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(16, 185, 129, 0.14), transparent 48%),
+        radial-gradient(circle at 82% 20%, rgba(139, 92, 246, 0.14), transparent 46%),
+        #09090b;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+    .rn-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .rn-levels {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .rn-card {
+      background: rgba(18, 18, 26, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .rn-card h3 {
+      margin: 8px 0 6px;
+      font-size: 1.04rem;
+      color: #fff;
+    }
+    .rn-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .rn-alert {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.36);
+      color: #fde68a;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .rn-danger {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(220, 38, 38, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.42);
+      color: #fecaca;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .rn-rules-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="hk-site-header-root"></div>
+  <script src="assets/js/modules/site-header.js?v=2.0"></script>
+
+  <main>
+    <section class="rn-hero" aria-labelledby="rn-title">
+      <div class="portal-container rn-wrap">
+        <div class="section-tag section-tag--amber">Transparência &amp; Segurança</div>
+        <h1 id="rn-title" style="font-size:clamp(1.75rem,4vw,2.45rem);font-weight:900;margin:8px 0 10px;color:#fff">
+          Como funciona a verificação e regras de negociação segura
+        </h1>
+        <p style="color:var(--text-secondary);font-size:0.98rem;line-height:1.6;max-width:680px;margin:0 auto">
+          Leia com atenção o significado de cada selo de conta e os limites reais da plataforma antes de comprar ou vender em <strong>A Vila</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 1. NÍVEIS DE VERIFICAÇÃO -->
+    <section class="portal-section" id="verificacao" aria-labelledby="verif-title" style="padding:36px 0">
+      <div class="portal-container rn-wrap">
+        <div class="section-tag section-tag--purple">Passaporte Hokage</div>
+        <h2 class="section-title" id="verif-title" style="margin-top:6px">Níveis de verificação da conta</h2>
+
+        <div class="rn-levels">
+          <article class="rn-card" style="border-color:rgba(56,189,248,0.35)">
+            <span style="display:inline-block;font-size:0.74rem;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(56,189,248,0.14);color:#7dd3fc">
+              🌐 Conta criada
+            </span>
+            <h3>Entrada com e-mail ou Google</h3>
+            <p>
+              A pessoa entrou por e-mail ou Google no navegador comum. Permite montar o Passaporte Hokage e usar funções básicas, mas <strong>ainda não é verificação Pi</strong>. Contas criadas apenas por e-mail nunca são exibidas como verificadas.
+            </p>
+          </article>
+
+          <article class="rn-card" style="border-color:rgba(139,92,246,0.4)">
+            <span style="display:inline-block;font-size:0.74rem;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(139,92,246,0.18);color:#c4b5fd">
+              ⚡ Pi conectado
+            </span>
+            <h3>Autenticado no Pi Browser</h3>
+            <p>
+              A pessoa conectou sua sessão pelo aplicativo oficial <strong>Pi Browser</strong>, vinculando o @usuário da Pi Network à conta na plataforma.
+            </p>
+          </article>
+
+          <article class="rn-card" style="border-color:rgba(16,185,129,0.42)">
+            <span style="display:inline-block;font-size:0.74rem;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(16,185,129,0.16);color:#6ee7b7">
+              ✓ Pi Verificado
+            </span>
+            <h3>Critérios públicos explícitos</h3>
+            <p>
+              Conta conectada pelo Pi Browser que também cumpre critérios públicos explícitos no Passaporte Hokage (chave pública <code>G...</code> validada ou histórico público ativo de construtor/avaliações).
+            </p>
+          </article>
+        </div>
+
+        <div class="rn-alert" role="note">
+          <strong>Aviso importante sobre o selo:</strong> O selo indica apenas o nível de verificação da conta no sistema. <strong>Ele não garante a entrega do produto ou serviço e não substitui a conferência antes de pagar.</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. REGRAS DE NEGOCIAÇÃO SEGURA -->
+    <section class="portal-section" id="regras" aria-labelledby="regras-title" style="padding:32px 0 46px;border-top:1px solid rgba(255,255,255,0.08)">
+      <div class="portal-container rn-wrap">
+        <div class="section-tag section-tag--amber">A Vila</div>
+        <h2 class="section-title" id="regras-title" style="margin-top:6px">Regras de negociação segura e limites da plataforma</h2>
+
+        <div class="rn-rules-list">
+          <article class="rn-card">
+            <h3>1. Ausência de custódia</h3>
+            <p>
+              O HOKAGE22B não guarda saldo de usuários, não movimenta carteiras Pi e não recebe valores das negociações publicadas em <strong>A Vila</strong>. Todo pagamento combinado em uma oferta ocorre diretamente entre comprador e vendedor.
+            </p>
+          </article>
+
+          <article class="rn-card">
+            <h3>2. Não há escrow automático entre comprador e vendedor</h3>
+            <p>
+              Atualmente <strong>não existe serviço de escrow (pagamento retido em custódia)</strong> nas ofertas da Vila. Antes de enviar qualquer valor em Pi, PIX ou cartão, confira o Passaporte Hokage do anunciante, o histórico de avaliações públicas, o endereço público <code>G...</code> e combine prazos claros por escrito.
+            </p>
+          </article>
+
+          <article class="rn-card">
+            <h3>3. Denúncia e moderação automática</h3>
+            <p>
+              Qualquer conta conectada pode denunciar uma oferta suspeita diretamente pelo botão de denúncia do card na Vila. Quando uma oferta atinge 5 denúncias de usuários distintos, ela entra automaticamente em status de moderação e deixa de ser exibida até revisão.
+            </p>
+          </article>
+
+          <article class="rn-card">
+            <h3>4. Disputas e limites reais da plataforma</h3>
+            <p>
+              Se houver conflito comercial em uma oferta da Vila, você pode registrar denúncia ou enviar evidências para <a href="mailto:contato@hokage22b.com" style="color:var(--accent-light)">contato@hokage22b.com</a>. A administração pode remover anúncios e suspender perfis infratores no portal, porém <strong>não tem como estornar ou reverter transferências já confirmadas na blockchain Pi nem pagamentos diretos em reais</strong>.
+            </p>
+          </article>
+        </div>
+
+        <div class="rn-danger" role="alert">
+          <strong>Regra de segurança inegociável:</strong> a HOKAGE22B <strong>nunca</strong> pede sua frase secreta de 24 palavras (passphrase) nem chaves privadas iniciadas com <code>S...</code>. Se alguém pedir suas 24 palavras em nome do site, é golpe. Use nosso <a href="ferramentas" style="color:#fff;text-decoration:underline;font-weight:700">Validador Anti-Golpe</a> sempre que tiver dúvida sobre um endereço ou link.
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+          <a href="ferramentas" class="portal-btn portal-btn--primary portal-btn--sm">🛠️ Abrir Ferramentas Anti-Golpe</a>
+          <a href="mural" class="portal-btn portal-btn--outline portal-btn--sm">🏘️ Voltar para A Vila</a>
+          <a href="ia-na-pratica" class="portal-btn portal-btn--outline portal-btn--sm">📘 Ver E-book IA na Prática</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    <div class="portal-container">
+      <div class="footer-bottom">
+        <span>© 2026 HOKAGE22B (hokage22b.com)</span>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <a href="./" style="color:var(--text-secondary);text-decoration:none">Início</a>
+          <a href="ia-na-pratica" style="color:var(--text-secondary);text-decoration:none">E-book IA</a>
+          <a href="mural" style="color:var(--text-secondary);text-decoration:none">A Vila</a>
+          <a href="pioneiro" style="color:var(--text-secondary);text-decoration:none">Passaporte Hokage</a>
+          <a href="sobre#contato" style="color:var(--text-secondary);text-decoration:none">Contato</a>
+          <a href="legal/politica-de-privacidade" style="color:var(--text-secondary);text-decoration:none">Privacidade</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/modules/i18n.js?v=5.0"></script>
+  <script src="assets/js/config.js?v=7.5"></script>
+  <script src="assets/js/modules/analytics-tg.js?v=2.3"></script>
+</body>
+
+</html>

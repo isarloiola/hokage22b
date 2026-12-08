@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://accounts.google.com https://sdk.minepi.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; frame-src 'self' https://accounts.google.com https://translate.google.com https://*.minepi.com; connect-src 'self' https: wss:; object-src 'none'; base-uri 'self';" />
-  <title>Começar Agora — A Vila &amp; Passaporte (Hokage ID) | HOKAGE22B</title>
-  <meta name="description" content="Responda 2 perguntas rápidas, entenda como funcionam A Vila e o Passaporte (futuro Hokage ID) e entre pronto para comprar ou vender." />
+  <title>Começar Agora — A Vila &amp; Passaporte Hokage | HOKAGE22B</title>
+  <meta name="description" content="Responda 2 perguntas rápidas, entenda como funcionam A Vila e o Passaporte Hokage e entre pronto para comprar ou vender." />
   <link rel="canonical" href="https://hokage22b.com/jornada" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://hokage22b.com/jornada" />
-  <meta property="og:title" content="Começar Agora — A Vila & Passaporte (Hokage ID) | HOKAGE22B" />
+  <meta property="og:title" content="Começar Agora — A Vila & Passaporte Hokage | HOKAGE22B" />
   <meta property="og:description" content="Fluxo rápido em 5 passos: escolha seu objetivo, entenda a comunidade e saia logado pronto para comprar ou vender." />
   <meta property="og:image" content="https://hokage22b.com/assets/img/og-image.png?v=2" />
 
@@ -622,7 +622,7 @@
     </main>
 
     <footer class="j-footer">
-      <span>HOKAGE22B · A Vila &amp; Hokage ID</span>
+      <span>HOKAGE22B · A Vila &amp; Passaporte Hokage</span>
       <nav aria-label="Links do rodapé">
         <a href="mural">A Vila</a>
         <a href="pioneiro">Passaporte</a>
@@ -646,13 +646,13 @@
     } catch (_) { }
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
-  <script src="assets/js/config.js?v=7.4"></script>
+  <script src="assets/js/config.js?v=7.5"></script>
   <script src="assets/js/modules/db.js?v=6.2"></script>
   <script src="assets/js/modules/web2-auth.js?v=1.5"></script>
-  <script src="assets/js/modules/pi-pay.js?v=8.5"></script>
+  <script src="assets/js/modules/pi-pay.js?v=8.6"></script>
   <script src="assets/js/modules/jornada-quiz.js?v=2.1"></script>
   <script src="assets/js/modules/referral.js?v=2.7"></script>
-  <script src="assets/js/modules/analytics-tg.js?v=2.2"></script>
+  <script src="assets/js/modules/analytics-tg.js?v=2.3"></script>
   <script src="assets/js/modules/i18n.js?v=5.0"></script>
 
   <script>
@@ -850,7 +850,7 @@
           stageEl.innerHTML =
             '<div class="j-status-pill j-status-pill--ok">✓ Conectado como ' + esc(cleanHandle) + '</div>' +
             '<h1 class="j-title">Seu acesso já está ativo!</h1>' +
-            '<p class="j-subtitle">Você já está autenticado e com seu Passaporte (futuro Hokage ID) vinculado. Clique abaixo para escolher sua entrada.</p>' +
+            '<p class="j-subtitle">Você já está autenticado e com seu Passaporte Hokage vinculado. Clique abaixo para escolher sua entrada.</p>' +
             '<button type="button" id="j-auth-continue" class="j-cta-primary">Continuar pronto para negociar →</button>';
 
           document.getElementById('j-auth-continue').addEventListener('click', function () {
@@ -865,7 +865,7 @@
           stageEl.innerHTML =
             '<div class="j-status-pill j-status-pill--ok">✓ ' + esc(emailLabel) + '</div>' +
             '<h1 class="j-title">Escolha seu @usuário do Passaporte</h1>' +
-            '<p class="j-subtitle">Esse será seu identificador público na Vila e no futuro <strong>Hokage ID</strong> (letras minúsculas, números e _).</p>' +
+            '<p class="j-subtitle">Esse será seu identificador público em A Vila e no <strong>Passaporte Hokage</strong> (letras minúsculas, números e _).</p>' +
             '<form id="j-handle-form" class="j-auth-box">' +
               '<label for="j-handle-input" style="display:block;font-size:0.78rem;font-weight:700;color:#d4d4d8;margin-bottom:6px">Seu @usuário único:</label>' +
               '<input id="j-handle-input" class="j-input" type="text" maxlength="24" autocomplete="username" placeholder="ex: maria_silva" required />' +
@@ -931,7 +931,7 @@
         if (inPi) {
           stageEl.innerHTML =
             '<h1 class="j-title">Conecte sua conta Pi Network</h1>' +
-            '<p class="j-subtitle">No Pi Browser seu login é oficial em 1 toque e já ativa seu @usuário como Passaporte (futuro Hokage ID).</p>' +
+            '<p class="j-subtitle">No Pi Browser seu login é oficial em 1 toque e já ativa seu @usuário como Passaporte Hokage.</p>' +
             '<div class="j-auth-box">' +
               '<button type="button" id="j-pi-login-btn" class="j-cta-pi">⚡ Conectar com minha conta Pi</button>' +
               '<div id="j-pi-feedback" class="j-feedback"></div>' +

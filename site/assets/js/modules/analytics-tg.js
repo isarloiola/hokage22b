@@ -92,15 +92,18 @@
     const map = {
       '': 'Início',
       'index': 'Início',
+      'ia-na-pratica': 'E-book IA na Prática',
+      'regras-negociacao': 'Regras e Verificação',
+      'ebooks': 'E-books',
       'jornada': 'Jornada',
-      'zero': 'Pi do Zero',
+      'zero': 'Aprender Pi',
       'um': 'Passo 1',
-      'pioneiro': 'Passaporte',
-      'mural': 'A Vila (P2P)',
+      'pioneiro': 'Passaporte Hokage',
+      'mural': 'A Vila',
       'vender': 'Como Vender',
       'monte': 'Monte Hokage',
       'ferramentas': 'Ferramentas',
-      'construir': 'Construir (Devs)'
+      'construir': 'Construir (API)'
     };
     let label = map[rawPath] || ('/' + rawPath);
     if (rawPath === 'pioneiro' && search) {
@@ -178,7 +181,8 @@
 
       const sid = getSessionId();
       const device = getDeviceLabel();
-      const piUser = getLoggedPiUsername();
+      const noPersonalData = Boolean(extra && extra.noPersonalData);
+      const piUser = noPersonalData ? '' : getLoggedPiUsername();
       const trailStr = (extra && extra.trailStr) ? extra.trailStr : getCurrentTrailString();
       const durationSec = (extra && typeof extra.durationSec === 'number') ? extra.durationSec : 0;
       const source = getSourceLabel();
@@ -196,7 +200,7 @@
         event: String(eventName || 'Interação').slice(0, 60),
         page: page.slice(0, 120),
         detail: richParts.join(' | ').slice(0, 220),
-        ref: getActiveRef(),
+        ref: noPersonalData ? '' : getActiveRef(),
         sessionId: sid,
         device: device,
         user: piUser ? '@' + piUser : '',
@@ -226,8 +230,38 @@
     });
   }
 
+  const FUNNEL_EVENTS = {
+    ebook_cta_click: '📘 Clique CTA E-book IA',
+    ebook_checkout_click: '💳 Clique Checkout E-book IA',
+    create_passport_click: '🪪 Clique Criar Passaporte',
+    view_offers_click: '🏘️ Clique Ver Ofertas A Vila',
+    offer_contact_click: '💬 Clique Contato em Oferta'
+  };
+
+  function trackFunnelEvent(trackName, detail) {
+    const cleanName = String(trackName || '').trim();
+    if (!cleanName || !FUNNEL_EVENTS[cleanName]) return;
+    const cleanDetail = String(detail || '').replace(/@[a-zA-Z0-9_.-]+/g, '[perfil]').slice(0, 80);
+    sendEvent(FUNNEL_EVENTS[cleanName], cleanDetail || cleanName, 'fn_' + cleanName, { noPersonalData: true });
+  }
+
   function classifyClick(el) {
     if (!el) return null;
+    const trackAttr = (el.getAttribute('data-track') || '').trim();
+    if (trackAttr && FUNNEL_EVENTS[trackAttr]) {
+      const trackDetail = (el.getAttribute('data-track-detail') || el.getAttribute('aria-label') || el.textContent || '')
+        .replace(/\s+/g, ' ')
+        .replace(/@[a-zA-Z0-9_.-]+/g, '[perfil]')
+        .trim()
+        .slice(0, 60);
+      return {
+        event: FUNNEL_EVENTS[trackAttr],
+        detail: trackDetail || trackAttr,
+        key: 'fn_' + trackAttr,
+        noPersonalData: true
+      };
+    }
+
     const href = (el.getAttribute('href') || '').trim();
     const onclick = (el.getAttribute('onclick') || '').trim();
     const label = (el.getAttribute('aria-label') || el.getAttribute('title') || el.textContent || '')
@@ -236,7 +270,7 @@
       .slice(0, 55);
 
     if (/hotmart\.com/i.test(href)) {
-      return { event: '💳 Clique Checkout Hotmart', detail: label || href, key: 'hotmart_' + href.slice(-12) };
+      return { event: FUNNEL_EVENTS.ebook_checkout_click, detail: label || 'Checkout Hotmart', key: 'hotmart_' + href.slice(-12), noPersonalData: true };
     }
     if (/t\.me\/hokage22b_oficial_bot/i.test(href)) {
       return { event: '🤖 Clique no Bot Telegram', detail: label || 'Abriu @hokage22b_oficial_bot', key: 'tg_bot' };
@@ -280,7 +314,7 @@
     if (!target) return;
     const hit = classifyClick(target);
     if (hit) {
-      sendEvent(hit.event, hit.detail, hit.key);
+      sendEvent(hit.event, hit.detail, hit.key, { noPersonalData: Boolean(hit.noPersonalData) });
     }
   }, true);
 
@@ -291,6 +325,7 @@
   }
 
   window.HokageAnalyticsTg = {
-    sendEvent: sendEvent
+    sendEvent: sendEvent,
+    trackFunnelEvent: trackFunnelEvent
   };
 })();

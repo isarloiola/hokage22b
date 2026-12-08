@@ -20,7 +20,7 @@
   const QUEST_STORAGE_KEY = 'hokage_monte_quests_v1';
 
   const RANKS = [
-    { level: 1, id: 'pioneiro', title: 'Pioneiro', icon: '🌱', minPercent: 0, color: '#94a3b8', perk: 'Passaporte Web3 e acesso às Ferramentas' },
+    { level: 1, id: 'pioneiro', title: 'Pioneiro', icon: '🌱', minPercent: 0, color: '#94a3b8', perk: 'Passaporte Hokage e acesso às Ferramentas' },
     { level: 2, id: 'construtor', title: 'Construtor', icon: '🧱', minPercent: 25, color: '#a78bfa', perk: 'Selo Construtor + Destaque no Diretório' },
     { level: 3, id: 'guardiao', title: 'Guardião', icon: '🛡️', minPercent: 60, color: '#34d399', perk: 'Crédito Bronze + Comissão 25% Embaixador' },
     { level: 4, id: 'hokage', title: 'Hokage (O Monte)', icon: '🔥', minPercent: 90, color: '#fb923c', perk: 'Galeria Oficial do Monte + Máxima Confiança' }
@@ -30,7 +30,7 @@
     {
       id: 'passport',
       track: 'Identidade',
-      title: 'Ativar Passaporte Web3 (/@voce)',
+      title: 'Ativar Passaporte Hokage (/@voce)',
       desc: 'Conecte no Pi Browser ou configure seu perfil público.',
       href: 'pioneiro',
       cta: 'Abrir Passaporte'
@@ -244,7 +244,7 @@
   const TITLES_STORAGE_PREFIX = 'hokage_passport_titles_v1_';
 
   const UNLOCKABLE_TITLES = [
-    { id: 'pioneiro', label: '🌱 Pioneiro', bg: 'rgba(148,163,184,0.16)', border: 'rgba(148,163,184,0.42)', color: '#e2e8f0', rule: 'Ativar seu Passaporte Web3' },
+    { id: 'pioneiro', label: '🌱 Pioneiro', bg: 'rgba(148,163,184,0.16)', border: 'rgba(148,163,184,0.42)', color: '#e2e8f0', rule: 'Ativar seu Passaporte Hokage' },
     { id: 'construtor', label: '🧱 Construtor', bg: 'rgba(139,92,246,0.18)', border: 'rgba(139,92,246,0.48)', color: '#ddd6fe', rule: 'Validar carteira G... ou cadastrar produto' },
     { id: 'desenvolvedor', label: '⚡ Desenvolvedor', bg: 'rgba(56,189,248,0.16)', border: 'rgba(56,189,248,0.45)', color: '#bae6fd', rule: 'Usar /construir (API/Embed) ou vincular GitHub' },
     { id: 'hokage', label: '🔥 Hokage', bg: 'rgba(249,115,22,0.18)', border: 'rgba(249,115,22,0.5)', color: '#fb923c', rule: 'Mérito máximo no Monte Hokage' },

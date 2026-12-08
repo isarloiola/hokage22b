@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://accounts.google.com https://sdk.minepi.com https://cdn.jsdelivr.net https://unpkg.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https: wss: https://cloudflareinsights.com; object-src 'none'; base-uri 'self';" />
+  <title>IA na Prática — Guia Prático de 293 Páginas com Segurança Digital e 50 Prompts | HOKAGE22B</title>
+  <meta name="description"
+    content="Aprenda a usar Inteligência Artificial no trabalho, nos negócios e na organização pessoal com 293 páginas, módulo de cibersegurança e 50 prompts prontos. Formatos PDF e EPUB." />
+  <meta name="author" content="Isar Loiola (@hokage22b)" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hokage22b.com/ia-na-pratica" />
+
+  <script>
+    if (window.location.pathname.endsWith('.html')) {
+      var clean = window.location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+      window.history.replaceState(null, '', (clean || '/') + window.location.search + window.location.hash);
+    }
+  </script>
+
+  <!-- Open Graph / Compartilhamento -->
+  <meta property="og:type" content="product" />
+  <meta property="og:url" content="https://hokage22b.com/ia-na-pratica" />
+  <meta property="og:title" content="E-book IA na Prática — 293 Páginas + Cibersegurança + 50 Prompts" />
+  <meta property="og:description"
+    content="Manual prático para aplicar IA em produtividade, atendimento, conteúdo, automação e segurança digital — em PDF e EPUB." />
+  <meta property="og:image" content="https://hokage22b.com/assets/img/ebook-ia-na-pratica.png" />
+  <meta property="og:site_name" content="HOKAGE22B" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@hokage22b" />
+  <meta name="twitter:title" content="E-book IA na Prática — 293 Páginas + 50 Prompts" />
+  <meta name="twitter:description"
+    content="Guia direto ao ponto de produtividade, automação de negócios, atendimento, organização e segurança digital." />
+  <meta name="twitter:image" content="https://hokage22b.com/assets/img/ebook-ia-na-pratica.png" />
+
+  <link rel="icon" href="assets/img/brand/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/brand/hokage22b-logo.svg" />
+  <link rel="apple-touch-icon" href="assets/img/brand/hokage22b-logo-192.png" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="stylesheet" href="assets/css/style.css?v=5.8" />
+  <link rel="stylesheet" href="assets/css/components/i18n.css?v=5.0" />
+
+  <style>
+    .ia-hero {
+      padding: clamp(92px, 12vh, 118px) 0 42px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.16), transparent 48%),
+        radial-gradient(circle at 86% 24%, rgba(245, 158, 11, 0.13), transparent 46%),
+        #09090b;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ia-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(240px, 340px);
+      gap: 32px;
+      align-items: center;
+    }
+    .ia-cover-card {
+      text-align: center;
+      background: rgba(20, 18, 32, 0.88);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .ia-cover-card img {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto 12px;
+    }
+    .ia-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+    .ia-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f4f4f5;
+    }
+    .ia-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .ia-card {
+      background: rgba(18, 18, 26, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .ia-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .ia-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .ia-two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .ia-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+    .ia-checkout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .ia-pay-box {
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .ia-pay-box--brl {
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.14), rgba(18, 18, 28, 0.96));
+      border: 2px solid rgba(16, 185, 129, 0.5);
+    }
+    .ia-pay-box--pi {
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.1), rgba(20, 18, 32, 0.95));
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .ia-faq-item {
+      background: rgba(18, 18, 26, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .ia-faq-item + .ia-faq-item {
+      margin-top: 10px;
+    }
+    .ia-faq-item summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: #fff;
+      font-size: 0.95rem;
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      list-style: none;
+    }
+    .ia-faq-item p {
+      margin: 10px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .ia-btn-lg {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 800;
+    }
+    @media (max-width: 820px) {
+      .ia-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .ia-cover-card {
+        max-width: 300px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <script>
+    try {
+      if (window.Pi) {
+        var _h = (location.hostname || '').toLowerCase();
+        var _prod = _h === 'hokage22b.com' || _h === 'www.hokage22b.com';
+        var isPiSandbox = /sandbox\.minepi\.com/i.test(document.referrer || '') || _h === 'localhost' || _h === '127.0.0.1' || (!_prod && /[?&]sandbox=(1|true)/i.test(location.search));
+        window.Pi.init({ version: "2.0", sandbox: isPiSandbox });
+      }
+    } catch (_) { }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": "IA na Prática: Do Zero ao Seu Sistema Pessoal de Assistentes",
+    "author": {
+      "@type": "Person",
+      "name": "Isar Loiola"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "HOKAGE22B",
+      "url": "https://hokage22b.com"
+    },
+    "bookFormat": "https://schema.org/EBook",
+    "numberOfPages": 293,
+    "inLanguage": "pt-BR",
+    "image": "https://hokage22b.com/assets/img/ebook-ia-na-pratica.png",
+    "url": "https://hokage22b.com/ia-na-pratica",
+    "offers": {
+      "@type": "Offer",
+      "price": "47.00",
+      "priceCurrency": "BRL",
+      "availability": "https://schema.org/InStock",
+      "url": "https://pay.hotmart.com/J108469065H"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <div id="hk-site-header-root"></div>
+  <script src="assets/js/modules/site-header.js?v=2.0"></script>
+
+  <main>
+    <!-- 1. HERO PRINCIPAL -->
+    <section class="ia-hero" id="topo" aria-labelledby="ia-hero-title">
+      <div class="portal-container">
+        <div class="ia-hero-grid">
+          <div>
+            <div class="section-tag section-tag--amber" style="margin-bottom:10px">
+              📘 E-book Oficial HOKAGE22B · PDF e EPUB
+            </div>
+            <h1 id="ia-hero-title" style="font-size:clamp(1.85rem,4.3vw,2.75rem);font-weight:900;line-height:1.12;letter-spacing:-0.02em;margin:0 0 12px;color:#fff">
+              IA na Prática: use Inteligência Artificial com método, segurança e resultado real no dia a dia.
+            </h1>
+            <p style="font-size:clamp(0.98rem,2vw,1.08rem);color:var(--text-secondary);line-height:1.6;margin:0">
+              Para profissionais, empreendedores, estudantes e iniciantes que querem organizar tarefas, atender clientes, produzir textos e automatizar rotinas sem depender de jargão técnico nem expor dados sensíveis.
+            </p>
+
+            <div class="ia-badges" aria-label="Especificações do livro">
+              <span class="ia-badge">📄 293 páginas</span>
+              <span class="ia-badge">📱 Formatos PDF e EPUB</span>
+              <span class="ia-badge">🛡️ Módulo de Cibersegurança</span>
+              <span class="ia-badge">📋 50 prompts prontos</span>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+              <a href="#comprar" data-track="ebook_cta_click" data-track-detail="Hero Landing IA na Prática"
+                class="portal-btn portal-btn--primary ia-btn-lg" style="padding:14px 24px;font-size:1rem">
+                Quero o e-book IA na Prática →
+              </a>
+              <span style="font-size:0.86rem;color:#d4d4d8">
+                <strong>R$ 47,00</strong> (PIX/Cartão) ou <strong>7,50 π</strong> (Pi Network)
+              </span>
+            </div>
+          </div>
+
+          <aside class="ia-cover-card" aria-label="Capa do e-book IA na Prática">
+            <img src="assets/img/ebook-ia-na-pratica.png" alt="Capa do e-book IA na Prática — 293 páginas, HOKAGE22B" width="280" height="373" />
+            <div style="font-size:0.8rem;color:var(--text-secondary);line-height:1.45">
+              Entrega digital em <strong>PDF</strong> (computador/celular) e <strong>EPUB</strong> (Kindle/leitores) + Bônus Checklist de Segurança.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. O QUE VOCÊ APRENDE E CONSEGUE APLICAR -->
+    <section class="portal-section" id="o-que-aprende" aria-labelledby="ia-learn-title" style="padding:40px 0">
+      <div class="portal-container">
+        <div class="section-heading-wrap" style="margin-bottom:14px">
+          <div class="section-tag">Aplicação Direta</div>
+          <h2 class="section-title" id="ia-learn-title">O que você aprende e consegue aplicar</h2>
+          <p class="section-desc">
+            Cada capítulo traduz recursos de IA em rotinas simples para quem trabalha, empreende ou estuda.
+          </p>
+        </div>
+
+        <div class="ia-grid-6">
+          <article class="ia-card">
+            <h3>⚡ Produtividade diária</h3>
+            <p>Estruture instruções claras (Método C.O.P.I.L.O.T.O.) para resumir documentos, preparar reuniões e sair da página em branco em minutos.</p>
+          </article>
+          <article class="ia-card">
+            <h3>⚙️ Automação de negócios</h3>
+            <p>Desenhe fluxos simples para pequenas empresas padronizarem respostas, planilhas, relatórios e rotinas operacionais.</p>
+          </article>
+          <article class="ia-card">
+            <h3>💬 Atendimento ao cliente</h3>
+            <p>Monte roteiros de triagem, respostas para dúvidas frequentes e mensagens comerciais claras mantendo revisão humana.</p>
+          </article>
+          <article class="ia-card">
+            <h3>✍️ Conteúdo e comunicação</h3>
+            <p>Crie rascunhos de e-mails, roteiros, descrições de produtos e comunicados no seu próprio tom de voz, sem texto genérico.</p>
+          </article>
+          <article class="ia-card">
+            <h3>🗂️ Organização pessoal e estudos</h3>
+            <p>Transforme anotações soltas em checklists, planos de estudo, comparativos e sistemas pessoais de acompanhamento.</p>
+          </article>
+          <article class="ia-card">
+            <h3>🛡️ Segurança digital na prática</h3>
+            <p>Proteja contas, evite engenharia social, saiba o que nunca colar em ferramentas de IA e aplique boas práticas de privacidade (LGPD e CERT.br).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CONTEÚDO INCLUÍDO -->
+    <section class="portal-section" id="conteudo" aria-labelledby="ia-content-title" style="padding:36px 0;background:rgba(255,255,255,0.015);border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06)">
+      <div class="portal-container">
+        <div class="section-heading-wrap" style="margin-bottom:14px">
+          <div class="section-tag section-tag--purple">Dentro do Material</div>
+          <h2 class="section-title" id="ia-content-title">Tudo o que está incluído no e-book</h2>
+        </div>
+
+        <div class="ia-two-col">
+          <div class="ia-card">
+            <h3>📚 293 páginas em linguagem acessível</h3>
+            <ul class="ia-list">
+              <li><strong>10 módulos progressivos + Projeto Final:</strong> da primeira instrução até montar seu próprio sistema pessoal de assistentes.</li>
+              <li><strong>Módulo Master de Cibersegurança:</strong> defesa contra golpes, senhas e proteção de dados pessoais e empresariais.</li>
+              <li><strong>Biblioteca com 50 prompts prontos:</strong> modelos organizados por situação para copiar, adaptar e reutilizar.</li>
+            </ul>
+          </div>
+          <div class="ia-card">
+            <h3>📦 Arquivos e bônus de entrega</h3>
+            <ul class="ia-list">
+              <li><strong>Arquivo PDF completo (293 páginas):</strong> leitura confortável em computador, tablet e celular.</li>
+              <li><strong>Arquivo EPUB:</strong> compatível com Kindle e aplicativos de leitura digital.</li>
+              <li><strong>Bônus Checklist de Segurança e Assistentes (PDF):</strong> guia rápido de revisão antes de colocar rotinas em prática.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PARA QUEM É / PARA QUEM NÃO É -->
+    <section class="portal-section" id="para-quem" aria-labelledby="ia-fit-title" style="padding:38px 0">
+      <div class="portal-container">
+        <div class="section-heading-wrap" style="margin-bottom:14px">
+          <div class="section-tag">Transparência</div>
+          <h2 class="section-title" id="ia-fit-title">Para quem é — e para quem não é</h2>
+        </div>
+
+        <div class="ia-two-col">
+          <div class="ia-card" style="border-color:rgba(16,185,129,0.35)">
+            <h3 style="color:#6ee7b7">✓ Para quem este guia foi feito</h3>
+            <ul class="ia-list">
+              <li>Quem quer aprender a usar IA de forma prática no trabalho, nos negócios ou nos estudos sem saber programar.</li>
+              <li>Profissionais autônomos e pequenos negócios que buscam ganhar tempo em atendimento, organização e conteúdo.</li>
+              <li>Pessoas preocupadas em adotar IA com responsabilidade e segurança digital.</li>
+            </ul>
+          </div>
+          <div class="ia-card" style="border-color:rgba(248,113,113,0.32)">
+            <h3 style="color:#fca5a5">✕ Para quem não é</h3>
+            <ul class="ia-list">
+              <li>Quem procura promessa de dinheiro fácil, renda automática ou retorno financeiro garantido com IA.</li>
+              <li>Engenheiros de Machine Learning procurando pesquisa matemática de treinamento de modelos do zero.</li>
+              <li>Quem busca atalhos ou scripts para spam, automações abusivas ou enganar clientes.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. AMOSTRA GRATUITA (CONFIGURAÇÃO HONESTA) -->
+    <section class="portal-section" id="amostra-gratuita" aria-labelledby="ia-sample-title" style="padding:26px 0">
+      <div class="portal-container">
+        <div class="ia-card" id="ia-sample-box" style="max-width:860px;margin:0 auto;border-color:rgba(139,92,246,0.32)">
+          <div class="section-tag section-tag--purple" style="margin-bottom:8px">Leitura Prévia</div>
+          <h2 id="ia-sample-title" style="margin:0 0 8px;font-size:1.25rem;color:#fff">Amostra gratuita</h2>
+          <p id="ia-sample-text" style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.55">
+            A amostra gratuita em PDF está em preparação e será liberada nesta seção assim que estiver publicada — sem cadastro falso nem links quebrados.
+          </p>
+          <div id="ia-sample-action" style="margin-top:12px;display:none"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PREÇO E CHECKOUT -->
+    <section class="portal-section" id="comprar" aria-labelledby="ia-buy-title" style="padding:40px 0">
+      <div class="portal-container">
+        <div class="section-heading-wrap" style="margin-bottom:14px">
+          <div class="section-tag section-tag--amber">Acesso Completo</div>
+          <h2 class="section-title" id="ia-buy-title">Escolha como adquirir o IA na Prática</h2>
+          <p class="section-desc">
+            Você recebe o pacote completo (293 páginas em PDF e EPUB + 50 prompts + Checklist bônus).
+          </p>
+        </div>
+
+        <div class="ia-checkout-grid">
+          <!-- Opção Principal em Reais (PIX / Cartão) -->
+          <article class="ia-pay-box ia-pay-box--brl">
+            <div>
+              <span style="display:inline-block;font-size:0.74rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;padding:4px 10px;border-radius:999px;background:rgba(16,185,129,0.2);color:#6ee7b7">
+                PIX ou Cartão · Brasil
+              </span>
+              <h3 style="margin:10px 0 4px;font-size:1.25rem;color:#fff">Comprar em Reais</h3>
+              <div style="font-size:2.35rem;font-weight:900;color:#fff;font-family:var(--font-mono);margin:6px 0">R$ 47,00</div>
+              <p style="margin:0;font-size:0.88rem;color:#d4d4d8;line-height:1.55">
+                Pagamento seguro via PIX ou cartão pela Hotmart, com entrega digital imediata dos arquivos após a confirmação.
+              </p>
+              <p style="margin:10px 0 0;font-size:0.82rem;color:#6ee7b7;font-weight:700">
+                🛡️ Garantia incondicional de 7 dias conforme nossa <a href="legal/politica-de-reembolso" style="color:#6ee7b7;text-decoration:underline">Política de Reembolso</a>.
+              </p>
+            </div>
+            <div>
+              <a href="https://pay.hotmart.com/J108469065H" target="_blank" rel="noopener noreferrer"
+                data-hotmart-link="ia-na-pratica"
+                data-track="ebook_checkout_click" data-track-detail="Checkout Reais Hotmart IA na Pratica"
+                class="portal-btn portal-btn--primary portal-btn--full ia-btn-lg">
+                Comprar com PIX ou Cartão (R$ 47,00) →
+              </a>
+            </div>
+          </article>
+
+          <!-- Opção Comunidade Pi (7,50 π) -->
+          <article class="ia-pay-box ia-pay-box--pi">
+            <div>
+              <span style="display:inline-block;font-size:0.74rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;padding:4px 10px;border-radius:999px;background:rgba(245,158,11,0.18);color:#fde68a">
+                Comunidade Pi Network
+              </span>
+              <h3 style="margin:10px 0 4px;font-size:1.25rem;color:#fff">Adquirir com Pi</h3>
+              <div style="font-size:2.35rem;font-weight:900;color:var(--amber-light);font-family:var(--font-mono);margin:6px 0">7,50 π</div>
+              <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);line-height:1.55">
+                No Pi Browser, pague com 1 clique pela carteira Pi e libere o download de PDF, EPUB e Checklist diretamente na página.
+              </p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <button type="button" onclick="HokagePortal.payEbookWithPi('ia-na-pratica')"
+                data-track="ebook_checkout_click" data-track-detail="Checkout Pi IA na Pratica"
+                class="portal-btn portal-btn--amber portal-btn--full ia-btn-lg">
+                ⚡ Pagar com Pi Wallet (7,50 π) →
+              </button>
+              <button type="button"
+                onclick="if(window.HokagePi && window.HokagePi.restoreOwnedEbooks) window.HokagePi.restoreOwnedEbooks()"
+                class="portal-btn portal-btn--outline portal-btn--sm" style="min-height:40px">
+                🔄 Já comprei com Pi: restaurar downloads
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Biblioteca liberada após pagamento em Pi -->
+        <div id="pi-owned-library-ia-na-pratica"
+          style="display:none;margin-top:16px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.45);border-radius:14px;padding:18px">
+          <div style="color:#34d399;font-weight:800;font-size:0.95rem;margin-bottom:10px">
+            ✓ Compra verificada na sua conta Pi — seus arquivos estão liberados:
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="portal-btn portal-btn--amber portal-btn--sm"
+              onclick="HokagePi.downloadOwnedEbook('ia-na-pratica', 'pdf')" style="font-weight:800">
+              ⬇ Baixar PDF Completo (293 págs)
+            </button>
+            <button type="button" class="portal-btn portal-btn--outline portal-btn--sm"
+              onclick="HokagePi.downloadOwnedEbook('ia-na-pratica', 'epub')" style="font-weight:700">
+              ⬇ Baixar EPUB (Kindle/Mobile)
+            </button>
+            <button type="button" class="portal-btn portal-btn--outline portal-btn--sm"
+              onclick="HokagePi.downloadOwnedEbook('ia-na-pratica', 'bonus')"
+              style="border-color:rgba(16,185,129,0.5);color:#34d399;font-weight:700">
+              🎁 Baixar Bônus Checklist (PDF)
+            </button>
+          </div>
+        </div>
+
+        <details style="margin-top:14px;background:rgba(18,18,26,0.85);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:12px 16px">
+          <summary style="cursor:pointer;font-size:0.86rem;font-weight:700;color:var(--amber-light)">
+            Prefere combinar transferência direta em Pi (7,50 π) com @hokage22b? Ver canais ▾
+          </summary>
+          <p style="font-size:0.84rem;color:var(--text-secondary);margin:10px 0">
+            Caso esteja fora do fluxo automático do Pi Browser e queira combinar a liberação manual de 7,50 π diretamente com o autor:
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a href="pioneiro?u=@hokage22b" class="portal-btn portal-btn--outline portal-btn--sm">🪪 Passaporte de @hokage22b ↗</a>
+            <a href="https://x.com/hokage22b" target="_blank" rel="noopener noreferrer" class="portal-btn portal-btn--outline portal-btn--sm">𝕏 Mensagem no X ↗</a>
+            <a href="mailto:contato@hokage22b.com" class="portal-btn portal-btn--outline portal-btn--sm">✉️ contato@hokage22b.com</a>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 7. PERGUNTAS FREQUENTES HONESTAS -->
+    <section class="portal-section" id="faq" aria-labelledby="ia-faq-title" style="padding:34px 0">
+      <div class="portal-container" style="max-width:860px">
+        <div class="section-heading-wrap" style="margin-bottom:14px">
+          <div class="section-tag">Dúvidas Reais</div>
+          <h2 class="section-title" id="ia-faq-title">Perguntas frequentes</h2>
+        </div>
+
+        <details class="ia-faq-item">
+          <summary>Em quais formatos o e-book é entregue? <span>+</span></summary>
+          <p>Você recebe o e-book em <strong>PDF</strong> (293 páginas diagramadas para computador, tablet e celular) e em <strong>EPUB</strong> (para Kindle e leitores digitais), além do Checklist Bônus em PDF.</p>
+        </details>
+        <details class="ia-faq-item">
+          <summary>Como funciona a entrega e o acesso após a compra? <span>+</span></summary>
+          <p>Nas compras em reais via PIX ou cartão pela Hotmart, o acesso ao download é liberado automaticamente pela plataforma após a confirmação do pagamento. Nas compras em Pi dentro do Pi Browser, a liberação acontece na hora e você pode restaurar seus downloads aqui no site quando quiser.</p>
+        </details>
+        <details class="ia-faq-item">
+          <summary>Como funciona o pagamento em reais e a garantia? <span>+</span></summary>
+          <p>O valor em reais é R$ 47,00 com pagamento por PIX ou cartão na Hotmart. Você conta com 7 dias corridos de garantia incondicional (art. 49 do CDC) e pode solicitar reembolso dentro desse prazo conforme nossa <a href="legal/politica-de-reembolso" style="color:var(--accent-light)">Política de Reembolso</a>.</p>
+        </details>
+        <details class="ia-faq-item">
+          <summary>Como funciona o pagamento em Pi (7,50 π)? <span>+</span></summary>
+          <p>Abra esta página no aplicativo oficial <strong>Pi Browser</strong>, toque em "Pagar com Pi Wallet (7,50 π)" e confirme na carteira oficial. O site nunca pede sua frase secreta de 24 palavras.</p>
+        </details>
+        <details class="ia-faq-item">
+          <summary>Como falo com o suporte se tiver qualquer problema? <span>+</span></summary>
+          <p>Escreva para <a href="mailto:contato@hokage22b.com" style="color:var(--accent-light)">contato@hokage22b.com</a> informando o e-mail ou @usuário utilizado na compra.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 8. CTA FINAL -->
+    <section class="portal-section" aria-label="Chamada final para compra" style="padding:28px 0">
+      <div class="portal-container">
+        <div class="ia-card" style="text-align:center;max-width:780px;margin:0 auto;border-color:rgba(245,158,11,0.38);background:linear-gradient(155deg,rgba(139,92,246,0.12),rgba(18,18,26,0.95));padding:28px 20px">
+          <h2 style="margin:0 0 8px;font-size:1.45rem;color:#fff">Pronto para aplicar IA com segurança e clareza?</h2>
+          <p style="margin:0 auto 18px;max-width:560px;color:var(--text-secondary);font-size:0.92rem;line-height:1.55">
+            293 páginas + módulo de cibersegurança + 50 prompts prontos em PDF e EPUB.
+          </p>
+          <a href="#comprar" data-track="ebook_cta_click" data-track-detail="CTA Final Landing IA na Pratica"
+            class="portal-btn portal-btn--primary ia-btn-lg" style="padding:14px 28px;font-size:1rem">
+            Quero o e-book IA na Prática →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONVITE SECUNDÁRIO PARA COMUNIDADE -->
+    <section class="portal-section" aria-labelledby="ia-next-title" style="padding:18px 0 42px">
+      <div class="portal-container">
+        <div class="ia-card" style="max-width:780px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+          <div style="flex:1;min-width:240px">
+            <div style="font-size:0.75rem;font-weight:800;color:var(--amber-light);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">
+              Comunidade HOKAGE22B
+            </div>
+            <h3 id="ia-next-title" style="margin:0 0 4px;font-size:1.05rem;color:#fff">Quer oferecer serviços ou produtos depois?</h3>
+            <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);line-height:1.5">
+              Crie seu <strong>Passaporte Hokage</strong> gratuito e publique ofertas em <strong>A Vila</strong> em Pi ou em reais.
+            </p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a href="pioneiro?criar=1" data-track="create_passport_click" class="portal-btn portal-btn--outline portal-btn--sm">🪪 Criar Passaporte Hokage</a>
+            <a href="mural" data-track="view_offers_click" class="portal-btn portal-btn--outline portal-btn--sm">🏘️ Explorar A Vila</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    <div class="portal-container">
+      <div class="footer-disclaimer-box">
+        <strong>Transparência Editorial:</strong>
+        HOKAGE22B é um projeto independente sob responsabilidade de Isar Loiola. Este guia tem foco prático e educacional, sem promessa de renda ou resultado garantido.
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HOKAGE22B (hokage22b.com)</span>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <a href="./" style="color:var(--text-secondary);text-decoration:none">Início</a>
+          <a href="business" style="color:var(--text-secondary);text-decoration:none">Hokage Business</a>
+          <a href="construir" style="color:var(--text-secondary);text-decoration:none">Construir / API</a>
+          <a href="ebooks" style="color:var(--text-secondary);text-decoration:none">Outros e-books</a>
+          <a href="regras-negociacao#verificacao" style="color:var(--text-secondary);text-decoration:none">Como funciona a verificação</a>
+          <a href="regras-negociacao#regras" style="color:var(--text-secondary);text-decoration:none">Regras de negociação segura</a>
+          <a href="sobre#contato" style="color:var(--text-secondary);text-decoration:none">Contato</a>
+          <a href="legal/politica-de-reembolso" style="color:var(--text-secondary);text-decoration:none">Reembolso</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Pi Pay (para quem abre fora do Pi Browser) -->
+  <div class="portal-modal-overlay" id="modal-pagamento-pi" role="dialog" aria-modal="true"
+    aria-labelledby="pi-pay-title" aria-hidden="true">
+    <div class="portal-modal" id="pi-modal-content-area">
+      <button type="button" class="portal-modal-close" aria-label="Fechar modal">✕</button>
+      <div class="section-tag section-tag--amber">⚡ Pi Pay (Pi Browser · Mainnet)</div>
+      <h3 id="pi-pay-title" style="font-size:1.3rem;margin-bottom:10px">Pagar 7,50 π no Pi Browser</h3>
+      <p style="font-size:0.9rem;margin-bottom:16px;color:var(--text-secondary);line-height:1.55">
+        Para pagar automaticamente com <strong>Pi Wallet</strong> (7,50 π) e liberar o download imediato de PDF e EPUB, abra <code>hokage22b.com/ia-na-pratica</code> dentro do <strong>Pi Browser</strong>.
+      </p>
+      <a href="https://pay.hotmart.com/J108469065H" target="_blank" rel="noopener noreferrer"
+        data-track="ebook_checkout_click" class="portal-btn portal-btn--primary portal-btn--full" style="margin-bottom:12px">
+        Ou comprar agora por R$ 47,00 (PIX / Cartão) →
+      </a>
+      <div style="border-top:1px solid var(--border-subtle);padding-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <a href="pioneiro?u=@hokage22b" class="portal-btn portal-btn--outline portal-btn--sm">🪪 Passaporte de @hokage22b ↗</a>
+        <a href="mailto:contato@hokage22b.com" class="portal-btn portal-btn--outline portal-btn--sm">✉️ contato@hokage22b.com</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"
+    integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil"
+    crossorigin="anonymous"></script>
+  <script src="assets/js/modules/i18n.js?v=5.0"></script>
+  <script src="assets/js/config.js?v=7.5"></script>
+  <script src="assets/js/modules/db.js?v=6.2"></script>
+  <script src="assets/js/modules/web2-auth.js?v=1.5"></script>
+  <script src="assets/js/modules/pi-pay.js?v=8.6"></script>
+  <script src="assets/js/modules/portal.js?v=4.5"></script>
+  <script src="assets/js/modules/referral.js?v=2.7"></script>
+  <script src="assets/js/modules/analytics-tg.js?v=2.3"></script>
+  <script>
+    (function hydrateIaLandingConfig() {
+      var prod = window.HOKAGE_CONFIG && window.HOKAGE_CONFIG.products && window.HOKAGE_CONFIG.products['ia-na-pratica'];
+      if (!prod) return;
+      document.querySelectorAll('[data-hotmart-link="ia-na-pratica"]').forEach(function (el) {
+        if (prod.checkoutPixCardUrl || prod.hotmartUrl) el.href = prod.checkoutPixCardUrl || prod.hotmartUrl;
+      });
+      var sampleText = document.getElementById('ia-sample-text');
+      var sampleAction = document.getElementById('ia-sample-action');
+      if (prod.sampleEnabled && prod.sampleUrl && prod.sampleUrl !== 'TODO_CONFIGURAR' && sampleAction && sampleText) {
+        sampleText.textContent = 'Baixe gratuitamente as primeiras páginas para conhecer a estrutura e o estilo do guia antes de comprar.';
+        var link = document.createElement('a');
+        link.href = prod.sampleUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.className = 'portal-btn portal-btn--outline portal-btn--sm';
+        link.textContent = '⬇ Abrir amostra gratuita (PDF) ↗';
+        sampleAction.appendChild(link);
+        sampleAction.style.display = 'block';
+      }
+    })();
+  </script>
+</body>
+
+</html>

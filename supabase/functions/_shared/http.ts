@@ -16,6 +16,13 @@ export const MURAL_CONFIG = {
     bronze: { price_pi: 0.314, permanent: true, allows_link: false, allows_image: true },
     gratis: { price_pi: 0, permanent: false, allows_link: false, allows_image: false },
   },
+  // TODO_CONFIGURAR: manter mode = "weekly_1" até decidir e configurar VILA_FREE_AD_POLICY=active_cap_5_pi no Supabase
+  free_ad_policy: {
+    mode: "weekly_1",
+    weekly_limit: 1,
+    max_active_pi_connected: 5,
+    max_active_email_only: 1,
+  },
   products: {
     "pi-para-seu-negocio": { id: "pi-para-seu-negocio", title: "Pi para seu negócio", price_pi: 3.14, price_brl: 19.9 },
     "ia-na-pratica": { id: "ia-na-pratica", title: "IA na Prática", price_pi: 7.5, price_brl: 47.0 },

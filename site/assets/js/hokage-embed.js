@@ -346,7 +346,7 @@
         '</div>' +
         (!hideSet.bio ? '<p class="hk-bio">' + esc(shortBio) + '</p>' : '') +
         '<div class="hk-foot">' +
-        (!hideSet.wallet ? '<span class="hk-meta-pill">Pi ' + esc(walletShort) + '</span>' : '<span class="hk-meta-pill">HOKAGE22B ID</span>') +
+        (!hideSet.wallet ? '<span class="hk-meta-pill">Pi ' + esc(walletShort) + '</span>' : '<span class="hk-meta-pill">Passaporte Hokage</span>') +
         '<a class="hk-cta" href="' + esc(safeProfile) + '" target="_blank" rel="noopener noreferrer">Ver Passaporte ↗</a>' +
         '</div>' +
         '</div>';

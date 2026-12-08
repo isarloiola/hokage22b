@@ -365,8 +365,8 @@
     let priceHtml = priceHtmlDefault;
 
     if (isVitrineProduct) {
-      tierLabel = '🪪 Catálogo Hokage ID';
-      overlayLabel = '🪪 CATÁLOGO HOKAGE ID';
+      tierLabel = '🪪 Catálogo Passaporte Hokage';
+      overlayLabel = '🪪 CATÁLOGO PASSAPORTE HOKAGE';
     } else if (isFounderDemo) {
       tierLabel = '👑 Ouro Fundador · Demonstração';
       overlayLabel = '👑 OURO FUNDADOR · EXEMPLAR';
@@ -424,18 +424,18 @@
     if (isVitrineProduct) {
       linkHtml = `
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <a href="pioneiro?u=${encodeURIComponent(cleanAuthorSlug)}#pioneer-products-section" data-mural-action="track-profile" data-ad-id="${cardId}" class="pioneer-card__link" style="background:linear-gradient(135deg,rgba(16,185,129,0.22),rgba(139,92,246,0.22));border:1px solid rgba(16,185,129,0.45);color:#ecfdf5;padding:7px 12px;border-radius:8px;font-weight:800;font-size:0.8rem;text-decoration:none;display:inline-flex;align-items:center;gap:5px">🪪 Ver no Hokage ID / Negociar →</a>
-          ${cleanUrl ? `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-outline btn-sm" style="padding:6px 10px;font-size:0.75rem;text-decoration:none;border-color:rgba(255,255,255,0.2);color:#e4e4e7">🔗 Abrir Oferta ↗</a>` : ''}
+          <a href="pioneiro?u=${encodeURIComponent(cleanAuthorSlug)}#pioneer-products-section" data-mural-action="track-profile" data-ad-id="${cardId}" data-track="offer_contact_click" class="pioneer-card__link" style="background:linear-gradient(135deg,rgba(16,185,129,0.22),rgba(139,92,246,0.22));border:1px solid rgba(16,185,129,0.45);color:#ecfdf5;padding:7px 12px;border-radius:8px;font-weight:800;font-size:0.8rem;text-decoration:none;display:inline-flex;align-items:center;gap:5px">🪪 Ver no Passaporte Hokage / Negociar →</a>
+          ${cleanUrl ? `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer nofollow" data-track="offer_contact_click" class="btn btn-outline btn-sm" style="padding:6px 10px;font-size:0.75rem;text-decoration:none;border-color:rgba(255,255,255,0.2);color:#e4e4e7">🔗 Abrir Oferta ↗</a>` : ''}
           ${isVitrineOwner ? `<button type="button" data-mural-action="promote-vitrine" data-ad-id="${cardId}" class="btn btn-outline btn-sm" style="padding:6px 10px;font-size:0.75rem;border-color:rgba(245,158,11,0.5);color:var(--amber-light);font-weight:700">⚡ Impulsionar na Vila</button>` : ''}
         </div>
       `;
     } else if (tier === 'ouro' && cleanUrl) {
-      linkHtml = `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer nofollow" data-mural-action="track-click" data-ad-id="${cardId}" class="pioneer-card__link pioneer-card__link--ouro" style="background:var(--amber);color:#000;font-weight:900;padding:10px 20px;border-radius:6px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(245,158,11,0.35)">⚡ Acessar Canal Oficial →</a>`;
+      linkHtml = `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer nofollow" data-mural-action="track-click" data-ad-id="${cardId}" data-track="offer_contact_click" class="pioneer-card__link pioneer-card__link--ouro" style="background:var(--amber);color:#000;font-weight:900;padding:10px 20px;border-radius:6px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(245,158,11,0.35)">⚡ Acessar Canal Oficial →</a>`;
     } else if (tier === 'prata' && cleanUrl) {
-      linkHtml = `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer nofollow" data-mural-action="track-click" data-ad-id="${cardId}" class="pioneer-card__link">Acessar Oferta →</a>`;
+      linkHtml = `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer nofollow" data-mural-action="track-click" data-ad-id="${cardId}" data-track="offer_contact_click" class="pioneer-card__link">Acessar Oferta →</a>`;
     } else {
       const cleanProfileSlug = String(author || '').replace(/^@+/, '');
-      linkHtml = `<a href="pioneiro?u=${encodeURIComponent(cleanProfileSlug)}" data-mural-action="track-profile" data-ad-id="${cardId}" class="pioneer-card__link" style="font-size:0.78rem;color:var(--accent-light);text-decoration:none;display:inline-flex;align-items:center;gap:5px;font-weight:700">👤 Contatar ${safeAuthor} →</a>`;
+      linkHtml = `<a href="pioneiro?u=${encodeURIComponent(cleanProfileSlug)}" data-mural-action="track-profile" data-ad-id="${cardId}" data-track="offer_contact_click" class="pioneer-card__link" style="font-size:0.78rem;color:var(--accent-light);text-decoration:none;display:inline-flex;align-items:center;gap:5px;font-weight:700">👤 Contatar ${safeAuthor} →</a>`;
     }
 
     let bannerHtml = '';
@@ -554,7 +554,7 @@
         ${bannerHtml}
         <div class="pioneer-card__top">
           <span class="pioneer-card__badge ${tierBadgeClass}">${topBadgeText}</span>
-          <a href="pioneiro?u=${encodeURIComponent(cleanAuthorSlug)}" data-mural-action="track-profile" data-ad-id="${cardId}" class="pioneer-card__author" style="text-decoration:none" title="Ver Passaporte do pioneiro">${safeAuthor} ↗</a>
+          <a href="pioneiro?u=${encodeURIComponent(cleanAuthorSlug)}" data-mural-action="track-profile" data-ad-id="${cardId}" data-track="offer_contact_click" class="pioneer-card__author" style="text-decoration:none" title="Ver Passaporte Hokage">${safeAuthor} ↗</a>
         </div>
         <h3 class="pioneer-card__title">${safeTitle}</h3>
         <p class="pioneer-card__desc">${safeDesc}</p>
@@ -874,8 +874,8 @@
       const bio = escapeHtml((p.bio || 'Pioneiro ativo no ecossistema HOKAGE22B.').slice(0, 110));
       const avatar = safeImageUrl(p.avatar_url || '');
       const kycBadge = p.kyc_verified === true
-        ? '<span style="font-size:0.68rem;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.4);color:#34d399;padding:2px 8px;border-radius:999px;font-weight:700">🛡️ KYC Verificado</span>'
-        : '<span style="font-size:0.68rem;background:rgba(139,92,246,0.14);border:1px solid rgba(139,92,246,0.35);color:#c4b5fd;padding:2px 8px;border-radius:999px;font-weight:700">🪪 Passaporte Web3</span>';
+        ? '<span style="font-size:0.68rem;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.4);color:#34d399;padding:2px 8px;border-radius:999px;font-weight:700">✓ Pi Verificado</span>'
+        : '<span style="font-size:0.68rem;background:rgba(139,92,246,0.14);border:1px solid rgba(139,92,246,0.35);color:#c4b5fd;padding:2px 8px;border-radius:999px;font-weight:700">🪪 Passaporte Hokage</span>';
       const avatarHtml = avatar
         ? '<img src="' + escapeHtml(avatar) + '" alt="@' + escapeHtml(handle) + '" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.2);flex-shrink:0" />'
         : '<div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#f59e0b);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex-shrink:0">π</div>';
@@ -1511,7 +1511,7 @@
           link_url: link,
           image_url: img,
           category: cat,
-          location: 'Hokage ID @' + cleanSeller,
+          location: 'Passaporte Hokage @' + cleanSeller,
           country_code: 'GLOBAL',
           payment_modes: paymentModes,
           item_price: combinedPrice || null,
@@ -2145,7 +2145,7 @@
     const syncedPricing = syncPaymentModeUi('ad');
 
     const title = (titleInput && titleInput.value.trim()) || 'Exemplar Oficial Hokage22b';
-    const desc  = (descInput && descInput.value.trim()) || 'Demonstração institucional da Vila · Central P2P.';
+    const desc  = (descInput && descInput.value.trim()) || 'Demonstração institucional de A Vila.';
     const demoPriceStr = (syncedPricing && syncedPricing.item_price) || (priceInput && priceInput.value ? priceInput.value.trim() : '');
 
     const demoAd = {
@@ -2296,7 +2296,7 @@
 
           insertAdCard(pendingAd);
           filterCategory(currentCategory);
-          alert(`🎉 Pagamento P2P de ${priceInfo.pi} π confirmado na blockchain! Seu anúncio já está no ar na Vila · Central P2P.`);
+          alert(`🎉 Pagamento P2P de ${priceInfo.pi} π confirmado na blockchain! Seu anúncio já está no ar em A Vila.`);
         }
       });
     }
@@ -3658,7 +3658,7 @@
     } else {
       formHtml = `
         <div class="ad-comment-auth-note">
-          <span>💬 Entre no <strong>Pi Browser</strong> ou com seu <strong>e-mail (Membro Web)</strong> para comentar:</span>
+          <span>💬 Entre no <strong>Pi Browser</strong> ou com seu <strong>e-mail (Conta criada)</strong> para comentar:</span>
           <button type="button" class="btn btn-outline btn-sm" onclick="if(window.HokagePi&&window.HokagePi.openPiConnectModal)window.HokagePi.openPiConnectModal()" style="border-color:rgba(56,189,248,0.5);color:#bae6fd">
             🔑 Entrar / Conectar
           </button>

@@ -146,34 +146,51 @@
         title: 'IA na Prática',
         subtitle: 'Transforme a Inteligência Artificial no Seu Assistente Pessoal',
         pages: 293,
+        promptsCount: 50,
+        formats: ['PDF', 'EPUB'],
+        bonusTitle: 'Checklist de Segurança e Assistentes (PDF)',
         pricePi: '7.50 π',
         pricePiValue: 7.50,
         priceBrl: 'R$ 47,00',
+        checkoutPixCardUrl: 'https://pay.hotmart.com/J108469065H',
         hotmartUrl: 'https://pay.hotmart.com/J108469065H',
         salesPageUrl: 'https://go.hotmart.com/J108469065H',
         productPageUrl: 'https://go.hotmart.com/J108469065H?dp=1',
         affiliateRecruitingUrl: 'https://affiliate.hotmart.com/affiliate-recruiting/view/1605I108469086',
+        guaranteeDays: 7,
+        guaranteeText: 'Garantia incondicional de 7 dias (art. 49 do CDC)',
+        // TODO_CONFIGURAR: publicar arquivo ou pagina de amostra gratuita e alterar sampleEnabled para true
+        sampleUrl: 'TODO_CONFIGURAR',
+        sampleEnabled: false,
+        landingPath: 'ia-na-pratica',
         coverImage: 'assets/img/ebook-ia-na-pratica.png'
       }
     },
 
+    vila: {
+      // TODO_CONFIGURAR: manter 'weekly_1' (1 grátis a cada 7 dias) até ativar VILA_FREE_AD_POLICY=active_cap_5_pi na Edge Function pi-payment
+      freeAdPolicyMode: 'weekly_1',
+      activeCapPiConnected: 5,
+      activeCapEmailOnly: 1,
+      weeklyFreeLimit: 1
+    },
+
     featuredProduct: {
-      id: 'pi-para-seu-negocio',
-      title: 'Pi para seu negócio',
-      badge: 'Guia Prático Comercial Web3',
-      headline: 'Como empreendedores podem compreender e explorar as possibilidades comerciais do ecossistema Pi.',
-      description: 'Um guia direto e sem rodeios para lojistas, prestadores de serviços e empreendedores digitais avaliarem aceitação de pagamentos, precificação, aspectos legais no Brasil e estratégias seguras de expansão comercial com a Pi Network.',
-      pricePi: '3.14 π',
-      priceBrl: 'R$ 19,90',
-      hotmartUrl: 'https://pay.hotmart.com/A108356534I',
+      id: 'ia-na-pratica',
+      title: 'IA na Prática',
+      badge: '293 Páginas · PDF + EPUB',
+      headline: 'Transforme a Inteligência Artificial no seu assistente pessoal para trabalhar, organizar e proteger seus dados.',
+      description: 'Guia prático de 293 páginas com foco em produtividade, automação de negócios, atendimento, conteúdo, organização e um módulo completo de segurança digital com 50 prompts prontos.',
+      pricePi: '7.50 π',
+      priceBrl: 'R$ 47,00',
+      hotmartUrl: 'https://pay.hotmart.com/J108469065H',
       isExclusivePi: false,
-      coverImage: 'assets/img/ebook-pago-negocios.jpg',
+      coverImage: 'assets/img/ebook-ia-na-pratica.png',
       benefits: [
-        'Modelos práticos de precificação e liquidação peer-to-peer',
-        'Checklist contábil e fiscal de conformidade no Brasil',
-        'Modelos de aviso ao consumidor e política de devolução',
-        'Como configurar recebimentos diretos e gerenciar carteira com segurança',
-        'Diretrizes contra golpes e fraudes comerciais'
+        'Produtividade e automação prática no trabalho e em pequenos negócios',
+        'Fluxos aplicáveis para atendimento, criação de conteúdo e organização',
+        'Módulo completo de segurança digital (proteção de contas, golpes e LGPD)',
+        '50 prompts prontos para copiar, adaptar e usar no dia a dia'
       ]
     },
 
