@@ -159,9 +159,11 @@
         affiliateRecruitingUrl: 'https://affiliate.hotmart.com/affiliate-recruiting/view/1605I108469086',
         guaranteeDays: 7,
         guaranteeText: 'Garantia incondicional de 7 dias (art. 49 do CDC)',
-        // TODO_CONFIGURAR: publicar arquivo ou pagina de amostra gratuita e alterar sampleEnabled para true
-        sampleUrl: 'TODO_CONFIGURAR',
-        sampleEnabled: false,
+        // Amostra web publicada sem cadastro em /amostra-ia-na-pratica e PDF resumido em downloads/IA-na-Pratica-Amostra.pdf
+        sampleUrl: 'amostra-ia-na-pratica',
+        sampleLabel: 'Ler amostra gratuita (Introdução + 10 Módulos)',
+        samplePdfUrl: 'downloads/IA-na-Pratica-Amostra.pdf',
+        sampleEnabled: true,
         landingPath: 'ia-na-pratica',
         coverImage: 'assets/img/ebook-ia-na-pratica.png'
       }

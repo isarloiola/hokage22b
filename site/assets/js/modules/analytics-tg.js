@@ -93,6 +93,7 @@
       '': 'Início',
       'index': 'Início',
       'ia-na-pratica': 'E-book IA na Prática',
+      'amostra-ia-na-pratica': 'Amostra IA na Prática',
       'regras-negociacao': 'Regras e Verificação',
       'ebooks': 'E-books',
       'jornada': 'Jornada',

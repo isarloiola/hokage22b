@@ -534,13 +534,199 @@
     return '<span title="Conta autenticada pelo Pi Browser" style="font-size:0.66rem;background:rgba(139,92,246,0.16);border:1px solid rgba(139,92,246,0.38);color:#c4b5fd;padding:2px 7px;border-radius:999px;font-weight:700">⚡ Pi conectado</span>';
   }
 
-  async function initHomeVilaLivePreview() {
-    const grid = document.getElementById('home-vila-live-grid');
-    if (!grid) return;
+  const HOME_VILA_CACHE_KEY = 'hk_home_vila_cache_v1';
+  const HOME_VILA_CACHE_TTL_MS = 10 * 60 * 1000;
 
+  function getHomeVilaSkeletonHtml() {
+    const skelCard =
+      '<div class="hk-vila-skeleton" aria-hidden="true">' +
+        '<div class="hk-skel-media"></div>' +
+        '<div class="hk-skel-line" style="width:58%"></div>' +
+        '<div class="hk-skel-line" style="width:86%;height:18px"></div>' +
+        '<div class="hk-skel-line" style="width:94%"></div>' +
+        '<div class="hk-skel-line" style="width:72%;margin-top:auto"></div>' +
+      '</div>';
+    return '<div role="status" aria-label="Carregando ofertas recentes de A Vila" style="display:contents">' + skelCard + skelCard + skelCard + '</div>';
+  }
+
+  function renderHomeVilaData(grid, vilaItems, passItems, statsData) {
     function esc(s) {
       return String(s == null ? '' : s)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    const sellerByHandle = Object.create(null);
+    (passItems || []).forEach(function (prof) {
+      const h = String((prof && prof.username) || '').replace(/^@+/, '').toLowerCase();
+      if (h) sellerByHandle[h] = prof;
+    });
+
+    const statsStrip = document.getElementById('home-real-stats');
+    if (statsStrip && (statsData || (vilaItems && vilaItems.length > 0))) {
+      const parts = [];
+      if (statsData && typeof statsData.passaportes_ativos === 'number') {
+        const nPass = statsData.passaportes_ativos;
+        parts.push('<span>🪪 <strong>' + nPass + '</strong> ' + (nPass === 1 ? 'Passaporte Hokage criado' : 'Passaportes Hokage criados') + '</span>');
+      }
+      if (statsData && typeof statsData.anuncios_vila_ativos === 'number') {
+        const nAds = statsData.anuncios_vila_ativos;
+        parts.push('<span>🏘️ <strong>' + nAds + '</strong> ' + (nAds === 1 ? 'oferta ativa em A Vila' : 'ofertas ativas em A Vila') + '</span>');
+      }
+      const uniqueCats = new Set();
+      (vilaItems || []).forEach(function (ad) {
+        const cat = String((ad && ad.category) || '').trim().toLowerCase();
+        if (cat) uniqueCats.add(cat);
+      });
+      if (uniqueCats.size > 0) {
+        parts.push('<span>🏷️ <strong>' + uniqueCats.size + '</strong> ' + (uniqueCats.size === 1 ? 'categoria ativa' : 'categorias ativas') + '</span>');
+      }
+      if (parts.length) {
+        statsStrip.innerHTML = parts.join('<span aria-hidden="true" style="opacity:0.4">·</span>');
+        statsStrip.style.display = 'flex';
+      }
+    }
+
+    const seenTitles = new Set();
+    (vilaItems || []).forEach(function (ad) {
+      const rawAuthor = (ad.author && typeof ad.author === 'object')
+        ? (ad.author.handle || ad.author.username || '')
+        : (ad.author || ad.author_username || '');
+      const s = String(rawAuthor).replace(/^@+/, '').toLowerCase();
+      const t = String(ad.title || '').trim().toLowerCase();
+      if (s && t) seenTitles.add(s + '::' + t);
+    });
+
+    const vitrineItems = [];
+    (passItems || []).forEach(function (prof) {
+      const handle = String((prof && prof.username) || '').replace(/^@+/, '').toLowerCase();
+      if (!handle || !Array.isArray(prof.products)) return;
+      let countForSeller = 0;
+      prof.products.forEach(function (prod) {
+        if (countForSeller >= 3) return;
+        const title = String((prod && prod.title) || '').trim();
+        if (!title || seenTitles.has(handle + '::' + title.toLowerCase())) return;
+        const price = String((prod && prod.price) || '').trim();
+        const priceFiat = String((prod && prod.price_fiat) || '').trim();
+        const hasPi = /π|\bpi\b/i.test(price);
+        const hasFiat = Boolean(priceFiat) || /^(R\$|\$|€|USD|EUR|BRL)/i.test(price);
+        const payMode = (hasPi && hasFiat) ? 'pi_fiat' : (hasFiat ? 'fiat' : 'pi');
+        const combinedPrice = (price && priceFiat) ? (price + ' + ' + priceFiat) : (price || priceFiat || '');
+        vitrineItems.push({
+          id: 'vitrine_' + handle + '_' + countForSeller,
+          is_vitrine_product: true,
+          plan_tier: 'vitrine',
+          author: handle,
+          title: title,
+          description: (prod && prod.description) || ('Disponível no catálogo do Passaporte Hokage @' + handle),
+          payment_modes: payMode,
+          item_price: combinedPrice,
+          country_code: 'GLOBAL',
+          image_url: (prod && prod.image_url) || ''
+        });
+        countForSeller++;
+      });
+    });
+
+    const items = (vilaItems || []).concat(vitrineItems);
+
+    if (!items.length) {
+      grid.innerHTML =
+        '<div style="grid-column:1/-1;text-align:center;padding:34px 20px;border-radius:16px;background:rgba(255,255,255,0.03);border:1px solid rgba(245,158,11,0.28)">' +
+          '<div style="font-size:2rem;margin-bottom:8px">🏘️</div>' +
+          '<h3 style="color:#fff;margin:0 0 6px;font-size:1.1rem">Ainda não há ofertas ativas publicadas</h3>' +
+          '<p style="color:var(--text-secondary);font-size:0.88rem;max-width:480px;margin:0 auto 14px">Seja um dos primeiros vendedores a cadastrar um produto ou serviço em A Vila.</p>' +
+          '<a href="mural?publish=1" data-track="view_offers_click" class="portal-btn portal-btn--amber portal-btn--sm">📢 Publicar primeira oferta</a>' +
+        '</div>';
+      return;
+    }
+
+    const maxItems = Math.max(1, parseInt(grid.getAttribute('data-limit') || '6', 10) || 6);
+    grid.innerHTML = items.slice(0, maxItems).map(function (ad) {
+      const isVitrine = Boolean(ad.is_vitrine_product);
+      const rawTier = String(ad.plan_tier || ad.tier || ad.plan || 'bronze').toLowerCase();
+      const tier = isVitrine ? 'vitrine' : (['ouro', 'prata', 'bronze', 'gratis'].includes(rawTier) ? rawTier : 'bronze');
+      const rawAuthorObj = (ad.author && typeof ad.author === 'object')
+        ? (ad.author.handle || ad.author.username || '@pioneiro')
+        : (ad.author || ad.author_username || '@pioneiro');
+      const authorRaw = String(rawAuthorObj).replace(/^@+/, '') || 'pioneiro';
+      const sellerProfile = sellerByHandle[authorRaw.toLowerCase()] || null;
+      const verifBadgeHtml = resolveSellerVerificationBadge(sellerProfile);
+
+      const rawPay = String(ad.payment_modes || 'pi').toLowerCase();
+      const payBadgeHtml = (rawPay === 'pi_fiat' || rawPay === 'pi_reais')
+        ? '<span style="font-size:0.68rem;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.32);color:#fcd34d;padding:2px 7px;border-radius:999px;font-weight:700">⚡💵 Pi + Moeda</span>'
+        : ((rawPay === 'fiat' || rawPay === 'reais')
+          ? '<span style="font-size:0.68rem;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.32);color:#6ee7b7;padding:2px 7px;border-radius:999px;font-weight:700">💵 Só Moeda</span>'
+          : '<span style="font-size:0.68rem;background:rgba(139,92,246,0.14);border:1px solid rgba(139,92,246,0.32);color:#ddd6fe;padding:2px 7px;border-radius:999px;font-weight:700">⚡ Somente Pi</span>');
+
+      const placeLabel = (ad.location && String(ad.location).trim())
+        ? String(ad.location).trim()
+        : (ad.country_code ? formatHomeCountry(ad.country_code) : '');
+      const placeHtml = placeLabel
+        ? '<span style="font-size:0.72rem;color:#a1a1aa">📍 ' + esc(placeLabel) + '</span>'
+        : '';
+
+      const rawPriceStr = ad.item_price != null ? String(ad.item_price).trim() : '';
+      let itemPriceText = 'A combinar';
+      if (rawPriceStr) {
+        if (rawPriceStr.indexOf('π') !== -1 || rawPriceStr.indexOf('+') !== -1 || /^(R\$|\$|€|USD|EUR|BRL)/i.test(rawPriceStr)) {
+          itemPriceText = esc(rawPriceStr);
+        } else {
+          const n = parseFloat(rawPriceStr.replace(',', '.'));
+          const curr = String(ad.item_currency || 'PI').toUpperCase();
+          if (Number.isFinite(n) && n > 0) {
+            itemPriceText = curr === 'PI'
+              ? esc(Number(n.toFixed(4)).toString() + ' π')
+              : (curr === 'BRL' ? esc('R$ ' + n.toFixed(2).replace('.', ',')) : esc((curr === 'USD' ? 'US$ ' : (curr === 'EUR' ? '€ ' : curr + ' ')) + n.toFixed(2)));
+          }
+        }
+      }
+      const targetHref = isVitrine
+        ? ('mural?seller=' + encodeURIComponent(authorRaw))
+        : ('mural?ad=' + encodeURIComponent(ad.id || ''));
+      const safeImg = (ad.image_url && /^https:\/\//i.test(ad.image_url)) ? esc(ad.image_url) : '';
+      const bannerHtml = safeImg
+        ? '<div class="pioneer-card__banner"><img src="' + safeImg + '" alt="' + esc(ad.title || 'Foto da oferta') + '" loading="lazy" /></div>'
+        : '';
+      return (
+        '<article class="pioneer-card pioneer-card--' + tier + '">' +
+          bannerHtml +
+          '<div class="pioneer-card__top">' +
+            '<a href="pioneiro?u=' + encodeURIComponent(authorRaw) + '" class="pioneer-card__author">@' + esc(authorRaw) + '</a>' +
+            verifBadgeHtml +
+          '</div>' +
+          '<h3 class="pioneer-card__title">' + esc(ad.title || '') + '</h3>' +
+          '<p class="pioneer-card__desc">' + esc(String(ad.description || '').slice(0, 140)) + '</p>' +
+          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
+            payBadgeHtml +
+            placeHtml +
+          '</div>' +
+          '<div class="pioneer-card__footer" style="flex-wrap:wrap;gap:8px">' +
+            '<a href="' + targetHref + '" data-track="offer_contact_click" data-track-detail="' + esc(String(ad.title || 'Oferta').slice(0, 40)) + '" class="pioneer-card__link">Contatar / Ver oferta →</a>' +
+            '<span class="pioneer-card__price-tag" style="white-space:nowrap">' + itemPriceText + '</span>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
+  async function initHomeVilaLivePreview(options) {
+    const grid = document.getElementById('home-vila-live-grid');
+    if (!grid) return;
+
+    const forceRetry = Boolean(options && options.forceRetry);
+    if (forceRetry) {
+      grid.innerHTML = getHomeVilaSkeletonHtml();
+    } else if (!grid.querySelector('.pioneer-card')) {
+      try {
+        const cachedRaw = localStorage.getItem(HOME_VILA_CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (cached && cached.ts && (Date.now() - cached.ts) < HOME_VILA_CACHE_TTL_MS && Array.isArray(cached.vilaItems)) {
+            renderHomeVilaData(grid, cached.vilaItems, cached.passItems || [], cached.statsData || null);
+          }
+        }
+      } catch (_) {}
     }
 
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
@@ -548,11 +734,19 @@
     const reqOpts = controller ? { signal: controller.signal } : {};
 
     try {
-      const [vilaRes, passRes, statsRes] = await Promise.all([
-        fetch('https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/vila?limit=10', reqOpts),
-        fetch('https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/passaportes?limit=25&include_avatar=false', reqOpts).catch(function () { return null; }),
-        fetch('https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/stats', reqOpts).catch(function () { return null; })
-      ]);
+      let responsesPromise = null;
+      if (!forceRetry && window.__HK_HOME_PREFETCH) {
+        responsesPromise = window.__HK_HOME_PREFETCH;
+        window.__HK_HOME_PREFETCH = null;
+      } else {
+        responsesPromise = Promise.all([
+          fetch('https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/vila?limit=10', reqOpts),
+          fetch('https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/passaportes?limit=25&include_avatar=false', reqOpts).catch(function () { return null; }),
+          fetch('https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/stats', reqOpts).catch(function () { return null; })
+        ]);
+      }
+
+      const [vilaRes, passRes, statsRes] = await responsesPromise;
       if (timeoutId) clearTimeout(timeoutId);
 
       if (!vilaRes || !vilaRes.ok) {
@@ -576,167 +770,27 @@
           : (Array.isArray(passJson.items) ? passJson.items : []);
       }
 
-      const sellerByHandle = Object.create(null);
-      passItems.forEach(function (prof) {
-        const h = String((prof && prof.username) || '').replace(/^@+/, '').toLowerCase();
-        if (h) sellerByHandle[h] = prof;
-      });
-
       let statsData = null;
       if (statsRes && statsRes.ok) {
         const statsJson = await statsRes.json().catch(function () { return {}; });
         if (statsJson && statsJson.ok !== false && statsJson.data) statsData = statsJson.data;
       }
 
-      const statsStrip = document.getElementById('home-real-stats');
-      if (statsStrip && (statsData || vilaItems.length > 0)) {
-        const parts = [];
-        if (statsData && typeof statsData.passaportes_ativos === 'number') {
-          const nPass = statsData.passaportes_ativos;
-          parts.push('<span>🪪 <strong>' + nPass + '</strong> ' + (nPass === 1 ? 'Passaporte Hokage criado' : 'Passaportes Hokage criados') + '</span>');
-        }
-        if (statsData && typeof statsData.anuncios_vila_ativos === 'number') {
-          const nAds = statsData.anuncios_vila_ativos;
-          parts.push('<span>🏘️ <strong>' + nAds + '</strong> ' + (nAds === 1 ? 'oferta ativa em A Vila' : 'ofertas ativas em A Vila') + '</span>');
-        }
-        const uniqueCats = new Set();
-        vilaItems.forEach(function (ad) {
-          const cat = String(ad && ad.category || '').trim().toLowerCase();
-          if (cat) uniqueCats.add(cat);
-        });
-        if (uniqueCats.size > 0) {
-          parts.push('<span>🏷️ <strong>' + uniqueCats.size + '</strong> ' + (uniqueCats.size === 1 ? 'categoria ativa' : 'categorias ativas') + '</span>');
-        }
-        if (parts.length) {
-          statsStrip.innerHTML = parts.join('<span aria-hidden="true" style="opacity:0.4">·</span>');
-          statsStrip.style.display = 'flex';
-        }
-      }
+      try {
+        localStorage.setItem(HOME_VILA_CACHE_KEY, JSON.stringify({
+          ts: Date.now(),
+          vilaItems: vilaItems,
+          passItems: passItems,
+          statsData: statsData
+        }));
+      } catch (_) {}
 
-      const seenTitles = new Set();
-      vilaItems.forEach(function (ad) {
-        const rawAuthor = (ad.author && typeof ad.author === 'object')
-          ? (ad.author.handle || ad.author.username || '')
-          : (ad.author || ad.author_username || '');
-        const s = String(rawAuthor).replace(/^@+/, '').toLowerCase();
-        const t = String(ad.title || '').trim().toLowerCase();
-        if (s && t) seenTitles.add(s + '::' + t);
-      });
-
-      const vitrineItems = [];
-      passItems.forEach(function (prof) {
-        const handle = String((prof && prof.username) || '').replace(/^@+/, '').toLowerCase();
-        if (!handle || !Array.isArray(prof.products)) return;
-        let countForSeller = 0;
-        prof.products.forEach(function (prod) {
-          if (countForSeller >= 3) return;
-          const title = String((prod && prod.title) || '').trim();
-          if (!title || seenTitles.has(handle + '::' + title.toLowerCase())) return;
-          const price = String((prod && prod.price) || '').trim();
-          const priceFiat = String((prod && prod.price_fiat) || '').trim();
-          const hasPi = /π|\bpi\b/i.test(price);
-          const hasFiat = Boolean(priceFiat) || /^(R\$|\$|€|USD|EUR|BRL)/i.test(price);
-          const payMode = (hasPi && hasFiat) ? 'pi_fiat' : (hasFiat ? 'fiat' : 'pi');
-          const combinedPrice = (price && priceFiat) ? (price + ' + ' + priceFiat) : (price || priceFiat || '');
-          vitrineItems.push({
-            id: 'vitrine_' + handle + '_' + countForSeller,
-            is_vitrine_product: true,
-            plan_tier: 'vitrine',
-            author: handle,
-            title: title,
-            description: (prod && prod.description) || ('Disponível no catálogo do Passaporte Hokage @' + handle),
-            payment_modes: payMode,
-            item_price: combinedPrice,
-            country_code: 'GLOBAL',
-            image_url: (prod && prod.image_url) || ''
-          });
-          countForSeller++;
-        });
-      });
-
-      const items = vilaItems.concat(vitrineItems);
-
-      if (!items.length) {
-        grid.innerHTML =
-          '<div style="grid-column:1/-1;text-align:center;padding:34px 20px;border-radius:16px;background:rgba(255,255,255,0.03);border:1px solid rgba(245,158,11,0.28)">' +
-            '<div style="font-size:2rem;margin-bottom:8px">🏘️</div>' +
-            '<h3 style="color:#fff;margin:0 0 6px;font-size:1.1rem">Ainda não há ofertas ativas publicadas</h3>' +
-            '<p style="color:var(--text-secondary);font-size:0.88rem;max-width:480px;margin:0 auto 14px">Seja um dos primeiros vendedores a cadastrar um produto ou serviço em A Vila.</p>' +
-            '<a href="mural?publish=1" data-track="view_offers_click" class="portal-btn portal-btn--amber portal-btn--sm">📢 Publicar primeira oferta</a>' +
-          '</div>';
-        return;
-      }
-
-      const maxItems = Math.max(1, parseInt(grid.getAttribute('data-limit') || '6', 10) || 6);
-      grid.innerHTML = items.slice(0, maxItems).map(function (ad) {
-        const isVitrine = Boolean(ad.is_vitrine_product);
-        const rawTier = String(ad.plan_tier || ad.tier || ad.plan || 'bronze').toLowerCase();
-        const tier = isVitrine ? 'vitrine' : (['ouro', 'prata', 'bronze', 'gratis'].includes(rawTier) ? rawTier : 'bronze');
-        const rawAuthorObj = (ad.author && typeof ad.author === 'object')
-          ? (ad.author.handle || ad.author.username || '@pioneiro')
-          : (ad.author || ad.author_username || '@pioneiro');
-        const authorRaw = String(rawAuthorObj).replace(/^@+/, '') || 'pioneiro';
-        const sellerProfile = sellerByHandle[authorRaw.toLowerCase()] || null;
-        const verifBadgeHtml = resolveSellerVerificationBadge(sellerProfile);
-
-        const rawPay = String(ad.payment_modes || 'pi').toLowerCase();
-        const payBadgeHtml = (rawPay === 'pi_fiat' || rawPay === 'pi_reais')
-          ? '<span style="font-size:0.68rem;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.32);color:#fcd34d;padding:2px 7px;border-radius:999px;font-weight:700">⚡💵 Pi + Moeda</span>'
-          : ((rawPay === 'fiat' || rawPay === 'reais')
-            ? '<span style="font-size:0.68rem;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.32);color:#6ee7b7;padding:2px 7px;border-radius:999px;font-weight:700">💵 Só Moeda</span>'
-            : '<span style="font-size:0.68rem;background:rgba(139,92,246,0.14);border:1px solid rgba(139,92,246,0.32);color:#ddd6fe;padding:2px 7px;border-radius:999px;font-weight:700">⚡ Somente Pi</span>');
-
-        const placeLabel = (ad.location && String(ad.location).trim())
-          ? String(ad.location).trim()
-          : (ad.country_code ? formatHomeCountry(ad.country_code) : '');
-        const placeHtml = placeLabel
-          ? '<span style="font-size:0.72rem;color:#a1a1aa">📍 ' + esc(placeLabel) + '</span>'
-          : '';
-
-        const rawPriceStr = ad.item_price != null ? String(ad.item_price).trim() : '';
-        let itemPriceText = 'A combinar';
-        if (rawPriceStr) {
-          if (rawPriceStr.indexOf('π') !== -1 || rawPriceStr.indexOf('+') !== -1 || /^(R\$|\$|€|USD|EUR|BRL)/i.test(rawPriceStr)) {
-            itemPriceText = esc(rawPriceStr);
-          } else {
-            const n = parseFloat(rawPriceStr.replace(',', '.'));
-            const curr = String(ad.item_currency || 'PI').toUpperCase();
-            if (Number.isFinite(n) && n > 0) {
-              itemPriceText = curr === 'PI'
-                ? esc(Number(n.toFixed(4)).toString() + ' π')
-                : (curr === 'BRL' ? esc('R$ ' + n.toFixed(2).replace('.', ',')) : esc((curr === 'USD' ? 'US$ ' : (curr === 'EUR' ? '€ ' : curr + ' ')) + n.toFixed(2)));
-            }
-          }
-        }
-        const targetHref = isVitrine
-          ? ('mural?seller=' + encodeURIComponent(authorRaw))
-          : ('mural?ad=' + encodeURIComponent(ad.id || ''));
-        const safeImg = (ad.image_url && /^https:\/\//i.test(ad.image_url)) ? esc(ad.image_url) : '';
-        const bannerHtml = safeImg
-          ? '<div class="pioneer-card__banner"><img src="' + safeImg + '" alt="' + esc(ad.title || 'Foto da oferta') + '" loading="lazy" /></div>'
-          : '';
-        return (
-          '<article class="pioneer-card pioneer-card--' + tier + '">' +
-            bannerHtml +
-            '<div class="pioneer-card__top">' +
-              '<a href="pioneiro?u=' + encodeURIComponent(authorRaw) + '" class="pioneer-card__author">@' + esc(authorRaw) + '</a>' +
-              verifBadgeHtml +
-            '</div>' +
-            '<h3 class="pioneer-card__title">' + esc(ad.title || '') + '</h3>' +
-            '<p class="pioneer-card__desc">' + esc(String(ad.description || '').slice(0, 140)) + '</p>' +
-            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
-              payBadgeHtml +
-              placeHtml +
-            '</div>' +
-            '<div class="pioneer-card__footer" style="flex-wrap:wrap;gap:8px">' +
-              '<a href="' + targetHref + '" data-track="offer_contact_click" data-track-detail="' + esc(String(ad.title || 'Oferta').slice(0, 40)) + '" class="pioneer-card__link">Contatar / Ver oferta →</a>' +
-              '<span class="pioneer-card__price-tag" style="white-space:nowrap">' + itemPriceText + '</span>' +
-            '</div>' +
-          '</article>'
-        );
-      }).join('');
+      renderHomeVilaData(grid, vilaItems, passItems, statsData);
     } catch (_) {
       if (timeoutId) clearTimeout(timeoutId);
+      if (grid.querySelector('.pioneer-card')) {
+        return;
+      }
       grid.innerHTML =
         '<div style="grid-column:1/-1;text-align:center;padding:28px 16px;border-radius:16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.12)">' +
           '<p style="color:var(--text-secondary);margin:0 0 12px;font-size:0.9rem">Não foi possível carregar as ofertas agora.</p>' +
@@ -874,7 +928,7 @@
     closeModal: closeModal,
     closeMobileDrawer: closeMobileDrawer,
     payEbookWithPi: payEbookWithPi,
-    reloadHomeVila: initHomeVilaLivePreview
+    reloadHomeVila: function () { return initHomeVilaLivePreview({ forceRetry: true }); }
   };
 
   if (document.readyState === 'loading') {

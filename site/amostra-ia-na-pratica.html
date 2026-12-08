@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://accounts.google.com https://sdk.minepi.com https://cdn.jsdelivr.net https://unpkg.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https: wss: https://cloudflareinsights.com; object-src 'none'; base-uri 'self';" />
+  <title>Amostra Gratuita — IA na Prática (Introdução + Mapa dos 10 Módulos) | HOKAGE22B</title>
+  <meta name="description"
+    content="Leia gratuitamente a abertura, o manifesto e a introdução completa do e-book IA na Prática (293 páginas), além do mapa dos 10 módulos e da Biblioteca de 50 Prompts." />
+  <meta name="author" content="Isar Loiola (@hokage22b)" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hokage22b.com/amostra-ia-na-pratica" />
+
+  <script>
+    if (window.location.pathname.endsWith('.html')) {
+      var clean = window.location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+      window.history.replaceState(null, '', (clean || '/') + window.location.search + window.location.hash);
+    }
+  </script>
+
+  <!-- Open Graph / Compartilhamento -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://hokage22b.com/amostra-ia-na-pratica" />
+  <meta property="og:title" content="Amostra Gratuita — IA na Prática (HOKAGE22B)" />
+  <meta property="og:description"
+    content="Introdução completa ('A IA não precisa ser complicada') e mapa dos 10 módulos do guia IA na Prática — leitura aberta, sem cadastro." />
+  <meta property="og:image" content="https://hokage22b.com/assets/img/ebook-ia-na-pratica.png" />
+  <meta property="og:site_name" content="HOKAGE22B" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@hokage22b" />
+  <meta name="twitter:title" content="Amostra Gratuita — IA na Prática" />
+  <meta name="twitter:description"
+    content="Leia a introdução oficial e conheça a estrutura dos 10 módulos do livro IA na Prática (293 páginas)." />
+  <meta name="twitter:image" content="https://hokage22b.com/assets/img/ebook-ia-na-pratica.png" />
+
+  <link rel="icon" href="assets/img/brand/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/brand/hokage22b-logo.svg" />
+  <link rel="apple-touch-icon" href="assets/img/brand/hokage22b-logo-192.png" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="stylesheet" href="assets/css/style.css?v=5.8" />
+  <link rel="stylesheet" href="assets/css/components/i18n.css?v=5.0" />
+
+  <style>
+    .sample-hero {
+      padding: clamp(92px, 11vh, 114px) 0 28px;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(139, 92, 246, 0.16), transparent 48%),
+        radial-gradient(circle at 86% 24%, rgba(245, 158, 11, 0.12), transparent 46%),
+        #09090b;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .sample-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .sample-doc {
+      background: rgba(18, 18, 26, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: clamp(20px, 3.5vw, 34px);
+      line-height: 1.72;
+      color: #e4e4e7;
+    }
+    .sample-doc h2 {
+      font-size: clamp(1.25rem, 2.6vw, 1.55rem);
+      color: #fff;
+      margin: 28px 0 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .sample-doc h2:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+    .sample-doc h3 {
+      font-size: 1.04rem;
+      color: #fde68a;
+      margin: 22px 0 8px;
+      font-weight: 800;
+    }
+    .sample-doc p {
+      margin: 0 0 13px;
+      font-size: 0.96rem;
+      color: #d4d4d8;
+    }
+    .sample-doc ul,
+    .sample-doc ol {
+      margin: 8px 0 16px;
+      padding-left: 20px;
+      color: #d4d4d8;
+      font-size: 0.95rem;
+    }
+    .sample-doc li + li {
+      margin-top: 6px;
+    }
+    .sample-quote {
+      margin: 14px 0;
+      padding: 14px 18px;
+      border-left: 3px solid #a78bfa;
+      background: rgba(139, 92, 246, 0.09);
+      border-radius: 0 12px 12px 0;
+      color: #f4f4f5;
+      font-size: 0.94rem;
+    }
+    .sample-expediente {
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+    .sample-cta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 16px;
+    }
+    .sample-btn-lg {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="hk-site-header-root"></div>
+  <script src="assets/js/modules/site-header.js?v=2.0"></script>
+
+  <main>
+    <section class="sample-hero" aria-labelledby="sample-page-title">
+      <div class="portal-container sample-wrap">
+        <div style="margin-bottom:14px">
+          <a href="ia-na-pratica" style="color:var(--accent-light);font-size:0.86rem;font-weight:700;text-decoration:none">
+            ← Voltar para a página do e-book IA na Prática
+          </a>
+        </div>
+        <div class="section-tag section-tag--purple" style="margin-bottom:8px">
+          📖 Amostra Gratuita · Leitura Aberta (sem cadastro)
+        </div>
+        <h1 id="sample-page-title" style="font-size:clamp(1.65rem,4vw,2.3rem);font-weight:900;line-height:1.15;margin:0 0 10px;color:#fff">
+          IA na Prática: Abertura, Introdução e Mapa dos 10 Módulos
+        </h1>
+        <p style="margin:0;color:var(--text-secondary);font-size:0.96rem;line-height:1.58">
+          Abaixo está a abertura integral do livro e o sumário detalhado da edição definitiva (293 páginas em PDF e EPUB) para você avaliar a abordagem didática antes de adquirir.
+        </p>
+        <div class="sample-cta-bar">
+          <a href="ia-na-pratica#comprar" data-track="ebook_cta_click" data-track-detail="Topo Amostra para Comprar IA"
+            class="portal-btn portal-btn--primary sample-btn-lg">
+            Adquirir edição completa (R$ 47,00 ou 7,50 π) →
+          </a>
+          <a href="downloads/IA-na-Pratica-Amostra.pdf" download data-track="ebook_cta_click" data-track-detail="Baixar Amostra PDF via Pagina Amostra"
+            class="portal-btn portal-btn--outline sample-btn-lg">
+            ⬇ Baixar amostra em PDF
+          </a>
+          <a href="#mapa-modulos" class="portal-btn portal-btn--outline sample-btn-lg">
+            Ver mapa dos 10 módulos ↓
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="portal-section" style="padding:28px 0 46px">
+      <div class="portal-container sample-wrap">
+        <article class="sample-doc">
+          <h2>Expediente Editorial e Nota de Responsabilidade</h2>
+          <div class="sample-expediente">
+            <p style="margin-bottom:6px"><strong>Título:</strong> IA na Prática — Transforme a Inteligência Artificial no Seu Assistente Pessoal</p>
+            <p style="margin-bottom:6px"><strong>Publicação oficial:</strong> Hokage22b.com · Edição Definitiva — Prática, Estratégica e Segura</p>
+            <p style="margin-bottom:6px"><strong>Especificações da edição completa:</strong> 293 páginas · 10 Módulos + Projeto Final + Biblioteca de 50 Prompts + Checklist de Segurança (PDF e EPUB)</p>
+            <p style="margin:0;color:var(--text-secondary)">
+              <strong>Nota de Responsabilidade:</strong> Este livro possui finalidade exclusivamente educativa e formativa. O uso de ferramentas de inteligência artificial deve observar a legislação vigente, os termos de serviço dos provedores, os princípios éticos da segurança da informação e a proteção da privacidade (Lei Geral de Proteção de Dados — LGPD). A inteligência artificial não substitui pareceres e decisões de profissionais certificados em medicina, direito, contabilidade e auditoria de segurança.
+            </p>
+          </div>
+
+          <h2>Manifesto HOKAGE22B: A Tecnologia a Serviço da Autonomia</h2>
+          <p>
+            Vivemos em um período de aceleração sem precedentes na história humana. Em poucos anos, a inteligência artificial generativa deixou de ser um conceito reservado a laboratórios acadêmicos e tornou-se um fenômeno cotidiano. No entanto, o excesso de informações gerou dois extremos prejudiciais:
+          </p>
+          <ol>
+            <li><strong>O deslumbramento cego:</strong> a crença irreal de que a IA resolverá magicamente todos os problemas, enriquecerá pessoas da noite para o dia ou substituirá o esforço cognitivo humano.</li>
+            <li><strong>O ceticismo paralisante:</strong> o receio de que a tecnologia seja excessivamente complexa, arriscada ou reservada apenas a engenheiros de software.</li>
+          </ol>
+          <p>
+            O propósito deste livro e da marca <strong>Hokage22b.com</strong> é romper com ambos os extremos. A inteligência artificial não é mágica, nem é um mistério inacessível: ela é uma infraestrutura de ampliação cognitiva. Quando você aprende a formular problemas com precisão, a fornecer o contexto adequado e a auditar criticamente cada resultado, a IA deixa de ser uma curiosidade dispersiva e se torna o assistente mais capacitado, paciente e produtivo que você já conheceu.
+          </p>
+          <p>
+            Bem-vindo a uma jornada de aprendizado fundamentada na prática, na clareza e no respeito à inteligência humana.
+          </p>
+
+          <h2>Introdução — A IA não precisa ser complicada</h2>
+
+          <h3>1. A Transformação da Inteligência Artificial na Sociedade</h3>
+          <p>
+            Ao longo dos últimos séculos, a humanidade desenvolveu ferramentas para amplificar suas capacidades físicas: a máquina a vapor multiplicou a força motriz; os veículos revolucionaram o transporte; os computadores tradicionais automatizaram cálculos matemáticos e o armazenamento de registros.
+          </p>
+          <p>
+            A inteligência artificial generativa inaugura uma nova fronteira: a amplificação das capacidades linguísticas, analíticas e de raciocínio contextual. Hoje, pequenos empresários competem com estruturas maiores porque utilizam assistentes para redigir propostas, programadores desenvolvem softwares com maior velocidade, estudantes contam com tutores individuais disponíveis 24 horas por dia e profissionais comuns executam análises de dados que antes demandavam dias de trabalho braçal.
+          </p>
+
+          <h3>2. O que é Inteligência Artificial Generativa?</h3>
+          <p>
+            Diferente da inteligência artificial tradicional — que era prioritariamente descritiva ou preditiva (como algoritmos que classificavam fotos ou recomendavam conteúdos) —, a <strong>IA Generativa</strong> é capaz de produzir novos conteúdos originais: textos coesos, códigos de computador, resumos executivos, traduções contextuais, ilustrações, matrizes de decisão e planos estratégicos a partir das diretrizes recebidas.
+          </p>
+
+          <h3>3. Como ferramentas como ChatGPT, Gemini e Claude funcionam em termos gerais</h3>
+          <div class="sample-quote">
+            <em>Pense na IA generativa como um leitor hipermnésico que estudou centenas de bilhões de páginas de livros, artigos, diálogos, códigos e manuais técnicos de todo o mundo. Ao longo dessa leitura colossal, ele não apenas decorou palavras, mas mapeou profundamente as relações lógicas, sintáticas e semânticas entre os conceitos.</em>
+          </div>
+          <p>
+            Quando você digita uma mensagem para o ChatGPT (OpenAI), Gemini (Google) ou Claude (Anthropic), a ferramenta não está "pensando" como uma mente biológica consciente. Ela está calculando, com base em probabilidades estatísticas e estruturas matemáticas refinadas chamadas redes neurais profundas (arquitetura Transformer), qual é a sequência de palavras mais pertinente, útil e lógica para responder à sua solicitação.
+          </p>
+
+          <h3>4. O que são Modelos de Linguagem (LLMs)?</h3>
+          <p>A sigla <strong>LLM</strong> significa <em>Large Language Model</em> (Grande Modelo de Linguagem):</p>
+          <ul>
+            <li><strong>Grande (<em>Large</em>):</strong> refere-se tanto ao volume monumental de dados de treinamento quanto aos bilhões de parâmetros (pesos matemáticos internos) que compõem o modelo.</li>
+            <li><strong>Linguagem (<em>Language</em>):</strong> indica que o modelo foi treinado para interpretar e gerar símbolos linguísticos humanos e computacionais (como português, inglês, Python, SQL, etc.).</li>
+            <li><strong>Modelo (<em>Model</em>):</strong> é uma representação computacional abstrata do conhecimento e das conexões lógicas entre ideias.</li>
+          </ul>
+
+          <h3>5. Como a IA interpreta perguntas e produz respostas</h3>
+          <p>Quando uma solicitação é enviada, ocorre o seguinte processo em milissegundos:</p>
+          <ol>
+            <li><strong>Tokenização:</strong> a sua frase é quebrada em fragmentos menores chamados <em>tokens</em> (que podem ser palavras inteiras, sílabas ou caracteres).</li>
+            <li><strong>Representação Vetorial:</strong> cada token é convertido em números em um espaço multidimensional (<em>embeddings</em>), onde palavras com significados semelhantes ficam matematicamente próximas.</li>
+            <li><strong>Mecanismo de Atenção (<em>Self-Attention</em>):</strong> o modelo analisa todas as palavras da sua pergunta simultaneamente para entender quais se relacionam mais fortemente entre si — diferenciando sentidos pelo contexto.</li>
+            <li><strong>Geração Sequencial:</strong> o modelo prevê o próximo token mais coerente para iniciar a resposta e continua considerando o anterior, construindo a resposta frase a frase de forma dinâmica.</li>
+          </ol>
+
+          <h3>6. O que significa contexto?</h3>
+          <p>
+            O contexto é o ecossistema de informações que você fornece à IA. Imagine contratar um estagiário brilhante recém-formado: se você disser apenas <em>"Escreva uma proposta"</em>, ele não saberá para quem é, qual é o tom desejado, qual é o produto, nem qual é o orçamento.
+          </p>
+          <p>
+            Na IA, <strong>contexto é tudo</strong>. Quanto mais informações relevantes de cenário, propósito, restrições e audiência você fornecer, mais precisa, personalizada e útil será a resposta gerada. A capacidade da ferramenta de "lembrar" o que foi dito na conversa depende da sua <em>janela de contexto</em> (o limite máximo de tokens retidos na memória ativa).
+          </p>
+
+          <h3>7. Por que uma boa pergunta muda completamente o resultado?</h3>
+          <p>Observe a diferença crucial entre duas abordagens:</p>
+          <ul>
+            <li><strong>Pergunta ruim (genérica):</strong> <em>"Como melhorar minhas vendas?"</em> → gera uma lista previsível de conselhos óbvios.</li>
+            <li><strong>Pergunta estruturada (rica em contexto):</strong> <em>"Atuo como consultor financeiro autônomo para microempresas do setor alimentício em São Paulo. Tenho 15 clientes ativos e quero atrair mais 5 no próximo trimestre através de abordagens diretas no LinkedIn. Meu ticket médio é R$ 1.500/mês. Elabore um roteiro de 3 mensagens de prospecção personalizadas, com tom consultivo e sem parecer invasivo, focando na dor da gestão de fluxo de caixa."</em> → gera mensagens personalizadas e prontas para revisão e uso real.</li>
+          </ul>
+          <p>
+            A ferramenta é um espelho da clareza do operador: <strong>instruções vagas geram respostas banais; instruções detalhadas geram resultados executivos.</strong>
+          </p>
+
+          <h3>8. Utilizar IA para conversar vs. para executar tarefas</h3>
+          <p>
+            Muitas pessoas experimentam a IA como se estivessem trocando mensagens informais em um bate-papo, o que costuma gerar respostas genéricas ou prolixas. Neste livro, você aprende a postura do <strong>Operador de IA</strong> — delegando tarefas estruturadas como:
+          </p>
+          <ul>
+            <li>Elaborar minutas de relatórios e comunicados;</li>
+            <li>Identificar falhas lógicas em um documento;</li>
+            <li>Converter tabelas desordenadas em planilhas limpas;</li>
+            <li>Interpretar relatórios e checklists de segurança da informação;</li>
+            <li>Preparar cenários e simulações antes de uma reunião ou negociação.</li>
+          </ul>
+
+          <h3>9. Reflexão Editorial</h3>
+          <div class="sample-quote">
+            <p style="margin-bottom:8px"><strong>A Inteligência Artificial jamais substituirá o pensamento crítico humano.</strong></p>
+            <p style="margin-bottom:8px">
+              A máquina possui velocidade, capacidade de processamento combinatório e memória de escala global. No entanto, ela carece de julgamento moral, sensibilidade ética, discernimento e responsabilidade jurídica sobre o mundo real.
+            </p>
+            <p style="margin:0">
+              A IA não assume a responsabilidade pela sua decisão financeira, pela segurança da sua família, pela saúde do seu negócio ou pela veracidade de um relatório técnico. <strong>Você é o arquiteto; a IA é a sua ferramenta.</strong>
+            </p>
+          </div>
+
+          <h2 id="mapa-modulos">Mapa Completo do Livro (293 páginas)</h2>
+          <p>
+            Cada capítulo da edição completa segue uma matriz prática: objetivos de aprendizagem, analogia cotidiana, demonstração antes/depois, passo a passo aplicável, erros frequentes, cuidados e limitações, exercício prático e checklist de revisão.
+          </p>
+          <ul>
+            <li><strong>Módulo 1 — Conhecendo seu Assistente (8 capítulos):</strong> panorama de ChatGPT, Gemini e Claude, multimodalidade, projetos e critério de escolha.</li>
+            <li><strong>Módulo 2 — Aprendendo a Dar Instruções (11 capítulos):</strong> anatomia de prompts, engenharia de contexto, personas, restrições e o <strong>Método C.O.P.I.L.O.T.O.</strong></li>
+            <li><strong>Módulo 3 — IA para sua Vida Pessoal (10 capítulos):</strong> rotina, finanças pessoais, viagens, organização, hábitos e limites éticos em saúde e finanças.</li>
+            <li><strong>Módulo 4 — IA no Trabalho (11 capítulos):</strong> comunicação corporativa, e-mails claros, análise de planilhas/dados, relatórios executivos e processos.</li>
+            <li><strong>Módulo 5 — IA e Tecnologia para Não-Programadores (12 capítulos):</strong> desmistificação de código, terminal seguro, automações leves, depuração e leitura crítica.</li>
+            <li><strong>Módulo 6 (Módulo Master) — Segurança da Informação e Cibersegurança com IA (11 capítulos):</strong> Tríade CIA, senhas/passkeys/MFA, phishing e engenharia social, LGPD/ANPD, proteção de redes, ameaças com IA (deepfakes/prompt injection) e Plano Pessoal de Segurança Digital em 7 etapas.</li>
+            <li><strong>Módulo 7 — IA para Estudar e Aprender (10 capítulos):</strong> método socrático, Feynman, simulados, idiomas, mapas conceituais e combate à ilusão de competência.</li>
+            <li><strong>Módulo 8 — Criando seu Próprio Sistema de IA (10 capítulos):</strong> instruções personalizadas, bases de conhecimento, automações e introdução a agentes.</li>
+            <li><strong>Módulo 9 — IA para Negócios e Empreendedorismo (12 capítulos):</strong> pesquisa de mercado, validação de ofertas, copywriting claro e atendimento ao cliente com revisão humana.</li>
+            <li><strong>Módulo 10 — Limites, Ética e Responsabilidade (10 capítulos):</strong> viés algorítmico, alucinações, direitos autorais, governança pessoal e autonomia intelectual.</li>
+            <li><strong>Projeto Final + Biblioteca de 50 Prompts + Checklist Bônus:</strong> montagem do seu sistema de 6 assistentes pessoais, 50 prompts estruturados por área e fichas práticas de auditoria.</li>
+          </ul>
+
+          <div style="margin-top:26px;padding:20px;border-radius:16px;background:linear-gradient(155deg,rgba(139,92,246,0.14),rgba(245,158,11,0.09));border:1px solid rgba(167,139,250,0.42)">
+            <h3 style="margin:0 0 8px;color:#fff;font-size:1.15rem">Quer ter o guia completo em mãos?</h3>
+            <p style="margin:0 0 14px;color:#e4e4e7;font-size:0.92rem">
+              Receba as <strong>293 páginas</strong> em <strong>PDF e EPUB</strong> + <strong>50 prompts prontos</strong> + <strong>Bônus Checklist de Segurança</strong> por <strong>R$ 47,00</strong> (PIX ou cartão, garantia de 7 dias) ou <strong>7,50 π</strong> (no Pi Browser).
+            </p>
+            <div class="sample-cta-bar" style="margin-top:0">
+              <a href="ia-na-pratica#comprar" data-track="ebook_cta_click" data-track-detail="Rodape Amostra para Comprar IA"
+                class="portal-btn portal-btn--primary sample-btn-lg">
+                Comprar edição completa →
+              </a>
+              <a href="downloads/IA-na-Pratica-Amostra.pdf" download data-track="ebook_cta_click" data-track-detail="Baixar Amostra PDF Rodape Amostra"
+                class="portal-btn portal-btn--outline sample-btn-lg">
+                ⬇ Baixar amostra em PDF
+              </a>
+              <a href="ia-na-pratica" class="portal-btn portal-btn--outline sample-btn-lg">
+                Ver perguntas frequentes e detalhes
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    <div class="portal-container">
+      <div class="footer-bottom">
+        <span>© 2026 HOKAGE22B (hokage22b.com)</span>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <a href="./" style="color:var(--text-secondary);text-decoration:none">Início</a>
+          <a href="ia-na-pratica" style="color:var(--text-secondary);text-decoration:none">IA na Prática</a>
+          <a href="ebooks" style="color:var(--text-secondary);text-decoration:none">E-books</a>
+          <a href="mural" style="color:var(--text-secondary);text-decoration:none">A Vila</a>
+          <a href="pioneiro" style="color:var(--text-secondary);text-decoration:none">Passaporte Hokage</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/modules/i18n.js?v=5.0"></script>
+  <script src="assets/js/config.js?v=7.6"></script>
+  <script src="assets/js/modules/analytics-tg.js?v=2.4"></script>
+</body>
+
+</html>

@@ -35,7 +35,7 @@
       }
 
       // Páginas conhecidas da raiz do portal
-      var knownRootPages = ['ia-na-pratica', 'regras-negociacao', 'zero', 'um', 'vender', 'mural', 'pioneiro', 'construir', 'business', 'hackathon', 'obrigado', 'admin', 'ferramentas', 'monte', 'jornada', 'ebooks', 'sobre'];
+      var knownRootPages = ['ia-na-pratica', 'amostra-ia-na-pratica', 'regras-negociacao', 'zero', 'um', 'vender', 'mural', 'pioneiro', 'construir', 'business', 'hackathon', 'obrigado', 'admin', 'ferramentas', 'monte', 'jornada', 'ebooks', 'sobre'];
       if (segments.length === 1 && knownRootPages.indexOf(first.toLowerCase()) !== -1) {
         window.location.replace('/' + first.toLowerCase() + '.html' + window.location.search + window.location.hash);
         return;

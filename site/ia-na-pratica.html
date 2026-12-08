@@ -389,16 +389,26 @@
       </div>
     </section>
 
-    <!-- 5. AMOSTRA GRATUITA (CONFIGURAÇÃO HONESTA) -->
+    <!-- 5. AMOSTRA GRATUITA -->
     <section class="portal-section" id="amostra-gratuita" aria-labelledby="ia-sample-title" style="padding:26px 0">
       <div class="portal-container">
-        <div class="ia-card" id="ia-sample-box" style="max-width:860px;margin:0 auto;border-color:rgba(139,92,246,0.32)">
-          <div class="section-tag section-tag--purple" style="margin-bottom:8px">Leitura Prévia</div>
-          <h2 id="ia-sample-title" style="margin:0 0 8px;font-size:1.25rem;color:#fff">Amostra gratuita</h2>
-          <p id="ia-sample-text" style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.55">
-            A amostra gratuita em PDF está em preparação e será liberada nesta seção assim que estiver publicada — sem cadastro falso nem links quebrados.
+        <div class="ia-card" id="ia-sample-box" style="max-width:860px;margin:0 auto;border-color:rgba(139,92,246,0.36);background:linear-gradient(155deg,rgba(139,92,246,0.08),rgba(18,18,26,0.92))">
+          <div class="section-tag section-tag--purple" style="margin-bottom:8px">Leitura Aberta · Sem Cadastro</div>
+          <h2 id="ia-sample-title" style="margin:0 0 8px;font-size:1.25rem;color:#fff">Leia a amostra gratuita antes de decidir</h2>
+          <p id="ia-sample-text" style="margin:0 0 12px;color:var(--text-secondary);font-size:0.9rem;line-height:1.58">
+            Acesse gratuitamente a abertura, o manifesto, a <strong>Introdução completa ("A IA não precisa ser complicada")</strong> e o mapa detalhado dos <strong>10 módulos</strong> das 293 páginas — incluindo a estrutura do Módulo Master de Cibersegurança e da Biblioteca de 50 Prompts prontos.
           </p>
-          <div id="ia-sample-action" style="margin-top:12px;display:none"></div>
+          <div id="ia-sample-action" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+            <a href="amostra-ia-na-pratica" data-track="ebook_cta_click" data-track-detail="Ler Amostra Gratuita IA na Pratica"
+              class="portal-btn portal-btn--outline ia-btn-lg" style="border-color:rgba(139,92,246,0.55);color:#ddd6fe">
+              📖 Ler amostra gratuita (Introdução + 10 Módulos) →
+            </a>
+            <a id="ia-sample-pdf-link" href="downloads/IA-na-Pratica-Amostra.pdf" download
+              data-track="ebook_cta_click" data-track-detail="Baixar Amostra PDF IA na Pratica"
+              class="portal-btn portal-btn--outline ia-btn-lg" style="min-height:48px">
+              ⬇ Baixar amostra em PDF
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -622,13 +632,13 @@
     integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil"
     crossorigin="anonymous"></script>
   <script src="assets/js/modules/i18n.js?v=5.0"></script>
-  <script src="assets/js/config.js?v=7.5"></script>
+  <script src="assets/js/config.js?v=7.6"></script>
   <script src="assets/js/modules/db.js?v=6.2"></script>
   <script src="assets/js/modules/web2-auth.js?v=1.5"></script>
   <script src="assets/js/modules/pi-pay.js?v=8.6"></script>
-  <script src="assets/js/modules/portal.js?v=4.5"></script>
+  <script src="assets/js/modules/portal.js?v=4.6"></script>
   <script src="assets/js/modules/referral.js?v=2.7"></script>
-  <script src="assets/js/modules/analytics-tg.js?v=2.3"></script>
+  <script src="assets/js/modules/analytics-tg.js?v=2.4"></script>
   <script>
     (function hydrateIaLandingConfig() {
       var prod = window.HOKAGE_CONFIG && window.HOKAGE_CONFIG.products && window.HOKAGE_CONFIG.products['ia-na-pratica'];
@@ -636,18 +646,9 @@
       document.querySelectorAll('[data-hotmart-link="ia-na-pratica"]').forEach(function (el) {
         if (prod.checkoutPixCardUrl || prod.hotmartUrl) el.href = prod.checkoutPixCardUrl || prod.hotmartUrl;
       });
-      var sampleText = document.getElementById('ia-sample-text');
-      var sampleAction = document.getElementById('ia-sample-action');
-      if (prod.sampleEnabled && prod.sampleUrl && prod.sampleUrl !== 'TODO_CONFIGURAR' && sampleAction && sampleText) {
-        sampleText.textContent = 'Baixe gratuitamente as primeiras páginas para conhecer a estrutura e o estilo do guia antes de comprar.';
-        var link = document.createElement('a');
-        link.href = prod.sampleUrl;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.className = 'portal-btn portal-btn--outline portal-btn--sm';
-        link.textContent = '⬇ Abrir amostra gratuita (PDF) ↗';
-        sampleAction.appendChild(link);
-        sampleAction.style.display = 'block';
+      var pdfLink = document.getElementById('ia-sample-pdf-link');
+      if (pdfLink && prod.samplePdfUrl && prod.samplePdfUrl !== 'TODO_CONFIGURAR') {
+        pdfLink.href = prod.samplePdfUrl;
       }
     })();
   </script>
