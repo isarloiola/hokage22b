@@ -27,7 +27,8 @@ jobs:
           node-version: '20'
 
       - name: Sync real Vila offers into homepage
-        run: node tools/sync-home-offers.mjs || echo "Warn: home offers sync failed, keeping existing fallback"
+        run: |
+          node tools/sync-home-offers.mjs || echo "Warn - home offers sync failed, keeping existing fallback"
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
